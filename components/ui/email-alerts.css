@@ -1,0 +1,95 @@
+/* Réglage des alertes e-mail (espace client et admin) */
+.ea {
+  display: grid;
+  gap: 0.5rem;
+}
+.ea-wrap {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid #efe7d8;
+}
+.ea-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.ea-head strong {
+  font-size: 0.95rem;
+}
+.ea-state {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #f1ede6;
+  color: #8a8178;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.ea-state.is-on {
+  background: #e3f0e3;
+  color: #4f7a52;
+}
+.ea-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #7a7268;
+}
+.ea-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.8rem;
+}
+.ea-form input[type='email'] {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+.ea-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  cursor: pointer;
+  user-select: none;
+}
+.ea-toggle input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.ea-toggle span {
+  position: relative;
+  width: 34px;
+  height: 20px;
+  border-radius: 999px;
+  background: #d9d1c4;
+  transition: background 0.2s;
+}
+.ea-toggle span::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+.ea-toggle input:checked + span {
+  background: #4f7a52;
+}
+.ea-toggle input:checked + span::after {
+  transform: translateX(14px);
+}
+.ea-toggle input:focus-visible + span {
+  outline: 2px solid #c9a46a;
+  outline-offset: 2px;
+}
+.ea-error {
+  font-size: 0.76rem;
+  color: #b04a3a;
+}

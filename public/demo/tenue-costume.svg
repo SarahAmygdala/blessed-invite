@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6F0E6"/>
+      <stop offset="1" stop-color="#EADFCB"/>
+    </linearGradient>
+    <linearGradient id="suit" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E6D6BB"/>
+      <stop offset="1" stop-color="#CDB894"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9D4A7"/>
+      <stop offset="0.5" stop-color="#C9A46A"/>
+      <stop offset="1" stop-color="#9A7640"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="300" cy="330" r="230" fill="#fff" opacity="0.45"/>
+  <path d="M300 92 q0 -26 20 -26 q18 0 18 18 q0 14 -38 30" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 114 L170 176 L430 176 Z" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+  <!-- veste -->
+  <path d="M248 170 L180 196 C160 260 150 420 158 640 L270 664 L300 330 L330 664 L442 640 C450 420 440 260 420 196 L352 170 L300 236 Z" fill="url(#suit)"/>
+  <!-- chemise -->
+  <path d="M262 168 L300 236 L338 168 C326 160 274 160 262 168 Z" fill="#FBF8F3"/>
+  <!-- noeud papillon -->
+  <path d="M300 214 L276 200 L276 228 Z M300 214 L324 200 L324 228 Z" fill="#1A1613"/>
+  <circle cx="300" cy="214" r="6" fill="#1A1613"/>
+  <!-- revers -->
+  <path d="M248 170 L300 236 L268 300 L230 230 Z M352 170 L300 236 L332 300 L370 230 Z" fill="#BFA67D"/>
+  <path d="M300 330 L300 600" stroke="#B49B72" stroke-width="2"/>
+  <g fill="url(#gold)">
+    <circle cx="300" cy="380" r="7"/>
+    <circle cx="300" cy="450" r="7"/>
+  </g>
+  <path d="M352 300 l40 -6" stroke="url(#gold)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M368 296 l6 -18 l8 16 z" fill="#9CAF88"/>
+</svg>

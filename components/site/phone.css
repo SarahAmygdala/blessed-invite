@@ -1,0 +1,85 @@
+/* Téléphone : iPhone 17 Pro Max (écran 440 × 956 points)
+   --w = largeur de l'écran en px ; --u = 1 point de l'écran réel ramené à cette taille */
+.s-phone {
+  --u: calc(var(--w) * 1px / 440);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  padding: calc(var(--u) * 13);
+  border: calc(var(--u) * 5) solid transparent;
+  border-radius: calc(var(--u) * 80);
+  background:
+    linear-gradient(#050505, #050505) padding-box,
+    linear-gradient(135deg, #f4f4f2 0%, #a9a8a4 22%, #e9e8e4 45%, #8f8e8a 70%, #d9d8d4 100%) border-box;
+  box-shadow: 0 40px 80px -20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.35);
+}
+.s-phone-screen {
+  position: relative;
+  width: calc(var(--w) * 1px);
+  height: calc(var(--u) * 956);
+  border-radius: calc(var(--u) * 62);
+  overflow: hidden;
+  background: #f8f4ec;
+}
+.s-phone-screen iframe {
+  width: 440px;
+  height: 956px;
+  border: 0;
+  transform: scale(calc(var(--w) / 440));
+  transform-origin: 0 0;
+  pointer-events: none;
+  display: block;
+}
+/* Dynamic Island */
+.s-phone-island {
+  position: absolute;
+  top: calc(var(--u) * 11);
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--u) * 124);
+  height: calc(var(--u) * 36);
+  border-radius: 999px;
+  background: #000;
+  z-index: 2;
+}
+/* Boutons latéraux */
+.s-phone-btn {
+  position: absolute;
+  width: calc(var(--u) * 4);
+  min-width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #8f8e8a, #e2e1dd, #9d9c98);
+}
+.s-phone-btn-action,
+.s-phone-btn-vol1,
+.s-phone-btn-vol2 {
+  left: calc(var(--u) * -9);
+}
+.s-phone-btn-power,
+.s-phone-btn-camera {
+  right: calc(var(--u) * -9);
+}
+.s-phone-btn-action {
+  top: 17%;
+  height: 3.6%;
+}
+.s-phone-btn-vol1 {
+  top: 24%;
+  height: 6.5%;
+}
+.s-phone-btn-vol2 {
+  top: 32.5%;
+  height: 6.5%;
+}
+.s-phone-btn-power {
+  top: 26%;
+  height: 10%;
+}
+.s-phone-btn-camera {
+  top: 58%;
+  height: 5.5%;
+}
+/* Aperçu interactif (éditeur d invitation) : on peut défiler et toucher */
+.s-phone.is-live .s-phone-screen iframe {
+  pointer-events: auto;
+}

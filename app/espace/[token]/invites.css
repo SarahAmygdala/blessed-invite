@@ -1,0 +1,196 @@
+/* =====================================================================
+   Espace client — page invités : places libres par table, tri, filtres
+   (les classes des fenêtres modales ne sont pas sous .cs : elles sont
+   rendues hors de l'espace)
+   ===================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Bandeau des tables ---------- */
+.iv-tables {
+  margin: 0.9rem 0 0.4rem;
+}
+.iv-tables-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+.iv-tables-head h3 {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-weight: 600;
+}
+.iv-tables-head a {
+  font-size: 0.78rem;
+  color: var(--gold-deep);
+}
+.iv-tables-row {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -1.1rem;
+  padding: 0.15rem 1.1rem 0.35rem;
+  scroll-snap-type: x proximity;
+}
+.iv-tables-row::-webkit-scrollbar {
+  display: none;
+}
+.iv-table {
+  flex: none;
+  min-width: 118px;
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: #fff;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  scroll-snap-align: start;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.iv-table:hover {
+  border-color: var(--gold);
+}
+.iv-table:active {
+  transform: scale(0.98);
+}
+.iv-table strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 150px;
+}
+.iv-table small {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--green);
+}
+.iv-table-meter {
+  height: 4px;
+  border-radius: 99px;
+  background: #f1ebe0;
+  overflow: hidden;
+}
+.iv-table-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bi-gold-gradient, var(--gold));
+  transition: width 0.6s var(--ease);
+}
+.iv-table.is-low small {
+  color: var(--amber);
+}
+.iv-table.is-full small {
+  color: var(--muted);
+}
+.iv-table.is-full .iv-table-meter i {
+  background: var(--green);
+}
+.iv-table.is-over small {
+  color: var(--red);
+}
+.iv-table.is-over .iv-table-meter i {
+  background: var(--red);
+}
+.iv-table.is-none {
+  border-style: dashed;
+  background: transparent;
+}
+.iv-table.is-none small {
+  color: var(--muted);
+  font-weight: 500;
+}
+.iv-table.is-active {
+  border-color: var(--onyx);
+  box-shadow: 0 0 0 2px var(--onyx);
+}
+
+/* ---------- Recherche + tri ---------- */
+.iv-tools {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.cs .iv-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-left: 2.3rem;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%238a8279' stroke-width='2' stroke-linecap='round' viewBox='0 0 24 24'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 0.85rem 50%;
+}
+.iv-sort {
+  flex: none;
+  margin-left: auto;
+}
+.iv-sort select {
+  width: auto;
+  min-width: 0;
+  padding-right: 2rem;
+  font-size: 0.82rem;
+}
+.iv-active-filter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.4rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.iv-active-filter button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.25rem 0.6rem;
+  background: var(--onyx);
+  color: #f6f0e7;
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+/* ---------- Choix de la table (fenêtres modales) ---------- */
+.iv-field-error,
+.iv-field-ok {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.75rem;
+  line-height: 1.35;
+}
+.iv-field-error {
+  color: #b23b3b;
+}
+.iv-field-ok {
+  color: #4f7a52;
+}
+/* Le message sous la table ne doit pas décaler le compteur de places */
+.cs-modal-row:has(.iv-field-error, .iv-field-ok) {
+  align-items: flex-start;
+}
+.iv-free-list {
+  margin: 0.4rem 0 0 !important;
+}
+
+@media (max-width: 640px) {
+  .iv-table {
+    min-width: 104px;
+    padding: 0.5rem 0.65rem;
+  }
+  .iv-sort select {
+    max-width: 150px;
+  }
+}

@@ -1,0 +1,115 @@
+/* Cadrage d'une photo (point à garder visible) */
+.fp-wrap {
+  display: grid;
+  gap: 0.8rem;
+}
+.fp-help {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #5e564d;
+}
+.fp-stage {
+  position: relative;
+  justify-self: center;
+  max-width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f3eee6;
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+}
+.fp-stage img {
+  display: block;
+  max-width: 100%;
+  max-height: 46vh;
+  pointer-events: none;
+}
+/* Cible : cercle blanc avec halo, facile à voir sur toute photo */
+.fp-dot {
+  position: absolute;
+  width: 34px;
+  height: 34px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px rgba(14, 12, 11, 0.55), 0 0 0 9999px rgba(14, 12, 11, 0.12);
+  pointer-events: none;
+}
+.fp-dot::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: #fff;
+}
+.fp-label {
+  margin: 0.2rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8073;
+}
+.fp-previews {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-end;
+}
+.fp-preview {
+  margin: 0;
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+}
+.fp-preview img {
+  display: block;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 0 0 1px #e8dfcf;
+}
+.fp-preview.is-portrait img {
+  width: 72px;
+  height: 96px;
+}
+.fp-preview.is-square img {
+  width: 88px;
+  height: 88px;
+}
+.fp-preview.is-landscape img {
+  width: 132px;
+  height: 74px;
+}
+.fp-preview figcaption {
+  font-size: 0.7rem;
+  color: #8a8073;
+}
+
+/* Bouton « Cadrer » sur chaque vignette de l'éditeur */
+.ed-photo-focus {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(14, 12, 11, 0.72);
+  color: #fff;
+  font: inherit;
+  font-size: 0.68rem;
+  cursor: pointer;
+}
+.ed-photo-focus.is-set {
+  background: rgba(46, 125, 80, 0.85);
+}
+.ed-photo-focus:disabled {
+  opacity: 0.5;
+  cursor: default;
+}

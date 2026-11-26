@@ -1,0 +1,355 @@
+/* =====================================================================
+   Kit d'interface : notifications, fenêtres, chargement
+   ===================================================================== */
+:root {
+  --ui-ink: #1f1b17;
+  --ui-muted: #7a7068;
+  --ui-line: #ebe3d6;
+  --ui-onyx: #0e0c0b;
+  --ui-gold: #c9a46a;
+  --ui-green: #3f8a50;
+  --ui-red: #b04a3a;
+  --ui-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+
+/* ---------- Roue de chargement ---------- */
+.ui-spinner {
+  display: inline-block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  vertical-align: -0.15em;
+  animation: ui-spin 0.7s linear infinite;
+}
+button .ui-spinner,
+a .ui-spinner {
+  margin-right: 0.45em;
+}
+@keyframes ui-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Bouton en cours d'action : légère pulsation */
+[aria-busy='true'] {
+  cursor: progress !important;
+}
+
+/* ---------- Notifications ---------- */
+.ui-toasts {
+  position: fixed;
+  z-index: 1000;
+  right: 1.2rem;
+  bottom: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.ui-toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  max-width: min(420px, calc(100vw - 2rem));
+  padding: 0.7rem 0.6rem 0.7rem 0.8rem;
+  border-radius: 14px;
+  background: var(--ui-onyx);
+  color: #f6f0e7;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.25);
+  animation: ui-toast-in 0.35s var(--ui-ease);
+}
+.ui-toast-icon {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: rgba(246, 240, 231, 0.15);
+}
+.ui-toast.is-success .ui-toast-icon {
+  background: var(--ui-green);
+  color: #fff;
+}
+.ui-toast.is-error {
+  background: #3a1612;
+}
+.ui-toast.is-error .ui-toast-icon {
+  background: var(--ui-red);
+  color: #fff;
+}
+.ui-toast-text {
+  flex: 1;
+  min-width: 0;
+}
+.ui-toast-close {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(246, 240, 231, 0.6);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.ui-toast-close:hover {
+  background: rgba(246, 240, 231, 0.1);
+  color: #fff;
+}
+@keyframes ui-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+  }
+}
+/* Téléphone : en haut de l'écran, pour ne jamais cacher les barres du bas */
+@media (max-width: 900px) {
+  .ui-toasts {
+    top: calc(0.7rem + env(safe-area-inset-top));
+    bottom: auto;
+    left: 0.7rem;
+    right: 0.7rem;
+    align-items: stretch;
+  }
+  .ui-toast {
+    max-width: none;
+  }
+  @keyframes ui-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(-12px);
+    }
+  }
+}
+
+/* ---------- Fenêtre modale ---------- */
+.ui-modal-root {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  padding: 1.2rem;
+}
+.ui-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 12, 11, 0.5);
+  backdrop-filter: blur(3px);
+  animation: ui-fade 0.25s ease;
+}
+.ui-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-height: min(86vh, 760px);
+  border-radius: 22px;
+  background: #fff;
+  color: var(--ui-ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 15px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+  animation: ui-pop 0.3s var(--ui-ease);
+}
+.ui-modal.is-sm {
+  max-width: 420px;
+}
+.ui-modal.is-md {
+  max-width: 560px;
+}
+.ui-modal.is-lg {
+  max-width: 760px;
+}
+.ui-grabber {
+  display: none;
+}
+.ui-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 1.2rem 0.4rem;
+}
+.ui-modal-head h2 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  line-height: 1.25;
+}
+.ui-modal-close {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: #f4efe6;
+  color: var(--ui-muted);
+  font-size: 1.3rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.ui-modal-close:hover {
+  background: #ebe3d6;
+  color: var(--ui-ink);
+}
+.ui-modal-body {
+  padding: 0.6rem 1.2rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  gap: 0.9rem;
+}
+.ui-modal-foot {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.8rem 1.2rem calc(1rem + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--ui-line);
+}
+.ui-confirm-text {
+  color: var(--ui-muted);
+  line-height: 1.5;
+}
+@keyframes ui-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes ui-pop {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+/* Téléphone : la fenêtre monte du bas, comme une feuille */
+@media (max-width: 640px) {
+  .ui-modal-root {
+    place-items: end stretch;
+    padding: 0;
+  }
+  .ui-modal,
+  .ui-modal.is-sm,
+  .ui-modal.is-md,
+  .ui-modal.is-lg {
+    max-width: none;
+    max-height: 92vh;
+    border-radius: 22px 22px 0 0;
+    animation: ui-sheet 0.35s var(--ui-ease);
+  }
+  .ui-grabber {
+    display: block;
+    width: 40px;
+    height: 4px;
+    margin: 0.55rem auto 0;
+    border-radius: 99px;
+    background: #ddd3c3;
+  }
+  .ui-modal-head {
+    padding-top: 0.6rem;
+  }
+  .ui-modal-foot {
+    flex-direction: column-reverse;
+  }
+  .ui-modal-foot .ui-btn {
+    width: 100%;
+  }
+}
+@keyframes ui-sheet {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* ---------- Boutons du kit ---------- */
+.ui-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+.ui-btn:active {
+  transform: scale(0.98);
+}
+.ui-btn-primary {
+  background: var(--ui-onyx);
+  color: #f6f0e7;
+}
+.ui-btn-danger {
+  background: var(--ui-red);
+  color: #fff;
+}
+.ui-btn-ghost {
+  background: #f4efe6;
+  color: var(--ui-ink);
+}
+.ui-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ---------- Barre de progression de navigation ---------- */
+.ui-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1100;
+  height: 3px;
+  width: 0;
+  background: linear-gradient(90deg, #a77c3c, #e8d5b5, #c9a46a);
+  box-shadow: 0 0 10px rgba(201, 164, 106, 0.7);
+  transition: width 0.25s ease, opacity 0.3s ease;
+  pointer-events: none;
+}
+.ui-progress:not(.is-running):not(.is-done) {
+  opacity: 0;
+  transition: none;
+}
+.ui-progress.is-running {
+  animation: ui-progress 8s cubic-bezier(0.1, 0.7, 0.2, 1) forwards;
+}
+.ui-progress.is-done {
+  width: 100% !important;
+  opacity: 0;
+  animation: none;
+}
+@keyframes ui-progress {
+  0% {
+    width: 0;
+  }
+  15% {
+    width: 35%;
+  }
+  100% {
+    width: 92%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast,
+  .ui-modal,
+  .ui-backdrop {
+    animation: none !important;
+  }
+}

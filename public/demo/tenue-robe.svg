@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 800">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6F0E6"/>
+      <stop offset="1" stop-color="#EADFCB"/>
+    </linearGradient>
+    <linearGradient id="dress" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#A9B99B"/>
+      <stop offset="1" stop-color="#7F946F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#E9D4A7"/>
+      <stop offset="0.5" stop-color="#C9A46A"/>
+      <stop offset="1" stop-color="#9A7640"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#bg)"/>
+  <circle cx="300" cy="330" r="230" fill="#fff" opacity="0.45"/>
+  <!-- cintre -->
+  <path d="M300 92 q0 -26 20 -26 q18 0 18 18 q0 14 -38 30" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 114 L200 168 L400 168 Z" fill="none" stroke="url(#gold)" stroke-width="5" stroke-linejoin="round"/>
+  <!-- robe -->
+  <path d="M262 166 C255 210 248 236 252 270 L232 300 C240 312 256 318 300 318 C344 318 360 312 368 300 L348 270 C352 236 345 210 338 166 C326 178 312 184 300 184 C288 184 274 178 262 166 Z" fill="url(#dress)"/>
+  <path d="M232 300 C190 420 160 560 120 712 C200 736 400 736 480 712 C440 560 410 420 368 300 C344 312 256 312 232 300 Z" fill="url(#dress)"/>
+  <path d="M232 300 C256 316 344 316 368 300" fill="none" stroke="url(#gold)" stroke-width="7"/>
+  <path d="M300 320 C292 460 270 600 250 728 M300 320 C318 470 340 600 372 726" fill="none" stroke="#6E8260" stroke-width="2" opacity="0.6"/>
+  <g fill="url(#gold)">
+    <circle cx="300" cy="300" r="9"/>
+    <circle cx="282" cy="302" r="4"/>
+    <circle cx="318" cy="302" r="4"/>
+  </g>
+</svg>

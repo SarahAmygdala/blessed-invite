@@ -1,0 +1,333 @@
+/* =====================================================================
+   Admin — paiements : avances, solde, date de paiement
+   ===================================================================== */
+
+/* ---------- Badge « Avance » ---------- */
+.pay-partial {
+  background: #e8eff8;
+  color: #2f5d8a;
+  box-shadow: inset 0 0 0 1px #c9d9ec;
+}
+/* Petit camembert : part déjà versée */
+.pay-pie {
+  flex: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: conic-gradient(#2f5d8a var(--pct, 50%), #c9d9ec 0);
+}
+.pay-wrap {
+  display: inline-grid;
+  justify-items: start;
+  gap: 0.2rem;
+}
+.pay-wrap small {
+  font-size: 0.7rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.pay-wrap small:empty {
+  display: none;
+}
+.ord-row.is-partial td:first-child {
+  box-shadow: inset 4px 0 0 #6f97c3;
+}
+.ord-amount.is-partial {
+  background: #f5f8fc;
+  border-color: #d6e2f0;
+}
+@media (max-width: 760px) {
+  .ord-row.is-partial {
+    box-shadow: inset 4px 0 0 #6f97c3;
+  }
+  .pay-wrap {
+    justify-items: end;
+  }
+}
+
+/* ---------- Panneau Paiement (fiche commande) ---------- */
+.pp {
+  margin-bottom: 1rem;
+  border-left: 4px solid #e5bf72 !important;
+}
+.pp.is-paid {
+  border-left-color: var(--green) !important;
+}
+.pp.is-partial {
+  border-left-color: #6f97c3 !important;
+}
+.pp.is-none {
+  border-left-color: var(--line) !important;
+}
+.pp-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  margin-bottom: 0.8rem;
+}
+.pp-head h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+.pp-date {
+  margin: 0;
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: #e7f0e7;
+  color: var(--green);
+  font-size: 0.82rem;
+}
+.pp-figures {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.pp-figures > div {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 12px;
+  background: #faf7f1;
+}
+.pp-figures span {
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pp-figures strong {
+  font-size: 1.05rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.pp-in strong {
+  color: var(--green);
+}
+.pp-left {
+  background: #fff8ea !important;
+}
+.pp-left strong {
+  color: #9a6a12;
+}
+.pp-bar {
+  height: 8px;
+  margin: 0.8rem 0 0.3rem;
+  border-radius: 99px;
+  background: #f1ece3;
+  overflow: hidden;
+}
+.pp-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width 0.6s ease;
+}
+.pp.is-partial .pp-bar i {
+  background: #6f97c3;
+}
+.pp-pct {
+  margin: 0 0 0.6rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* Historique des versements */
+.pp-list {
+  list-style: none;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  display: grid;
+}
+.pp-list li {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.55rem 0;
+}
+.pp-list li + li {
+  border-top: 1px solid #f1ece3;
+}
+.pp-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  margin-top: 0.35rem;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 0 3px #e7f0e7;
+}
+.pp-item {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+}
+.pp-item strong {
+  font-size: 0.92rem;
+}
+.pp-item small {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.pp-item q {
+  font-size: 0.78rem;
+  font-style: italic;
+  color: var(--muted);
+}
+.pp-del {
+  border: 0;
+  background: none;
+  padding: 0.2rem 0.3rem;
+  font: inherit;
+  font-size: 0.75rem;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.2s, color 0.2s;
+}
+.pp-list li:hover .pp-del,
+.pp-del:focus-visible {
+  opacity: 1;
+}
+.pp-del:hover {
+  color: var(--red);
+}
+.pp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.9rem;
+}
+
+/* Fenêtre « Enregistrer un versement » (rendue hors de .adm) */
+.pp-form {
+  display: grid;
+  gap: 0.8rem;
+}
+.pp-field {
+  display: grid;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.pp-field > span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6b645b;
+}
+.pp-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.6rem;
+}
+.pp-quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: -0.3rem;
+}
+.pp-quick button {
+  border: 1px solid #e3dccf;
+  border-radius: 999px;
+  background: #fff;
+  padding: 0.3rem 0.7rem;
+  font: inherit;
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+.pp-quick button.is-active {
+  background: #0e0c0b;
+  border-color: #0e0c0b;
+  color: #f6f0e7;
+}
+.pp-note {
+  margin: -0.3rem 0 0;
+  font-size: 0.78rem;
+  color: #2f5d8a;
+}
+.pp-error {
+  margin: 0;
+  font-size: 0.8rem;
+  color: #b04a3a;
+}
+
+@media (max-width: 640px) {
+  .pp-figures {
+    gap: 0.4rem;
+  }
+  .pp-figures > div {
+    padding: 0.5rem 0.55rem;
+  }
+  .pp-figures span {
+    font-size: 0.6rem;
+    letter-spacing: 0.04em;
+  }
+  .pp-figures strong {
+    font-size: 0.88rem;
+  }
+  .pp-del {
+    opacity: 1;
+  }
+  .pp-actions .btn {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+}
+
+/* Bloc « Reçu de paiement » */
+.pp-receipt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem 1rem;
+  margin-top: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  background: #faf7f1;
+  border: 1px solid #efe7d8;
+  transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+.pp-receipt.is-fresh {
+  background: #eef5ee;
+  border-color: #b9d4b9;
+  box-shadow: 0 0 0 4px rgba(79, 122, 82, 0.12);
+}
+.pp-receipt-text {
+  display: grid;
+}
+.pp-receipt-text strong {
+  font-size: 0.9rem;
+}
+.pp-receipt-text small {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.pp-receipt.is-fresh .pp-receipt-text small {
+  color: var(--green);
+  font-weight: 600;
+}
+.pp-receipt-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.pp-wa {
+  background: #1f9d55 !important;
+  border-color: #1f9d55 !important;
+  color: #fff !important;
+}
+@media (max-width: 640px) {
+  .pp-receipt-btns {
+    width: 100%;
+  }
+  .pp-receipt-btns .btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .pp-receipt-btns .pp-wa {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,380 @@
+/* =====================================================================
+   Espace client — mobile : liste compacte, actions en menu, ajout en
+   fenêtre, bouton flottant, éditeur en accordéon
+   ===================================================================== */
+/* Les fenêtres sont rendues hors de .cs : on leur redonne les couleurs de l'espace */
+.ui-modal-root {
+  --bg: #f8f5ef;
+  --card: #ffffff;
+  --ink: #1f1b17;
+  --muted: #7a7068;
+  --line: #ebe3d6;
+  --gold: #c9a46a;
+  --gold-deep: #9a7640;
+  --onyx: #0e0c0b;
+  --green: #3f8a50;
+  --red: #b04a3a;
+  --amber: #b7862b;
+  --wa: #1fa855;
+  --ease: cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.ui-modal .cs-segment {
+  display: flex;
+  margin: 0;
+}
+.ui-modal .cs-segment button {
+  flex: 1;
+  min-height: 40px;
+}
+.cs-modal-form {
+  display: grid;
+  gap: 0.9rem;
+}
+.cs-modal-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: flex-end;
+}
+.cs-grow {
+  flex: 1 1 160px;
+}
+.cs-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.cs-check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--onyx);
+}
+.cs-danger-text {
+  color: var(--red) !important;
+  margin-right: auto;
+}
+.cs-pagehead-actions {
+  display: flex;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+/* Filtres + recherche collants */
+.cs-listbar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  margin: 0 -1.1rem 0.6rem;
+  padding: 0.6rem 1.1rem 0.2rem;
+  background: linear-gradient(var(--bg) 85%, rgba(248, 245, 239, 0));
+}
+.cs-listbar .cs-filters {
+  margin-bottom: 0.5rem;
+}
+.cs-listbar .cs-search {
+  margin-bottom: 0.4rem;
+}
+
+/* Carte invité compacte */
+.cs-guest-main {
+  align-items: center;
+}
+.cs-guest-info {
+  flex: 1;
+}
+.cs-avatar {
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 600;
+  font-size: 0.95rem;
+  background: #f3eee5;
+  color: var(--muted);
+}
+.cs-avatar.is-yes {
+  background: #e3f0e3;
+  color: var(--green);
+}
+.cs-avatar.is-no {
+  background: #f8e3df;
+  color: var(--red);
+}
+.cs-guest-actions {
+  align-items: center;
+}
+.cs-more {
+  margin-left: auto;
+  width: 38px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--muted);
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.cs-more:hover {
+  color: var(--ink);
+  border-color: var(--gold);
+}
+.cs-more-list {
+  display: flex;
+  width: 100%;
+  margin-top: 0.8rem;
+  justify-content: center;
+}
+.cs-empty-state {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--muted);
+}
+.cs-empty-state > span {
+  font-size: 1.8rem;
+  color: var(--gold);
+}
+.cs-empty-state p {
+  margin: 0;
+}
+
+/* Menu d'actions (feuille) */
+.cs-sheet-actions {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0 -0.4rem;
+}
+.cs-sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  min-height: 50px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--ink) !important;
+  font: inherit;
+  font-size: 0.95rem;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cs-sheet-item:hover,
+.cs-sheet-item:focus-visible {
+  background: #f6f1e8;
+}
+.cs-sheet-item i {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  background: #f3eee5;
+  font-size: 0.95rem;
+}
+.cs-sheet-item.is-danger {
+  color: var(--red) !important;
+}
+.cs-sheet-item.is-danger i {
+  background: #f8e3df;
+}
+
+/* Plan de table : formulaires dans une fenêtre */
+.ui-modal .tp-add,
+.ui-modal .tp-menu {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  animation: none;
+}
+.ui-modal .tp-menu-actions .cs-btn-ghost {
+  display: none;
+}
+
+/* Éditeur : sections repliables (accordéon) */
+.ed-jump a.is-open {
+  border-color: var(--gold);
+  background: #fbf4e6;
+}
+.ed-acc-head {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ed-acc-head .cs-card-title {
+  flex: 1;
+  margin: 0 !important;
+}
+.ed-acc-sum {
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.ed-acc-chev {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f3eee5;
+  color: var(--muted);
+  font-size: 0.8rem;
+  transition: transform 0.25s var(--ease);
+}
+.ed-section.is-open .ed-acc-chev {
+  transform: rotate(180deg);
+}
+.ed-acc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  animation: ed-acc-in 0.25s var(--ease);
+}
+.ed-section:not(.is-open) .ed-acc-body {
+  display: none;
+}
+.ed-section:not(.is-open) {
+  gap: 0;
+}
+.ed-section.has-error .ed-acc-chev {
+  background: #f8e3df;
+  color: var(--red);
+}
+.ed-acc-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin: -0.4rem 0 0.6rem;
+}
+.ed-acc-tools button {
+  border: 0;
+  background: none;
+  color: var(--gold-deep);
+  font: inherit;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@keyframes ed-acc-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+/* Bouton flottant : seulement sur téléphone */
+.cs-fab {
+  display: none;
+}
+@media (max-width: 900px) {
+  .cs-hide-mobile {
+    display: none !important;
+  }
+  .cs-fab {
+    position: fixed;
+    right: 1rem;
+    bottom: calc(80px + env(safe-area-inset-bottom));
+    z-index: 35;
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 56px;
+    border: 0;
+    border-radius: 18px;
+    background: var(--bi-gold-gradient);
+    color: #1b1408;
+    font-size: 1.8rem;
+    line-height: 1;
+    box-shadow: 0 12px 28px rgba(154, 118, 64, 0.45);
+    cursor: pointer;
+    animation: cs-fab-in 0.4s var(--ease);
+  }
+  .cs-fab:active {
+    transform: scale(0.94);
+  }
+  .cs-guest {
+    padding: 0.75rem 0.85rem;
+  }
+  .cs-guest-actions {
+    margin-top: 0.6rem;
+  }
+  .cs-guest-actions .cs-btn-sm {
+    flex: 1;
+    justify-content: center;
+  }
+  /* Laisse la place au bouton flottant en bas de liste */
+  .cs-guests:last-child,
+  .cs-more-list {
+    margin-bottom: 4.5rem;
+  }
+  .cs-pagehead h2 {
+    font-size: 1.3rem;
+  }
+  /* Éditeur : menu des sections collant, cartes plus serrées */
+  .ed-jump {
+    position: sticky;
+    top: 0;
+    z-index: 15;
+    margin-left: -1.1rem;
+    margin-right: -1.1rem;
+    padding: 0.5rem 1.1rem;
+    background: var(--bg);
+  }
+  .ed-section {
+    padding: 0.9rem 1rem;
+  }
+}
+/* Tableau de bord sur téléphone : raccourcis en bandeau horizontal (au lieu de 2 lignes de cartes) */
+@media (max-width: 640px) {
+  .cs-quick:not(.cs-quick-2) {
+    display: flex;
+    gap: 0.6rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-left: -1.1rem;
+    margin-right: -1.1rem;
+    padding: 0 1.1rem 0.2rem;
+  }
+  .cs-quick:not(.cs-quick-2)::-webkit-scrollbar {
+    display: none;
+  }
+  .cs-quick:not(.cs-quick-2) .cs-quick-item {
+    flex: 0 0 62%;
+    scroll-snap-align: start;
+    padding: 0.8rem 0.9rem;
+  }
+  .cs-overview-stats .cs-stat {
+    padding: 0.8rem;
+  }
+}
+@keyframes cs-fab-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}

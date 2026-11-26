@@ -1,0 +1,102 @@
+/* Compte client — « Mon profil » */
+.pf-back {
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #8c6d2f;
+  text-decoration: none;
+}
+.pf-back:hover {
+  text-decoration: underline;
+}
+.pf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.pf-card {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.3rem 1.4rem;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid #e9e2d6;
+}
+.pf-card h2 {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 1.25rem;
+}
+.pf-hint {
+  margin: -0.4rem 0 0;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: #7a7268;
+}
+.pf-form {
+  display: grid;
+  gap: 0.8rem;
+}
+.pf-field {
+  display: grid;
+  gap: 0.3rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid #f1ece3;
+}
+.pf-field > span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5d564e;
+}
+.pf-readonly {
+  margin: 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: #f6f2ea;
+  color: #5d564e;
+  overflow-wrap: anywhere;
+}
+.pf-field small {
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #8a8178;
+}
+.pf-field a,
+.pf-form small a {
+  color: #8c6d2f;
+}
+.pf-btn {
+  justify-self: start;
+  border: 1px solid #e3dccf;
+  border-radius: 999px;
+  padding: 0.65rem 1.2rem;
+  background: #fff;
+  color: #2b2925;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pf-btn-dark {
+  border-color: #0e0c0b;
+  background: #0e0c0b;
+  color: #f6f0e7;
+}
+.pf-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+@media (max-width: 760px) {
+  .pf-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-card {
+    padding: 1.1rem 1rem;
+  }
+  .pf-btn {
+    justify-self: stretch;
+  }
+}

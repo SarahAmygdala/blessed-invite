@@ -1,0 +1,281 @@
+/* =====================================================================
+   Espace client — réponses modifiées (invité qui change d'avis)
+   ===================================================================== */
+.ch-alert {
+  margin: 0 0 1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: #fff8ea;
+  border: 1px solid #efd9a8;
+  box-shadow: 0 8px 24px rgba(154, 106, 18, 0.08);
+  animation: ch-in 0.4s ease both;
+}
+@keyframes ch-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+.ch-head {
+  display: flex;
+  gap: 0.8rem;
+  align-items: flex-start;
+}
+.ch-badge {
+  flex: none;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.4rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #d99a22;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.ch-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+.ch-head p {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.ch-list {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem;
+}
+.ch-list li {
+  display: flex;
+  gap: 0.65rem;
+  padding: 0.55rem 0.7rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.ch-dot {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  background: #d99a22;
+}
+.ch-list li.is-no .ch-dot {
+  background: var(--red, #b04a3a);
+}
+.ch-list li.is-yes .ch-dot {
+  background: var(--green, #4f7a52);
+}
+.ch-list li > div {
+  display: grid;
+  min-width: 0;
+}
+.ch-list p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+.ch-impact {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #9a6a12;
+}
+.ch-list time {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.ch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+}
+
+/* Fil d'activité : réponse modifiée */
+.db-feed li.is-change .db-feed-dot {
+  background: #fff1d6;
+  color: #9a6a12;
+}
+.db-feed-tag {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.05rem 0.45rem;
+  border-radius: 999px;
+  background: #fff1d6;
+  color: #9a6a12;
+  font-size: 0.66rem;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+/* =====================================================================
+   Carte invité : structure simple et régulière
+   nom + statut · encadré « Réponse modifiée » (1 ligne) · message · boutons
+   ===================================================================== */
+.iv-change {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.65rem 0 0;
+  padding: 0.45rem 0.6rem;
+  border-radius: 10px;
+  background: #f7f3ec;
+  border: 1px solid #ece4d6;
+}
+.iv-change.is-new {
+  background: #fff6e4;
+  border-color: #f1d9a6;
+}
+/* Ordinateur : l'encadré prend juste la place de son contenu */
+@media (min-width: 901px) {
+  .iv-change {
+    width: fit-content;
+    max-width: 100%;
+    gap: 0.9rem;
+  }
+}
+.iv-change-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #8a8178;
+  white-space: nowrap;
+}
+.iv-change.is-new .iv-change-label {
+  color: #a8700f;
+}
+.iv-change-label i {
+  font-style: normal;
+  font-size: 0.85rem;
+}
+.iv-change-values {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-width: 0;
+}
+.iv-chip {
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  background: #ede8df;
+  color: #6f675e;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.iv-chip.is-yes {
+  background: #e3f0e3;
+  color: #3f6a42;
+}
+.iv-chip.is-no {
+  background: #fbe4dc;
+  color: #a23f2c;
+}
+.iv-chip.is-old {
+  opacity: 0.55;
+  text-decoration: line-through;
+}
+.iv-arrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #b8a888;
+}
+
+/* Message de l'invité : une ligne discrète */
+.cs .cs-guest-msg {
+  margin: 0.55rem 0 0;
+  padding: 0 0 0 0.6rem;
+  border: 0;
+  border-left: 2px solid #e2d3b6;
+  background: none;
+  font-size: 0.82rem;
+  color: #7a7268;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Boutons : même rangée pour toutes les cartes */
+.cs .cs-guest-actions {
+  margin-top: 0.7rem;
+}
+.cs .iv-wa-outline {
+  gap: 0.4rem;
+  color: #23784a !important;
+  border-color: #cfe5d6 !important;
+  background: #f6fbf7 !important;
+}
+.cs .iv-wa-outline:hover {
+  border-color: #23784a !important;
+}
+
+@media (max-width: 900px) {
+  .cs .cs-guest {
+    padding: 0.8rem 0.85rem;
+  }
+  .cs .cs-guest-actions {
+    margin-top: 0.6rem;
+  }
+  .cs .cs-guest-actions .cs-btn-sm {
+    padding-top: 0.55rem;
+    padding-bottom: 0.55rem;
+  }
+  .cs .cs-more {
+    height: 36px;
+  }
+  /* Très étroit : l'encadré passe sur deux lignes proprement */
+  .iv-change {
+    flex-wrap: wrap;
+  }
+  /* La notification flottante ne doit pas cacher le bas de la liste */
+  .cs-main:has(.nf-bubble) .cs-guests:last-child,
+  .cs-main:has(.nf-bubble) .cs-more-list {
+    margin-bottom: 7rem;
+  }
+}
+
+/* Pastilles du menu */
+.cs-nav-badge,
+.cs-tab-badge {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: #d99a22;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.cs-nav-badge {
+  margin-left: auto;
+}
+.cs-tabbar a {
+  position: relative;
+}
+.cs-tab-badge {
+  position: absolute;
+  top: 4px;
+  left: calc(50% + 6px);
+  box-shadow: 0 0 0 2px #fff;
+}
+
+@media (max-width: 640px) {
+  .ch-alert {
+    padding: 0.85rem 0.9rem;
+  }
+  .ch-actions .cs-btn {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+}

@@ -1,0 +1,1011 @@
+/* =====================================================================
+   Compte client — « Mes événements » (et base commune à « Mon profil »)
+   ===================================================================== */
+.me-page {
+  min-height: 100svh;
+  padding: 1.4rem 1.2rem 4rem;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(201, 164, 106, 0.22), transparent 45%),
+    radial-gradient(ellipse at 100% 100%, rgba(143, 164, 130, 0.12), transparent 50%),
+    #f6f3ed;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  color: #2b2925;
+}
+.me-page > * {
+  width: min(920px, 100%);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Barre du haut ---------- */
+.me-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+.me-brand {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #8c6d2f;
+  text-decoration: none;
+}
+.me-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.me-avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.8rem 0.25rem 0.25rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #e9e2d6;
+  color: #2b2925;
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: border-color 0.2s;
+}
+.me-avatar:hover {
+  border-color: #c9a46a;
+}
+.me-avatar span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0e0c0b;
+  color: #e8d5b5;
+  font-weight: 700;
+}
+.me-avatar em {
+  font-style: normal;
+}
+.me-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid #e9e2d6;
+  background: #fff;
+  color: #6f675e;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+.me-icon-btn:hover {
+  color: #b04a3a;
+  border-color: #e7c6be;
+}
+
+/* ---------- En-tête ---------- */
+.me-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+.me-head h1 {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  line-height: 1.1;
+}
+.me-sub {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: #7a7268;
+}
+.me-email::before {
+  content: ' · ';
+}
+.me-head-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+.me-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.7rem 1.15rem;
+  border-radius: 999px;
+  border: 1px solid #e3dccf;
+  background: #fff;
+  color: #2b2925;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.me-btn:hover {
+  border-color: #c9a46a;
+}
+.me-btn-dark,
+.me-btn-gold {
+  border-color: #0e0c0b;
+  background: #0e0c0b;
+  color: #f6f0e7;
+}
+.me-btn-dark:hover,
+.me-btn-gold:hover {
+  transform: translateY(-1px);
+  border-color: #0e0c0b;
+}
+.me-btn-gold {
+  background: linear-gradient(135deg, #a77c3c, #c9a46a 55%, #e8d5b5);
+  border-color: transparent;
+  color: #1b1408;
+}
+
+/* ---------- Sections ---------- */
+.me-section + .me-section {
+  margin-top: 2rem;
+}
+.me-section h3 {
+  margin: 0 0 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8a8178;
+}
+.me-list {
+  display: grid;
+  gap: 1rem;
+}
+
+/* ---------- Carte événement : téléphone + informations ---------- */
+.me-event {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.6rem;
+  align-items: center;
+  padding: 1.4rem 1.6rem;
+  border-radius: 24px;
+  background: #fff;
+  border: 1px solid #ece5d9;
+  box-shadow: 0 18px 40px -24px rgba(80, 60, 20, 0.25);
+  animation: me-in 0.5s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+}
+@keyframes me-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.me-event.is-past {
+  opacity: 0.75;
+}
+.me-phone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  /* Fond doré derrière le téléphone */
+  padding: 0.6rem 1.2rem 0.4rem;
+  border-radius: 20px;
+  background: radial-gradient(circle at 50% 30%, rgba(201, 164, 106, 0.28), transparent 65%);
+}
+.me-phone .s-phone {
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.3);
+  transition: transform 0.35s cubic-bezier(0.22, 0.8, 0.24, 1);
+}
+.me-phone:hover .s-phone {
+  transform: translateY(-4px) rotate(-1deg);
+}
+.me-phone-hint {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #8c6d2f;
+  opacity: 0.8;
+}
+.me-event-body {
+  min-width: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.me-event-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.me-kicker {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8c6d2f;
+}
+.me-event h2,
+.me-pending h2 {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.5vw, 1.9rem);
+  line-height: 1.15;
+}
+.me-meta {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: #7a7268;
+}
+.me-cap {
+  text-transform: capitalize;
+}
+.me-days {
+  flex: none;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: #f6efe1;
+  color: #8c6d2f;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.me-days.is-soon {
+  background: #0e0c0b;
+  color: #e8d5b5;
+}
+.me-days.is-past {
+  background: #f1ede6;
+  color: #8a8178;
+}
+.me-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+/* Pastilles (certaines sont des liens : paiement, réponses modifiées) */
+.me-tags > span,
+.me-tags > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: #f6f1e8;
+  max-width: 100%;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: #6f675e;
+}
+/* Si une pastille passe sur 2 lignes (colonne étroite sur téléphone), elle reste jolie */
+.me-tags > a {
+  border-radius: 12px;
+}
+.me-status i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d99a22;
+}
+.me-tags .me-status.is-live {
+  background: #e7f0e7;
+  color: #4f7a52;
+  font-weight: 600;
+}
+.me-status.is-live i {
+  background: #4f7a52;
+  box-shadow: 0 0 0 3px rgba(79, 122, 82, 0.18);
+}
+.me-tags .me-alert {
+  background: #d99a22;
+  color: #fff;
+  font-weight: 700;
+}
+.me-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0.3rem 0 0;
+}
+.me-stats > div {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 14px;
+  background: #faf7f1;
+}
+.me-stats dt {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a8178;
+}
+.me-stats dd {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1.1;
+}
+.me-stats dd small {
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.78rem;
+  color: #9a9186;
+}
+.me-bar {
+  height: 4px;
+  margin-top: 0.3rem;
+  border-radius: 99px;
+  background: #ece5d9;
+  overflow: hidden;
+}
+.me-bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #4f7a52;
+}
+.me-note {
+  margin: 0.2rem 0 0;
+  font-size: 0.86rem;
+  color: #7a7268;
+}
+.me-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+
+/* ---------- Commande en préparation ---------- */
+.me-pending {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.2rem 1.3rem;
+  border-radius: 20px;
+  border: 1px dashed #d9cfbe;
+  background: rgba(255, 255, 255, 0.6);
+}
+.me-pending-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: #f6efe1;
+  color: #8c6d2f;
+  font-size: 1.1rem;
+}
+.me-pending > div {
+  display: grid;
+  gap: 0.3rem;
+}
+
+/* ---------- Ajouter un événement ---------- */
+.me-add {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.2rem;
+  padding: 1.1rem 1.3rem;
+  border-radius: 20px;
+  border: 1.5px dashed #d4c6ac;
+  color: #2b2925;
+  text-decoration: none;
+  transition: border-color 0.2s, background 0.2s;
+}
+.me-add:hover {
+  border-color: #c9a46a;
+  background: rgba(255, 255, 255, 0.6);
+}
+.me-add > span {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #0e0c0b;
+  color: #e8d5b5;
+  font-size: 1.4rem;
+}
+.me-add div {
+  display: grid;
+  gap: 0.15rem;
+}
+.me-add strong {
+  font-size: 0.95rem;
+}
+.me-add small {
+  font-size: 0.8rem;
+  color: #7a7268;
+}
+
+/* ---------- Tablette et téléphone : petit téléphone à gauche, infos à droite, le reste en dessous ---------- */
+@media (max-width: 760px) {
+  .me-event {
+    grid-template-columns: auto minmax(0, 1fr);
+    /* 4 lignes d'infos à côté du téléphone : la dernière prend la hauteur restante */
+    grid-template-rows: auto auto auto 1fr;
+    gap: 0.45rem 1rem;
+    padding: 1rem;
+    align-items: start;
+  }
+  .me-event-body {
+    display: contents;
+  }
+  .me-phone {
+    grid-column: 1;
+    grid-row: 1 / span 4;
+    padding: 0.3rem 0.4rem 0.2rem;
+  }
+  .me-stats {
+    margin-top: 0.5rem;
+  }
+  /* Le téléphone est réduit (la largeur passe par la variable --w du composant) */
+  .me-phone .s-phone {
+    --w: 104 !important;
+  }
+  .me-phone-hint {
+    font-size: 0.68rem;
+  }
+  .me-event-top,
+  .me-event h2,
+  .me-meta,
+  .me-tags {
+    grid-column: 2;
+  }
+  .me-event-top {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    align-self: start;
+  }
+  .me-stats,
+  .me-note,
+  .me-actions {
+    grid-column: 1 / -1;
+  }
+  .me-actions {
+    flex-direction: column;
+  }
+  .me-actions .me-btn {
+    width: 100%;
+    padding: 0.85rem 1rem;
+  }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 600px) {
+  .me-page {
+    padding: 0.9rem 0.85rem 3rem;
+  }
+  .me-top {
+    margin-bottom: 1.2rem;
+  }
+  /* Profil : avatar seul pour gagner de la place */
+  .me-avatar {
+    padding: 0.25rem;
+  }
+  .me-avatar em {
+    display: none;
+  }
+  .me-head {
+    margin-bottom: 1.2rem;
+  }
+  .me-head > div {
+    width: 100%;
+  }
+  .me-email {
+    display: block;
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+  }
+  .me-email::before {
+    content: '';
+  }
+  .me-new {
+    width: 100%;
+    padding: 0.85rem 1rem;
+  }
+  .me-head-actions {
+    width: 100%;
+  }
+  .me-head-actions > * {
+    flex: 1;
+  }
+  .me-stats {
+    gap: 0.35rem;
+  }
+  .me-stats > div {
+    padding: 0.55rem 0.6rem;
+  }
+  .me-stats dd {
+    font-size: 1.25rem;
+  }
+  .me-stats dt {
+    font-size: 0.6rem;
+    letter-spacing: 0.06em;
+  }
+}
+
+/* ---------- Prochain événement ---------- */
+.me-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+  padding: 1.3rem 1.5rem;
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 100% 0%, rgba(201, 164, 106, 0.35), transparent 60%), #0e0c0b;
+  color: #f6f0e7;
+  text-decoration: none;
+  box-shadow: 0 22px 44px -22px rgba(14, 12, 11, 0.6);
+  transition: transform 0.25s;
+}
+.me-hero:hover {
+  transform: translateY(-2px);
+}
+.me-hero-text {
+  display: grid;
+  gap: 0.2rem;
+  min-width: 0;
+}
+.me-hero-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #c9a46a;
+}
+.me-hero-text strong {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 4vw, 1.9rem);
+  line-height: 1.15;
+  color: #f3e3c4;
+}
+.me-hero-text small {
+  font-size: 0.84rem;
+  color: rgba(246, 240, 231, 0.7);
+}
+.me-hero-count {
+  flex: none;
+  display: grid;
+  justify-items: center;
+  padding: 0.7rem 1rem;
+  border-radius: 16px;
+  background: rgba(246, 240, 231, 0.08);
+  border: 1px solid rgba(232, 213, 181, 0.22);
+}
+.me-hero-count strong {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 2.2rem;
+  line-height: 1;
+  color: #e8d5b5;
+}
+.me-hero-count span {
+  margin-top: 0.2rem;
+  font-size: 0.7rem;
+  color: rgba(246, 240, 231, 0.65);
+}
+
+/* ---------- Paiement de la commande ---------- */
+.me-tags .me-pay {
+  text-decoration: none;
+  font-weight: 600;
+}
+.me-tags .me-pay.is-paid {
+  background: #e7f0e7;
+  color: #4f7a52;
+}
+.me-tags .me-pay.is-partial {
+  background: #e8eff8;
+  color: #2f5d8a;
+}
+.me-tags .me-pay.is-due {
+  background: #fff8ea;
+  color: #9a6a12;
+}
+.me-tags a.me-pay:hover,
+.me-tags a.me-alert:hover {
+  text-decoration: underline;
+}
+.me-tags a.me-alert {
+  text-decoration: none;
+}
+
+/* ---------- Prochaine étape ---------- */
+.me-step {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.2rem 0 0;
+  padding: 0.7rem 0.9rem;
+  border-radius: 14px;
+  background: #fff8ea;
+  border: 1px solid #f1dfb8;
+  color: #2b2925;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+a.me-step:hover {
+  border-color: #c9a46a;
+  transform: translateX(2px);
+}
+.me-step-tag {
+  flex: none;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #d99a22;
+  color: #fff;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.me-step-text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  text-align: left;
+}
+.me-step-text strong {
+  font-size: 0.9rem;
+}
+.me-step-text small {
+  font-size: 0.78rem;
+  color: #7a7268;
+}
+.me-step-cta {
+  flex: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #8c6d2f;
+}
+.me-step.is-done {
+  background: #eef5ee;
+  border-color: #d3e5d3;
+}
+.me-step.is-done .me-step-tag {
+  background: #4f7a52;
+}
+
+/* ---------- Raccourcis ---------- */
+.me-actions {
+  align-items: center;
+}
+.me-quicks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.me-quick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #e9e2d6;
+  background: #fff;
+  color: #5d564e;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.me-quick:hover {
+  border-color: #c9a46a;
+  color: #2b2925;
+}
+
+/* ---------- Dernières réponses ---------- */
+.me-feed {
+  list-style: none;
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  background: #fff;
+  border: 1px solid #ece5d9;
+}
+.me-feed li {
+  display: flex;
+  gap: 0.7rem;
+  padding: 0.65rem 0;
+}
+.me-feed li + li {
+  border-top: 1px solid #f3eee5;
+}
+.me-feed-dot {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: #f1ece3;
+  color: #8a8178;
+}
+.me-feed li.is-yes .me-feed-dot {
+  background: #e7f0e7;
+  color: #4f7a52;
+}
+.me-feed li.is-no .me-feed-dot {
+  background: #fbe9e5;
+  color: #b04a3a;
+}
+.me-feed li.is-change .me-feed-dot {
+  background: #fff1d6;
+  color: #9a6a12;
+}
+.me-feed p {
+  margin: 0;
+  font-size: 0.88rem;
+}
+.me-feed small {
+  font-size: 0.75rem;
+  color: #8a8178;
+}
+.me-feed small a {
+  color: #8c6d2f;
+}
+
+/* ---------- Téléphone : nouveaux blocs ---------- */
+@media (max-width: 760px) {
+  .me-step {
+    grid-column: 1 / -1;
+  }
+  .me-actions {
+    align-items: stretch;
+  }
+  .me-quicks {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+  }
+  .me-quick {
+    justify-content: center;
+    padding: 0.65rem 0.4rem;
+  }
+}
+@media (max-width: 600px) {
+  .me-hero {
+    padding: 1rem 1.1rem;
+    margin-bottom: 1.3rem;
+  }
+  .me-hero-count {
+    padding: 0.55rem 0.7rem;
+  }
+  .me-hero-count strong {
+    font-size: 1.7rem;
+  }
+  .me-step {
+    flex-wrap: wrap;
+    gap: 0.4rem 0.6rem;
+  }
+  .me-step-text {
+    flex-basis: calc(100% - 6rem);
+  }
+  .me-step-cta {
+    margin-left: auto;
+  }
+}
+
+/* =====================================================================
+   Version compacte de la carte événement (moins de détails, moins de place)
+   ===================================================================== */
+.me-event {
+  gap: 1.2rem;
+  padding: 1rem 1.2rem;
+  border-radius: 20px;
+}
+.me-phone {
+  padding: 0.3rem 0.6rem;
+  border-radius: 16px;
+}
+.me-event-body {
+  gap: 0.4rem;
+}
+.me-event h2 {
+  font-size: clamp(1.3rem, 3vw, 1.55rem);
+}
+.me-meta {
+  font-size: 0.84rem;
+}
+.me-days {
+  padding: 0.18rem 0.55rem;
+  font-size: 0.74rem;
+}
+/* Chiffres clés : une ligne de texte */
+.me-line {
+  margin: 0.1rem 0 0;
+  font-size: 0.84rem;
+  color: #7a7268;
+}
+.me-line b {
+  font-weight: 700;
+  color: #2b2925;
+}
+/* Étape « À faire » : une ligne */
+.me-step {
+  gap: 0.6rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 12px;
+}
+.me-step > strong {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.86rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.me-step-tag {
+  font-size: 0.62rem;
+  padding: 0.15rem 0.5rem;
+}
+.me-step-cta {
+  font-size: 0.95rem;
+}
+.me-actions {
+  margin-top: 0.2rem;
+}
+.me-actions .me-btn {
+  padding: 0.6rem 1rem;
+  font-size: 0.84rem;
+}
+.me-quick {
+  padding: 0.5rem 0.7rem;
+  font-size: 0.78rem;
+}
+
+@media (max-width: 760px) {
+  .me-event {
+    gap: 0.35rem 0.85rem;
+    padding: 0.85rem;
+  }
+  .me-phone {
+    padding: 0.15rem 0.2rem;
+  }
+  .me-phone .s-phone {
+    --w: 78 !important;
+  }
+  .me-event h2 {
+    font-size: 1.25rem;
+  }
+  .me-meta {
+    font-size: 0.8rem;
+  }
+  .me-line {
+    grid-column: 1 / -1;
+    margin-top: 0.35rem;
+    font-size: 0.8rem;
+  }
+  .me-step {
+    flex-wrap: nowrap;
+    margin-top: 0.15rem;
+  }
+  .me-step > strong {
+    font-size: 0.82rem;
+  }
+  /* Bouton principal + raccourcis sur une seule ligne */
+  .me-actions {
+    flex-direction: row;
+    gap: 0.35rem;
+  }
+  .me-actions > .me-btn {
+    flex: 1 1 auto;
+    width: auto;
+    padding: 0.7rem 0.8rem;
+  }
+  .me-quicks {
+    display: flex;
+    gap: 0.35rem;
+  }
+  .me-quick {
+    padding: 0.6rem;
+  }
+  /* Raccourcis : icône seule sur téléphone */
+  .me-quick span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+}
+
+/* =====================================================================
+   Grand écran : deux colonnes (événements | réponses + ajout)
+   ===================================================================== */
+.me-page > * {
+  width: min(1240px, 100%);
+}
+.me-layout {
+  display: grid;
+  gap: 1.5rem;
+}
+.me-main {
+  min-width: 0;
+}
+.me-aside {
+  display: grid;
+  gap: 1.2rem;
+  align-content: start;
+  min-width: 0;
+}
+.me-aside .me-section + .me-section {
+  margin-top: 0;
+}
+.me-aside .me-add {
+  margin-top: 0;
+}
+@media (min-width: 1100px) {
+  .me-layout {
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+  }
+  .me-aside {
+    position: sticky;
+    top: 1.2rem;
+  }
+  /* Colonne de droite : l'ajout devient une carte verticale */
+  .me-aside .me-add {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.7rem;
+    padding: 1.2rem;
+  }
+}
+/* Très grand écran : un peu plus d'air */
+@media (min-width: 1600px) {
+  .me-page > * {
+    width: min(1400px, 100%);
+  }
+  .me-layout {
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: 2rem;
+  }
+  .me-page {
+    padding-top: 2rem;
+  }
+}
+/* Très petit téléphone (≤ 360 px) */
+@media (max-width: 360px) {
+  .me-page {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+  .me-event {
+    padding: 0.75rem;
+    gap: 0.35rem 0.65rem;
+  }
+  .me-phone .s-phone {
+    --w: 66 !important;
+  }
+  .me-head h1 {
+    font-size: 1.6rem;
+  }
+  .me-tags > span,
+  .me-tags > a {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.5rem;
+  }
+}

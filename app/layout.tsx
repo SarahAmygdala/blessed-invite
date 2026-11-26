@@ -1,0 +1,43 @@
+import type { Metadata, Viewport } from 'next';
+import { Suspense } from 'react';
+import './globals.css';
+import './large-screens.css';
+import { FeedbackProvider } from '@/components/ui/feedback';
+import NavigationProgress from '@/components/ui/NavigationProgress';
+
+export const metadata: Metadata = {
+  title: 'Blessed Invite — Invitations digitales',
+  description: 'Invitations digitales pour mariages, anniversaires, baptêmes et réussites, avec RSVP et billet QR code.',
+};
+
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#F6F1E7' };
+
+// Polices chargées depuis Google Fonts. Pour un nouveau modèle, ajouter sa police ici
+// et l'utiliser via une variable CSS (voir globals.css).
+// Marque : Cinzel (titres, logo) + Jost (texte). Modèles d'invitation : Cormorant Garamond, Great Vibes, Montserrat,
+// pour « Pétales » : Bodoni Moda (titres, dates), Pinyon Script (prénoms), EB Garamond (texte),
+// pour « Hortensia » : Alex Brush (prénoms, titres), Marcellus (capitales, dates), Cormorant Garamond (texte),
+// pour « Bohème » : Monsieur La Doulaise (prénoms, titres), Cinzel (capitales, dates), Montserrat (texte).
+const FONTS_URL =
+  'https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Jost:wght@300..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Alex+Brush&family=Marcellus&family=Monsieur+La+Doulaise&display=swap';
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="fr">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href={FONTS_URL} />
+      </head>
+      <body>
+        <FeedbackProvider>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
+          {children}
+        </FeedbackProvider>
+      </body>
+    </html>
+  );
+}

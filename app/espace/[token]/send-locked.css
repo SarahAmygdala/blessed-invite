@@ -1,0 +1,62 @@
+/* Invitation pas encore publiée : envoi et copie des liens bloqués */
+.sl-note {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: #faf5ea;
+  border: 1px solid #ecdcb9;
+}
+.cs-pagehead + .cs-bar + .sl-note,
+.cs-bar + .sl-note,
+.cs-limit + .sl-note {
+  margin-top: 0.9rem;
+}
+.sl-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 11px;
+  background: #fff;
+  border: 1px solid #ecdcb9;
+  color: var(--gold-deep, #8c6d2f);
+}
+.sl-text {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+.sl-text strong {
+  font-size: 0.88rem;
+  color: #2b2925;
+}
+.sl-text small {
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: #7a7166;
+}
+
+/* Bouton d'envoi d'une carte invité, désactivé */
+.iv-send-locked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px dashed #dccdb0 !important;
+  background: #faf7f1 !important;
+  color: #9a8f80 !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+.cs-sheet-item.is-locked {
+  color: #9a8f80;
+  cursor: not-allowed;
+  background: #faf7f1;
+}
+.cs-sheet-item.is-locked small {
+  display: block;
+  font-size: 0.72rem;
+  color: #a39782;
+}

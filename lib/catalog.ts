@@ -1,0 +1,111 @@
+import type { EventType } from './types';
+import type { PlanId } from './plans';
+
+/**
+ * Catalogue affiché sur /modeles. Chaque fiche = un modèle visuel appliqué à un type d'événement,
+ * avec une invitation de démonstration en direct.
+ * Pour ajouter une fiche : créer l'événement de démo (isDemo: true) puis l'ajouter ici.
+ * Tous les modèles sont disponibles avec toutes les offres : la page Modèles n'affiche aucune offre.
+ * (suggestedPlan ne sert qu'à l'offre de l'invitation de démo.)
+ */
+export interface CatalogItem {
+  id: string;
+  template: string;
+  type: EventType;
+  name: string;
+  description: string;
+  palette: string[];
+  /** Lien de l'invitation de démo. Vide = "bientôt disponible" */
+  demoPath?: string;
+  suggestedPlan: PlanId;
+}
+
+export const CATALOG: CatalogItem[] = [
+  {
+    id: 'elegance-mariage',
+    template: 'elegance',
+    type: 'mariage',
+    name: 'Pétales',
+    description: 'Rouge profond, roses et papier déchiré. Enveloppe au cachet de cire, pétales qui tombent, histoire du couple, photos et billet QR.',
+    palette: ['#8E0D1D', '#F8F5F0', '#C8102E'],
+    demoPath: '/e/rina-et-tojo?g=RAKOTO2027',
+    suggestedPlan: 'premium',
+  },
+  {
+    id: 'elegance-bapteme',
+    template: 'elegance',
+    type: 'bapteme',
+    name: 'Pétales',
+    description: 'Roses et pétales pour accueillir un enfant dans la foi : enveloppe scellée, programme et réponse en ligne.',
+    palette: ['#F8F5F0', '#8E0D1D', '#E8C9CC'],
+    demoPath: '/e/bapteme-kanto?g=DEMO2027',
+    suggestedPlan: 'rsvp',
+  },
+  {
+    id: 'elegance-anniversaire',
+    template: 'elegance',
+    type: 'anniversaire',
+    name: 'Pétales',
+    description: 'Un anniversaire chic : compte à rebours, programme de la soirée, lieu et musique.',
+    palette: ['#6D0915', '#F8F5F0', '#C8102E'],
+    demoPath: '/e/mialy-30-ans',
+    suggestedPlan: 'essentiel',
+  },
+  {
+    id: 'elegance-reussite',
+    template: 'elegance',
+    type: 'reussite',
+    name: 'Pétales',
+    description: 'Diplôme, concours, promotion : partagez votre fierté et réunissez vos proches.',
+    palette: ['#F8F5F0', '#8E0D1D', '#1C1A1B'],
+    demoPath: '/e/fanilo-diplome',
+    suggestedPlan: 'essentiel',
+  },
+  {
+    id: 'hortensia-mariage',
+    template: 'hortensia',
+    type: 'mariage',
+    name: 'Hortensia',
+    description: 'Vert sauge, filets dorés et fleurs blanches à l’aquarelle. Enveloppe au cachet crème, monogramme et photo du couple.',
+    palette: ['#F7F4EC', '#66704A', '#B8975A'],
+    demoPath: '/e/hasina-et-mamy?g=HASINA2027',
+    suggestedPlan: 'premium',
+  },
+  {
+    id: 'boheme-mariage',
+    template: 'boheme',
+    type: 'mariage',
+    name: 'Bohème',
+    description: 'Terracotta et or, fleurs séchées et pampa. Faire-part qui s’ouvre en deux volets, feuilles dorées qui tombent, photo en arche.',
+    palette: ['#F4EDE3', '#B85C38', '#C79A52'],
+    demoPath: '/e/lova-et-tsiry?g=LOVA2027',
+    suggestedPlan: 'premium',
+  },
+  {
+    id: 'festif-anniversaire',
+    template: 'festif',
+    type: 'anniversaire',
+    name: 'Festif',
+    description: 'Couleurs vives, confettis et ambiance fête.',
+    palette: ['#FF6B6B', '#FFD93D', '#6BCB77'],
+    suggestedPlan: 'rsvp',
+  },
+  {
+    id: 'pastel-bapteme',
+    template: 'pastel',
+    type: 'bapteme',
+    name: 'Pastel',
+    description: 'Tons doux, nuages et illustrations tendres.',
+    palette: ['#DCEBFA', '#F9DDE5', '#FFF7E6'],
+    suggestedPlan: 'rsvp',
+  },
+  {
+    id: 'royal-mariage',
+    template: 'royal',
+    type: 'mariage',
+    name: 'Royal',
+    description: 'Bleu nuit et dorures pour un mariage de prestige.',
+    palette: ['#1D2A44', '#C9A45C', '#F5EFE2'],
+    suggestedPlan: 'premium',
+  },
+];

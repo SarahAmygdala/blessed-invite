@@ -1,0 +1,222 @@
+/* Reçu de paiement : lisible sur téléphone, propre à l'impression (A4) */
+.rc-page {
+  min-height: 100svh;
+  padding: 2rem 1rem 3rem;
+  background: radial-gradient(circle at 15% 0%, rgba(201, 164, 106, 0.18), transparent 45%), #f3eee5;
+  font-family: var(--font-sans), system-ui, sans-serif;
+  color: #2b2925;
+}
+.rc {
+  position: relative;
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: 2.2rem 2.2rem 1.6rem;
+  border-radius: 18px;
+  background: #fffdf8;
+  border: 1px solid rgba(184, 147, 74, 0.35);
+  box-shadow: 0 20px 50px rgba(80, 60, 20, 0.12);
+  overflow: hidden;
+}
+.rc::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: linear-gradient(90deg, #a77c3c, #e8d5b5, #c9a46a);
+}
+.rc-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid #eee5d6;
+}
+.rc-brand {
+  margin: 0;
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8c6d2f;
+}
+.rc-contact {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #7a7268;
+}
+.rc-title {
+  text-align: right;
+}
+.rc-title h1 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 500;
+  font-size: 1.5rem;
+}
+.rc-title p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #7a7268;
+}
+.rc-title strong {
+  color: #2b2925;
+}
+.rc-stamp {
+  display: inline-block;
+  margin: 1.2rem 0 0.2rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 8px;
+  border: 2px solid currentColor;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+.rc-stamp.is-paid {
+  color: #4f7a52;
+}
+.rc-stamp.is-partial {
+  color: #2f5d8a;
+}
+.rc-parties {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin: 1.2rem 0 1.4rem;
+}
+.rc h2 {
+  margin: 0 0 0.35rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #8c6d2f;
+}
+.rc-parties p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.rc-sub {
+  margin-top: 1.4rem !important;
+}
+.rc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+.rc-table th {
+  padding: 0.5rem 0;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: left;
+  color: #7a7268;
+  border-bottom: 1px solid #eee5d6;
+}
+.rc-table td {
+  padding: 0.55rem 0;
+  border-bottom: 1px solid #f3ede2;
+  vertical-align: top;
+}
+.rc-table th:last-child,
+.rc-table td:last-child {
+  text-align: right;
+  white-space: nowrap;
+  padding-left: 1rem;
+}
+.rc-table td small {
+  display: block;
+  font-size: 0.74rem;
+  color: #7a7268;
+}
+.rc-table tfoot td {
+  border-bottom: 0;
+  font-weight: 600;
+}
+.rc-table tfoot tr:first-child td {
+  border-top: 1.5px solid #2b2925;
+}
+.rc-left td {
+  color: #9a6a12;
+}
+.rc-zero td {
+  color: #4f7a52;
+}
+.rc-thanks {
+  margin: 1.4rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: 12px;
+  background: #faf6ee;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.rc.is-paid .rc-thanks {
+  background: #eef5ee;
+}
+.rc-foot {
+  margin-top: 1.4rem;
+  font-size: 0.72rem;
+  text-align: center;
+  color: #9a9186;
+}
+.rc-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.2rem;
+}
+.rc-actions button {
+  border: 0;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  background: #0e0c0b;
+  color: #f6f0e7;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+@media (max-width: 560px) {
+  .rc {
+    padding: 1.6rem 1.2rem 1.2rem;
+  }
+  .rc-title {
+    text-align: left;
+  }
+  .rc-parties {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  .rc-page {
+    padding: 0;
+    background: #fff;
+  }
+  .rc {
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+  }
+  .rc::before,
+  .rc-actions,
+  .ui-progress,
+  .ui-toasts {
+    display: none !important;
+  }
+  .rc-stamp,
+  .rc-thanks {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

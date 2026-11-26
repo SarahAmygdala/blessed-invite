@@ -1,0 +1,70 @@
+/* Pétales qui tombent : 3 niveaux (chute verticale · balancement · rotation 3D) pour un mouvement naturel */
+.fp-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.fp {
+  position: absolute;
+  top: -180px;
+  left: var(--x);
+  opacity: var(--o);
+  will-change: transform;
+  animation: fp-fall var(--fall) linear var(--delay) infinite;
+}
+.fp-sway {
+  display: block;
+  animation: fp-sway var(--sway) ease-in-out var(--delay) infinite alternate;
+}
+/* Image d'un vrai pétale (fond transparent) */
+.fp-petal {
+  display: block;
+  width: calc(var(--s) * 1.35);
+  height: calc(var(--s) * 1.35);
+  background: center / contain no-repeat;
+  filter: blur(var(--blur)) drop-shadow(0 3px 4px rgba(60, 0, 10, 0.18));
+  animation: fp-spin var(--spin) linear var(--delay) infinite;
+}
+/* Grand pétale flou (premier plan d'une photo) : rotation douce dans le plan, pas d'ombre */
+.fp-petal.is-bokeh {
+  filter: blur(var(--blur));
+  animation-name: fp-turn;
+}
+@keyframes fp-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes fp-fall {
+  to {
+    transform: translateY(calc(100svh + 360px));
+  }
+}
+@keyframes fp-sway {
+  from {
+    transform: translateX(calc(var(--sx) * -0.5));
+  }
+  to {
+    transform: translateX(var(--sx));
+  }
+}
+@keyframes fp-spin {
+  0% {
+    transform: rotate3d(1, 0.4, 0.2, 0deg);
+  }
+  100% {
+    transform: rotate3d(1, 0.4, 0.2, 360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-layer {
+    display: none;
+  }
+}
+
+/* Version plus discrète (sections de lecture) */
+.fp-layer.fp-soft {
+  opacity: 0.6;
+}

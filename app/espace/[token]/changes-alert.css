@@ -1,0 +1,253 @@
+/* =====================================================================
+   Notification flottante « Réponse modifiée » (coin de l'écran)
+   Elle ne décale pas la page ; réduite, elle devient une cloche ronde.
+   ===================================================================== */
+.nf,
+.nf-bubble {
+  --nf-accent: #d99a22;
+  --nf-soft: #fff1d6;
+}
+.nf.is-urgent,
+.nf-bubble.is-urgent {
+  --nf-accent: #c7552f;
+  --nf-soft: #fbe4dc;
+}
+
+/* ---------- Carte ---------- */
+.nf {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 60;
+  width: min(340px, calc(100vw - 2rem));
+  padding: 0.85rem 0.9rem 0.9rem;
+  border-radius: 18px;
+  background: #fffdf9;
+  border: 1px solid #ecdcc0;
+  border-top: 4px solid var(--nf-accent);
+  box-shadow: 0 24px 50px -16px rgba(30, 20, 5, 0.35), 0 4px 14px rgba(30, 20, 5, 0.08);
+  font-size: 0.86rem;
+  animation: nf-in 0.5s cubic-bezier(0.22, 1.2, 0.36, 1) both;
+}
+@keyframes nf-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+}
+.nf-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.nf-bell {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--nf-accent);
+  color: #fff;
+  animation: nf-glow 1.8s ease-out infinite;
+}
+.nf-bell svg {
+  transform-origin: 50% 10%;
+  animation: nf-ring 1.2s ease-in-out 0.4s 2;
+}
+@keyframes nf-ring {
+  0%, 100% { transform: rotate(0); }
+  12% { transform: rotate(16deg); }
+  24% { transform: rotate(-14deg); }
+  36% { transform: rotate(9deg); }
+  48% { transform: rotate(-6deg); }
+  60% { transform: rotate(0); }
+}
+@keyframes nf-glow {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--nf-accent) 50%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+.nf-title {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  line-height: 1.2;
+}
+.nf-title strong {
+  font-size: 0.9rem;
+}
+.nf-title small {
+  font-size: 0.72rem;
+  color: #9a8e7c;
+}
+.nf-min {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #8a8178;
+  cursor: pointer;
+}
+.nf-min:hover {
+  background: #f3eee5;
+  color: #2b2925;
+}
+
+.nf-list {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+  max-height: 40vh;
+  overflow-y: auto;
+}
+.nf-list li {
+  display: grid;
+  gap: 0.3rem;
+  padding: 0.6rem 0.7rem;
+  border-radius: 12px;
+  background: #faf6ee;
+}
+.nf-list p {
+  margin: 0;
+  line-height: 1.35;
+}
+.nf-change {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem;
+}
+.nf-chip {
+  padding: 0.08rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: #f1ede6;
+  color: #6f675e;
+}
+.nf-chip.is-yes {
+  background: #e3f0e3;
+  color: #3f6a42;
+}
+.nf-chip.is-no {
+  background: #fbe4dc;
+  color: #a23f2c;
+}
+.nf-chip.is-old {
+  opacity: 0.6;
+  text-decoration: line-through;
+}
+.nf-arrow {
+  font-weight: 700;
+  font-size: 0.8rem;
+  color: var(--nf-accent);
+}
+.nf-impact {
+  justify-self: start;
+  padding: 0.18rem 0.55rem;
+  border-radius: 8px;
+  background: var(--nf-soft);
+  color: #8a4a12;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.nf-actions {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+}
+.nf-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.55rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid #e6d5b3;
+  background: #fff;
+  color: #2b2925;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.nf-btn:hover {
+  border-color: var(--nf-accent);
+}
+.nf-btn-main {
+  border-color: #0e0c0b;
+  background: #0e0c0b;
+  color: #f6f0e7;
+}
+
+/* ---------- Cloche réduite ---------- */
+.nf-bubble {
+  position: fixed;
+  right: 1.4rem;
+  bottom: 1.4rem;
+  z-index: 60;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--nf-accent);
+  color: #fff;
+  box-shadow: 0 14px 30px -10px var(--nf-accent);
+  cursor: pointer;
+  animation: nf-in 0.4s cubic-bezier(0.22, 1.2, 0.36, 1) both, nf-glow 1.8s ease-out 0.4s infinite;
+}
+.nf-bubble b {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 0.3rem;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: #0e0c0b;
+  font-size: 0.7rem;
+  box-shadow: 0 0 0 2px #fff;
+}
+
+/* ---------- Téléphone : au-dessus des onglets du bas ; la cloche à gauche (le « + » est à droite) ---------- */
+@media (max-width: 900px) {
+  .nf {
+    right: 0.75rem;
+    left: 0.75rem;
+    width: auto;
+    bottom: calc(76px + env(safe-area-inset-bottom));
+  }
+  .nf-bubble {
+    right: auto;
+    left: 0.9rem;
+    bottom: calc(82px + env(safe-area-inset-bottom));
+    width: 48px;
+    height: 48px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf,
+  .nf-bubble,
+  .nf-bell,
+  .nf-bell svg {
+    animation: none;
+  }
+}
+@media print {
+  .nf,
+  .nf-bubble {
+    display: none !important;
+  }
+}

@@ -1,0 +1,2106 @@
+/* =====================================================================
+   Modèle « Hortensia » : papier crème au motif botanique, vert sauge, filets dorés,
+   hortensias et glycines à l'aquarelle (détourées).
+   ===================================================================== */
+.tpl-hortensia {
+  --sage: #66704a;
+  --sage-deep: #4a5434;
+  --sage-soft: #8b9470;
+  --gold: #b8975a;
+  --gold-soft: rgba(184, 151, 90, 0.55);
+  --cream: #f7f4ec;
+  --paper: #fffdf8;
+  --ink: #3d3d33;
+  --ink-soft: #6d6b5e;
+  /* Noms attendus par les composants partagés */
+  --accent: var(--sage);
+  --accent-deep: var(--sage-deep);
+  --line: rgba(102, 112, 74, 0.28);
+  --bg: var(--cream);
+  --bg-tint: #efeadd;
+  --sec-bg: var(--cream);
+  --sec-ink: var(--ink);
+  --sec-soft: var(--ink-soft);
+  --sec-accent: var(--sage);
+  --sec-line: rgba(102, 112, 74, 0.28);
+  /* Polices : Alex Brush (prénoms, titres), Marcellus (capitales, dates, chiffres), Cormorant Garamond (texte) */
+  --font-script: 'Alex Brush';
+  --font-serif: 'Cormorant Garamond';
+  --font-caps: 'Marcellus';
+  --font-display: 'Marcellus';
+
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 19.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  overflow-x: hidden;
+}
+.tpl-hortensia .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tpl-hortensia .flower {
+  position: absolute;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+  /* Fleurs détourées (fond transparent) : légère ombre pour les détacher du papier */
+  filter: drop-shadow(0 6px 10px rgba(60, 70, 40, 0.12));
+}
+
+/* ---------- Sections ---------- */
+.tpl-hortensia .h-sec {
+  position: relative;
+  padding: 4.5rem 1.4rem;
+  background: var(--cream);
+}
+/* Motif botanique très léger */
+.tpl-hortensia .h-toile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/templates/hortensia/toile.webp') center top / 520px auto repeat;
+  opacity: 0.16;
+  pointer-events: none;
+}
+.tpl-hortensia .h-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.tpl-hortensia .h-title {
+  margin: 0;
+  font-family: var(--font-script), cursive;
+  font-weight: 400;
+  font-size: clamp(2.6rem, 11vw, 3.4rem);
+  line-height: 1.15;
+  color: var(--sage);
+}
+.tpl-hortensia .h-title-light {
+  color: #fff;
+}
+/* Filet doré avec un petit losange */
+.tpl-hortensia .h-rule {
+  position: relative;
+  display: block;
+  width: 130px;
+  height: 9px;
+  margin: 0.5rem auto 1.6rem;
+  background:
+    linear-gradient(var(--gold), var(--gold)) left center / 54px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) right center / 54px 1px no-repeat;
+}
+.tpl-hortensia .h-rule::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.tpl-hortensia .h-label {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.tpl-hortensia .h-muted {
+  margin: 0.15rem 0;
+  color: var(--ink-soft);
+}
+.tpl-hortensia .h-intro {
+  margin: 1.2rem auto 0;
+  max-width: 30rem;
+  font-size: 1.08rem;
+}
+.tpl-hortensia h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--sage-deep);
+}
+
+/* ---------- Boutons ---------- */
+.tpl-hortensia .h-btn,
+.tpl-hortensia .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding: 0.95rem 1.8rem;
+  border: 1px solid var(--sage);
+  border-radius: 999px;
+  background: var(--sage);
+  color: #fff !important;
+  font-family: var(--font-caps), serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.tpl-hortensia .h-btn:hover,
+.tpl-hortensia .btn:hover {
+  background: var(--sage-deep);
+  transform: translateY(-1px);
+}
+.tpl-hortensia .h-btn-light {
+  background: var(--cream);
+  border-color: var(--cream);
+  color: var(--sage-deep) !important;
+}
+.tpl-hortensia .h-btn-light:hover {
+  background: #fff;
+}
+.tpl-hortensia .btn-outline {
+  background: transparent;
+  color: var(--sage) !important;
+}
+.tpl-hortensia .btn-link {
+  border: 0;
+  background: none;
+  color: var(--ink-soft) !important;
+  text-decoration: underline;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+}
+.tpl-hortensia .btn:disabled {
+  opacity: 0.6;
+}
+.tpl-hortensia .contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* =====================================================================
+   Enveloppe (papier crème à fleurs, cachet de cire crème)
+   ===================================================================== */
+.tpl-hortensia .envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  transition: opacity 0.5s ease 1.45s, visibility 0s linear 2s;
+}
+.tpl-hortensia .envelope-screen::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  /* Motif botanique atténué par un voile crème, pour laisser l'enveloppe ressortir */
+  background:
+    linear-gradient(rgba(247, 244, 236, 0.8), rgba(247, 244, 236, 0.8)),
+    url('/templates/hortensia/toile.webp') center / 640px auto repeat,
+    var(--cream);
+  opacity: 1;
+}
+.tpl-hortensia .envelope-screen.is-opening {
+  opacity: 0;
+  visibility: hidden;
+}
+.tpl-hortensia .envelope {
+  position: relative;
+  width: 100vw;
+  height: 100svh;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  container-type: size;
+  perspective: 1400px;
+  -webkit-tap-highlight-color: transparent;
+}
+.tpl-hortensia .envelope-art {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, 100cqh * 1113 / 1990);
+  aspect-ratio: 1113 / 1990;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+}
+.tpl-hortensia .envelope-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/templates/hortensia/envelope-open.jpg') 0 0 / 100% 100% no-repeat;
+  transition: visibility 0s linear 0.45s;
+}
+.tpl-hortensia .is-opening .envelope-art::before {
+  visibility: hidden;
+}
+.tpl-hortensia .envelope-flap {
+  position: absolute;
+  inset: 0;
+  background: #ece6da url('/templates/hortensia/envelope-open.jpg') 0 0 / 100% 100% no-repeat;
+  backface-visibility: hidden;
+  transition: transform 0.95s cubic-bezier(0.65, 0, 0.3, 1), filter 0.95s ease;
+}
+.tpl-hortensia .flap-top {
+  clip-path: polygon(0 0, 100% 0, 52.4% 54.4%);
+  transform-origin: 50% 0;
+}
+.tpl-hortensia .flap-bottom {
+  clip-path: polygon(0 100%, 52.4% 54.4%, 100% 100%);
+  transform-origin: 50% 100%;
+}
+.tpl-hortensia .flap-left {
+  clip-path: polygon(0 0, 52.4% 54.4%, 0 100%);
+  transform-origin: 0 50%;
+}
+.tpl-hortensia .flap-right {
+  clip-path: polygon(100% 0, 100% 100%, 52.4% 54.4%);
+  transform-origin: 100% 50%;
+}
+.tpl-hortensia .is-opening .flap-top {
+  transform: rotateX(-115deg);
+  filter: brightness(0.85);
+  transition-delay: 0.45s;
+}
+.tpl-hortensia .is-opening .flap-left {
+  transform: rotateY(115deg);
+  filter: brightness(0.88);
+  transition-delay: 0.6s;
+}
+.tpl-hortensia .is-opening .flap-right {
+  transform: rotateY(-115deg);
+  filter: brightness(0.88);
+  transition-delay: 0.6s;
+}
+.tpl-hortensia .is-opening .flap-bottom {
+  transform: rotateX(115deg);
+  filter: brightness(0.84);
+  transition-delay: 0.72s;
+}
+.tpl-hortensia .envelope-seal {
+  position: absolute;
+  left: 52.4%;
+  top: 54.4%;
+  width: 38%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%) translateZ(1px);
+  background: url('/templates/hortensia/seal.png') center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(60, 50, 30, 0.18));
+}
+.tpl-hortensia .is-opening .envelope-seal {
+  animation: h-seal-lift 0.6s cubic-bezier(0.3, 0, 0.2, 1) forwards;
+}
+@keyframes h-seal-lift {
+  25% {
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  65% {
+    opacity: 1;
+    transform: translate(-50%, -62%) scale(1.12);
+    filter: drop-shadow(0 22px 20px rgba(60, 50, 30, 0.35));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -78%) scale(1.22);
+  }
+}
+.tpl-hortensia .envelope-text {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  top: 20%;
+  z-index: 2;
+  display: grid;
+  gap: 0.25rem;
+  justify-items: center;
+  transition: opacity 0.3s;
+}
+.tpl-hortensia .envelope-kicker {
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.75);
+  font-family: var(--font-caps), serif;
+  font-size: clamp(0.56rem, 2.6cqw, 0.72rem);
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--sage-deep);
+}
+.tpl-hortensia .envelope-recipient {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(1.8rem, 9cqw, 2.8rem);
+  line-height: 1.15;
+  color: var(--sage-deep);
+  text-shadow: 0 0 12px rgba(255, 253, 248, 0.9);
+}
+.tpl-hortensia .envelope-hint {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8%;
+  z-index: 2;
+  width: max-content;
+  max-width: 88%;
+  margin: 0 auto;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(255, 253, 248, 0.88);
+  font-family: var(--font-caps), serif;
+  font-size: clamp(0.56rem, 2.6cqw, 0.7rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  white-space: nowrap;
+  color: var(--sage-deep);
+  animation: h-pulse 2.4s ease-in-out infinite;
+}
+.tpl-hortensia .is-opening .envelope-text,
+.tpl-hortensia .is-opening .envelope-hint {
+  opacity: 0;
+  animation: none;
+}
+@keyframes h-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.tpl-hortensia .envelope-deco {
+  display: none;
+}
+/* Grand écran : carte au centre, fleurs aquarelle autour, ouverture puis « entrée » dans l'enveloppe */
+@media (min-aspect-ratio: 3 / 4) {
+  .tpl-hortensia .envelope {
+    width: auto;
+    height: min(88svh, 980px);
+    aspect-ratio: 1113 / 1990;
+    animation: h-env-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  .tpl-hortensia .envelope-art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    transform: translateZ(-2px);
+    background: linear-gradient(160deg, #fbf8f1, #efe9dc);
+    box-shadow: 0 34px 60px -14px rgba(60, 60, 30, 0.35);
+  }
+  .tpl-hortensia .is-opening .envelope {
+    animation: h-env-zoom 0.55s cubic-bezier(0.55, 0, 0.75, 0.3) 1.2s forwards;
+  }
+  .tpl-hortensia .envelope-screen {
+    transition: opacity 0.4s ease 1.7s, visibility 0s linear 2.1s;
+  }
+  .tpl-hortensia .envelope-deco {
+    display: block;
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    transition: opacity 0.6s ease 1.2s;
+  }
+  .tpl-hortensia .is-opening .envelope-deco {
+    opacity: 0;
+  }
+  .tpl-hortensia .env-flower {
+    position: absolute;
+    animation: h-sway 9s ease-in-out infinite;
+  }
+  .tpl-hortensia .env-flower-1 {
+    width: clamp(240px, 22vw, 400px);
+    left: calc(50% - 30svh - clamp(220px, 20vw, 380px));
+    bottom: -4%;
+  }
+  .tpl-hortensia .env-flower-2 {
+    width: clamp(240px, 22vw, 400px);
+    left: calc(50% + 24svh);
+    top: -4%;
+    transform-origin: 70% 0;
+    animation-duration: 11s;
+  }
+  .tpl-hortensia .env-flower-3 {
+    width: clamp(150px, 12vw, 230px);
+    left: calc(50% + 30svh);
+    bottom: 6%;
+    transform: scaleX(-1) rotate(-12deg);
+    animation-delay: -4s;
+  }
+}
+@keyframes h-env-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+}
+@keyframes h-env-zoom {
+  to {
+    transform: scale(7);
+  }
+}
+@keyframes h-sway {
+  0%,
+  100% {
+    rotate: -2deg;
+    translate: 0 0;
+  }
+  50% {
+    rotate: 2deg;
+    translate: 0 -10px;
+  }
+}
+
+/* =====================================================================
+   Accueil : photo, monogramme, date
+   ===================================================================== */
+.tpl-hortensia .h-hero {
+  position: relative;
+  min-height: 82svh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  background: var(--cream);
+}
+.tpl-hortensia .h-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: h-hero-zoom 16s ease-out both;
+}
+.tpl-hortensia .h-hero-blur {
+  display: none;
+}
+.tpl-hortensia .h-hero-veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(30, 30, 20, 0.08) 0%, rgba(30, 30, 20, 0) 40%, rgba(30, 30, 20, 0.25) 70%, rgba(30, 30, 20, 0.55) 100%);
+}
+.tpl-hortensia .h-hero-inner {
+  position: relative;
+  z-index: 1;
+  padding: 0 1rem 2.2rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  color: #fff;
+}
+.tpl-hortensia .h-hero:not(.has-photo) .h-hero-inner {
+  color: var(--sage);
+  align-self: center;
+  padding: 3rem 1rem;
+}
+.tpl-hortensia .h-hero-date {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.7rem;
+  letter-spacing: 0.08em;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+.tpl-hortensia .h-hero:not(.has-photo) .h-hero-date {
+  text-shadow: none;
+}
+.tpl-hortensia .h-hero-flower-1 {
+  width: 260px;
+  right: -40px;
+  top: -20px;
+}
+.tpl-hortensia .h-hero-flower-2 {
+  width: 230px;
+  left: -50px;
+  bottom: -30px;
+}
+@keyframes h-hero-zoom {
+  from {
+    transform: scale(1.07);
+  }
+}
+/* Monogramme */
+.tpl-hortensia .monogram {
+  position: relative;
+  display: block;
+  width: 118px;
+  height: 158px;
+  color: #fff;
+}
+.tpl-hortensia .monogram.is-green {
+  color: var(--sage);
+  margin: 0 auto 0.8rem;
+  width: 90px;
+  height: 120px;
+}
+.tpl-hortensia .monogram-oval {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tpl-hortensia .monogram-a,
+.tpl-hortensia .monogram-b {
+  position: absolute;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  line-height: 1;
+  font-size: 3.2rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+.tpl-hortensia .monogram.is-green .monogram-a,
+.tpl-hortensia .monogram.is-green .monogram-b {
+  font-size: 2.4rem;
+  text-shadow: none;
+}
+.tpl-hortensia .monogram-a {
+  left: 24%;
+  top: 22%;
+}
+.tpl-hortensia .monogram-b {
+  right: 22%;
+  bottom: 20%;
+}
+/* Arrivée après l'ouverture de l'enveloppe */
+html:not([data-invite-open]) .tpl-hortensia .h-in {
+  opacity: 0;
+}
+html[data-invite-open] .tpl-hortensia .h-in {
+  animation: h-rise 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.15s + var(--i, 0) * 0.25s);
+}
+@keyframes h-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(4px);
+  }
+}
+/* Grand écran : photo entière au centre, la même photo floutée sur les côtés */
+@media (min-aspect-ratio: 5 / 4) {
+  .tpl-hortensia .h-hero {
+    min-height: 100svh;
+  }
+  .tpl-hortensia .h-hero.has-photo .h-hero-blur {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    object-fit: cover;
+    filter: blur(28px) brightness(0.8);
+  }
+  .tpl-hortensia .h-hero.has-photo .h-hero-photo {
+    object-fit: contain;
+    -webkit-mask-image: linear-gradient(90deg, transparent calc(50% - 35vh), #000 calc(50% - 26vh), #000 calc(50% + 26vh), transparent calc(50% + 35vh));
+    mask-image: linear-gradient(90deg, transparent calc(50% - 35vh), #000 calc(50% - 26vh), #000 calc(50% + 26vh), transparent calc(50% + 35vh));
+  }
+}
+
+/* =====================================================================
+   Faire-part : carte à filet doré
+   ===================================================================== */
+.tpl-hortensia .h-announce {
+  padding-top: 3.5rem;
+}
+.tpl-hortensia .h-card {
+  position: relative;
+  padding: 2.6rem 1.5rem 2.4rem;
+  background: var(--paper);
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold-soft);
+  outline-offset: -8px;
+  box-shadow: 0 30px 50px -40px rgba(60, 60, 30, 0.5);
+}
+.tpl-hortensia .h-card-soft {
+  outline: 0;
+  border-color: var(--gold-soft);
+}
+.tpl-hortensia .h-card-flower {
+  z-index: 2;
+}
+.tpl-hortensia .h-card-flower-1 {
+  width: 150px;
+  left: -48px;
+  top: -60px;
+  transform: rotate(-14deg);
+}
+.tpl-hortensia .h-card-flower-2 {
+  width: 140px;
+  right: -46px;
+  bottom: -54px;
+  transform: rotate(160deg);
+}
+.tpl-hortensia .h-dear {
+  margin: 0 0 0.4rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.tpl-hortensia .h-names {
+  margin: 0;
+  font-family: var(--font-script), cursive;
+  font-size: clamp(2.6rem, 12vw, 3.6rem);
+  line-height: 1.15;
+  color: var(--sage);
+}
+.tpl-hortensia .h-amp {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 0.5em;
+  color: var(--gold);
+}
+.tpl-hortensia .h-fullnames {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  color: var(--ink-soft);
+}
+.tpl-hortensia .h-date-long {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.tpl-hortensia .h-venue {
+  margin: 0.8rem 0 0;
+  font-size: 1.1rem;
+  color: var(--sage);
+}
+.tpl-hortensia .h-venue-lg {
+  font-size: 1.45rem;
+  margin-top: 0;
+}
+.tpl-hortensia .h-address {
+  color: var(--sage);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.tpl-hortensia .h-quote {
+  margin-top: 1.4rem;
+}
+.tpl-hortensia .quote {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+.tpl-hortensia .quote-mark {
+  display: block;
+  font-size: 3.4rem;
+  line-height: 0.6;
+  height: 1.6rem;
+  color: var(--gold);
+}
+.tpl-hortensia .quote blockquote {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.08rem;
+}
+.tpl-hortensia .quote figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* =====================================================================
+   Cadre vert à coins échancrés (compte à rebours, programme)
+   ===================================================================== */
+.tpl-hortensia .h-panel {
+  position: relative;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 3.4rem 1.6rem 3.2rem;
+  color: #fff;
+  background: url('/templates/hortensia/panel.png') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 24px 30px rgba(60, 70, 30, 0.25));
+}
+.tpl-hortensia .h-panel-tall {
+  max-width: 520px;
+  padding: 4rem 1.8rem 3.8rem;
+}
+.tpl-hortensia .h-panel-kicker {
+  margin: 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.tpl-hortensia .h-panel-title {
+  margin: 0.2rem 0 0.6rem;
+  font-family: var(--font-script), cursive;
+  font-size: 2.6rem;
+  line-height: 1.1;
+}
+.tpl-hortensia .countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 340px;
+  margin: 0 auto;
+}
+.tpl-hortensia .countdown-cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 0.2rem 0;
+}
+.tpl-hortensia .countdown-cell + .countdown-cell::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 20%;
+  bottom: 20%;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.35);
+}
+.tpl-hortensia .countdown-num {
+  font-family: var(--font-display), serif;
+  font-size: 2.2rem;
+  line-height: 1;
+}
+.tpl-hortensia .countdown-label {
+  margin-top: 0.35rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.tpl-hortensia .countdown-done {
+  font-family: var(--font-script), cursive;
+  font-size: 2.2rem;
+}
+
+/* ---------- Programme ---------- */
+.tpl-hortensia .h-program-sec {
+  overflow: hidden;
+}
+.tpl-hortensia .h-program-flower {
+  width: 210px;
+  left: -60px;
+  top: 10px;
+  transform: rotate(-20deg);
+}
+.tpl-hortensia .h-program {
+  position: relative;
+  list-style: none;
+  margin: 1.4rem auto 0;
+  padding: 0;
+  max-width: 320px;
+}
+.tpl-hortensia .h-program::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0.4rem;
+  bottom: 0.4rem;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.3);
+}
+.tpl-hortensia .h-program-item {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  padding: 0.9rem 0;
+  background: none;
+}
+.tpl-hortensia .h-program-icon {
+  position: relative;
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 0.3rem;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  background: var(--sage);
+  box-shadow: 0 0 0 5px var(--sage);
+}
+.tpl-hortensia .h-program-icon.is-empty {
+  width: 9px;
+  height: 9px;
+  background: #fff;
+  border: 0;
+}
+.tpl-hortensia .h-program-time {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.6rem;
+  background: var(--sage);
+  font-family: var(--font-display), serif;
+  font-size: 1.9rem;
+  line-height: 1.1;
+}
+.tpl-hortensia .h-program-title {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.6rem;
+  background: var(--sage);
+  font-family: var(--font-caps), serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.tpl-hortensia .h-program-place,
+.tpl-hortensia .h-program-desc {
+  position: relative;
+  z-index: 1;
+  padding: 0 0.6rem;
+  background: var(--sage);
+  font-style: italic;
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* ---------- Familles ---------- */
+.tpl-hortensia .family {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+.tpl-hortensia .family-1 {
+  grid-template-columns: 1fr;
+}
+.tpl-hortensia .family-item {
+  padding: 1.2rem 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--gold-soft);
+}
+.tpl-hortensia .family-role {
+  margin: 0 0 0.35rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-hortensia .family-names {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--sage-deep);
+}
+@media (max-width: 380px) {
+  .tpl-hortensia .family {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Histoire ---------- */
+.tpl-hortensia .h-story-sec {
+  overflow: hidden;
+}
+.tpl-hortensia .h-story-flower {
+  width: 200px;
+  right: -40px;
+  top: -10px;
+  transform-origin: 70% 0;
+  animation: h-sway 10s ease-in-out infinite;
+}
+.tpl-hortensia .story-item {
+  padding: 0.6rem 0 1.2rem;
+}
+.tpl-hortensia .story-item + .story-item {
+  border-top: 1px solid var(--gold-soft);
+  padding-top: 1.4rem;
+}
+.tpl-hortensia .story-item p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+.see-more-body {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tpl-hortensia .see-more .reveal {
+  opacity: 1;
+  transform: none;
+}
+.tpl-hortensia .see-more.is-collapsed .see-more-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 140px;
+  background: linear-gradient(transparent, var(--cream) 85%);
+}
+.tpl-hortensia .see-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px solid var(--sage);
+  background: transparent;
+  color: var(--sage);
+  font-family: var(--font-caps), serif;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* ---------- Photos ---------- */
+.tpl-hortensia .gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-auto-rows: 170px;
+  gap: 0.7rem;
+}
+.tpl-hortensia .gallery-1 {
+  grid-template-columns: 1fr;
+  grid-auto-rows: 440px;
+}
+.tpl-hortensia .gallery-2 {
+  grid-auto-rows: 300px;
+}
+.tpl-hortensia .gallery-3 .gallery-cell-1 {
+  grid-row: span 2;
+}
+.tpl-hortensia .gallery-5 .gallery-cell-1 {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+.tpl-hortensia .gallery-cell {
+  height: 100%;
+}
+.tpl-hortensia .gallery-btn {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  border: 1px solid var(--gold-soft);
+  background: var(--paper);
+  cursor: zoom-in;
+  overflow: hidden;
+  transition: transform 0.4s;
+}
+.tpl-hortensia .gallery-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tpl-hortensia .gallery-btn:hover {
+  transform: translateY(-4px);
+}
+@media (min-width: 900px) {
+  .tpl-hortensia .section-photos .h-inner {
+    max-width: 1180px;
+  }
+  .tpl-hortensia .section-photos .gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.4rem;
+    padding: 1.5rem 0;
+  }
+  .tpl-hortensia .section-photos .gallery-cell {
+    flex: 1 1 0;
+    max-width: 320px;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    grid-row: auto !important;
+    grid-column: auto !important;
+  }
+  .tpl-hortensia .section-photos .gallery-cell:nth-child(even) {
+    margin-top: 4rem;
+  }
+  .tpl-hortensia .section-photos .gallery-cell:nth-child(odd) {
+    margin-bottom: 4rem;
+  }
+  .tpl-hortensia .section-photos .gallery-1 .gallery-cell {
+    max-width: 440px;
+    margin: 0;
+  }
+}
+.tpl-hortensia .lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(25, 28, 18, 0.94);
+}
+.tpl-hortensia .lightbox img {
+  max-width: 92vw;
+  max-height: 84vh;
+  object-fit: contain;
+}
+.tpl-hortensia .lightbox-nav,
+.tpl-hortensia .lightbox-close {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.tpl-hortensia .lightbox-prev {
+  left: 0.8rem;
+}
+.tpl-hortensia .lightbox-next {
+  right: 0.8rem;
+}
+.tpl-hortensia .lightbox-close {
+  top: 1rem;
+  right: 1rem;
+}
+.tpl-hortensia .lightbox-count {
+  position: absolute;
+  bottom: 1.2rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+/* ---------- Lieu ---------- */
+.tpl-hortensia .h-map {
+  margin: 1.6rem 0 0;
+  padding: 6px;
+  background: var(--paper);
+  border: 1px solid var(--gold-soft);
+}
+.tpl-hortensia .h-map iframe {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+  filter: saturate(0.7) sepia(0.1);
+}
+
+/* ---------- Dress code ---------- */
+.tpl-hortensia .section-dress .h-title {
+  margin-bottom: 0.8rem;
+}
+.tpl-hortensia .dresscode-label {
+  margin: 1.2rem 0 0.7rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-hortensia .swatches {
+  display: flex;
+  justify-content: center;
+}
+.tpl-hortensia .swatch {
+  width: 52px;
+  height: 52px;
+  margin: 0 -6px;
+  border-radius: 50%;
+  border: 4px solid var(--paper);
+  box-shadow: 0 6px 12px -4px rgba(60, 60, 30, 0.35);
+}
+.tpl-hortensia .dresscode-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+.tpl-hortensia .dresscode-photos-1 {
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
+}
+.tpl-hortensia .dresscode-photo {
+  padding: 5px;
+  border: 1px solid var(--gold-soft);
+  background: var(--paper);
+  /* Arche douce, rappel du cadre vert */
+  border-radius: 999px 999px 6px 6px;
+  overflow: hidden;
+}
+.tpl-hortensia .dresscode-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+  border-radius: 999px 999px 3px 3px;
+}
+.tpl-hortensia .gift-details {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px dashed var(--gold);
+  font-size: 0.95rem;
+  color: var(--sage-deep);
+}
+
+/* ---------- RSVP ---------- */
+.tpl-hortensia .h-rsvp-sec .h-inner {
+  max-width: 480px;
+}
+.tpl-hortensia .rsvp-preview-note {
+  margin: 0 auto 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.tpl-hortensia .rsvp-form,
+.tpl-hortensia .rsvp-done {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding: 2rem 1.4rem;
+  text-align: left;
+  background: var(--paper);
+  border: 1px solid var(--gold);
+  outline: 1px solid var(--gold-soft);
+  outline-offset: -7px;
+}
+.tpl-hortensia .rsvp-done {
+  text-align: center;
+  align-items: center;
+}
+.tpl-hortensia .rsvp-done p {
+  margin: 0;
+}
+.tpl-hortensia .rsvp-done-title {
+  font-family: var(--font-script), cursive;
+  font-size: 2.2rem;
+  color: var(--sage);
+}
+.tpl-hortensia .rsvp-for {
+  margin: 0;
+  text-align: center;
+}
+.tpl-hortensia .rsvp-choice {
+  display: grid;
+  gap: 0.6rem;
+}
+.tpl-hortensia .choice {
+  padding: 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.tpl-hortensia .choice.is-active {
+  background: var(--sage);
+  border-color: var(--sage);
+  color: #fff;
+}
+.tpl-hortensia .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tpl-hortensia .field select,
+.tpl-hortensia .field textarea {
+  padding: 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--font-serif), serif;
+  font-size: 1.05rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tpl-hortensia .rsvp-form .btn {
+  margin-top: 0;
+}
+.tpl-hortensia .form-error {
+  margin: 0;
+  color: #9b3b2a;
+}
+.tpl-hortensia .rsvp-deadline,
+.tpl-hortensia .rsvp-closed {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.tpl-hortensia .ticket-inline {
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 1.5rem 1.1rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  background: var(--cream);
+  border: 1px dashed var(--gold);
+  border-radius: 8px;
+}
+.tpl-hortensia .ticket-inline-kicker {
+  margin: 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--sage);
+}
+.tpl-hortensia .ticket-inline-qr {
+  width: 180px;
+  height: 180px;
+  margin: 0.5rem 0 0.2rem;
+  padding: 8px;
+  background: #fff;
+  border-radius: 8px;
+}
+.tpl-hortensia .ticket-inline-code {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-soft);
+}
+.tpl-hortensia .ticket-inline-name {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-script), cursive;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--sage);
+}
+.tpl-hortensia .ticket-inline-seats {
+  margin: 0;
+}
+.tpl-hortensia .ticket-inline-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Fin ---------- */
+.tpl-hortensia .h-closing {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.tpl-hortensia .h-closing .h-inner {
+  padding-bottom: 6rem;
+}
+.tpl-hortensia .h-closing-text {
+  margin: 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.tpl-hortensia .h-closing .h-names {
+  margin: 0.2rem 0 0.2rem;
+}
+.tpl-hortensia .h-closing-flower-1 {
+  width: 220px;
+  left: -40px;
+  top: -10px;
+  transform-origin: 30% 0;
+  transform: scaleX(-1);
+  animation: h-sway 10s ease-in-out infinite;
+}
+.tpl-hortensia .h-closing-flower-2 {
+  width: 200px;
+  right: -40px;
+  bottom: 30px;
+  transform: rotate(10deg);
+}
+.tpl-hortensia .h-made-with {
+  position: relative;
+  z-index: 2;
+  margin: 0 -1.4rem;
+  padding: 1rem;
+  background: var(--sage);
+  color: rgba(255, 255, 255, 0.8);
+  font-family: var(--font-caps), serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.tpl-hortensia .h-made-with strong {
+  color: #fff;
+}
+@media (min-width: 1100px) {
+  .tpl-hortensia .h-closing-flower-1 {
+    width: 320px;
+    left: 6vw;
+  }
+  .tpl-hortensia .h-closing-flower-2 {
+    width: 300px;
+    right: 6vw;
+  }
+  .tpl-hortensia .h-program-flower {
+    width: 300px;
+    left: 6vw;
+    top: 20%;
+  }
+  .tpl-hortensia .h-story-flower {
+    width: 300px;
+    right: 6vw;
+  }
+}
+
+/* ---------- Musique ---------- */
+.tpl-hortensia .music-btn {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 6px 16px rgba(50, 60, 30, 0.3);
+  cursor: pointer;
+}
+.tpl-hortensia .music-btn span {
+  width: 3px;
+  height: 6px;
+  background: #fff;
+}
+.tpl-hortensia .music-btn.is-playing span {
+  animation: h-eq 0.9s ease-in-out infinite;
+}
+.tpl-hortensia .music-btn.is-playing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.tpl-hortensia .music-btn.is-playing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes h-eq {
+  50% {
+    height: 18px;
+  }
+}
+
+/* ---------- Apparitions ---------- */
+.tpl-hortensia .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.tpl-hortensia .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 420px) {
+  .tpl-hortensia .h-sec {
+    padding: 4rem 1.1rem;
+  }
+  .tpl-hortensia .h-made-with {
+    margin: 0 -1.1rem;
+  }
+  .tpl-hortensia .h-card-flower-1 {
+    width: 120px;
+    left: -30px;
+    top: -50px;
+  }
+  .tpl-hortensia .h-card-flower-2 {
+    width: 110px;
+    right: -26px;
+    bottom: -44px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-hortensia *,
+  .tpl-hortensia *::before {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+}
+
+/* Accueil sans photo : monogramme vert sur papier */
+.tpl-hortensia .h-hero:not(.has-photo) .monogram {
+  color: var(--sage);
+}
+.tpl-hortensia .h-hero:not(.has-photo) .monogram-a,
+.tpl-hortensia .h-hero:not(.has-photo) .monogram-b {
+  text-shadow: none;
+}
+.tpl-hortensia .h-hero:not(.has-photo)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/templates/hortensia/toile.webp') center / 520px auto repeat;
+  opacity: 0.12;
+}
+
+/* Fin : la bande verte termine la page ; fleurs gardées hors du texte sur téléphone */
+.tpl-hortensia footer.h-sec.h-closing {
+  padding-bottom: 0;
+}
+@media (max-width: 600px) {
+  .tpl-hortensia .h-closing-flower-1 {
+    width: 150px;
+    left: -50px;
+  }
+  .tpl-hortensia .h-closing-flower-2 {
+    width: 130px;
+    right: -46px;
+    bottom: 10px;
+  }
+}
+
+/* ----- Monogramme (v2) : lettres Bodoni fines, halo doux pour rester lisible sur la photo ----- */
+.tpl-hortensia .monogram {
+  width: 128px;
+  height: 175px;
+}
+.tpl-hortensia .monogram::before {
+  content: '';
+  position: absolute;
+  inset: 8% 4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20, 20, 12, 0.28), transparent);
+  filter: blur(6px);
+}
+.tpl-hortensia .monogram.is-green::before,
+.tpl-hortensia .h-hero:not(.has-photo) .monogram::before {
+  display: none;
+}
+.tpl-hortensia .monogram-svg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.25));
+}
+.tpl-hortensia .monogram.is-green .monogram-svg,
+.tpl-hortensia .h-hero:not(.has-photo) .monogram-svg {
+  filter: none;
+}
+.tpl-hortensia .monogram-letter {
+  font-family: 'Bodoni Moda', 'Didot', Georgia, serif;
+  font-size: 50px;
+  font-weight: 400;
+  fill: currentColor;
+}
+.tpl-hortensia .monogram.is-green {
+  width: 96px;
+  height: 131px;
+}
+
+/* ----- Programme : icônes dans un médaillon doré (double filet, fond crème, icône verte) ----- */
+.tpl-hortensia .h-program::before {
+  background: linear-gradient(transparent, rgba(214, 190, 140, 0.55) 8%, rgba(214, 190, 140, 0.55) 92%, transparent);
+}
+.tpl-hortensia .h-program-icon {
+  width: 46px;
+  height: 46px;
+  margin-bottom: 0.45rem;
+  border: 1px solid #d6be8c;
+  background: radial-gradient(circle at 35% 30%, #fffdf6, #f1ead8);
+  color: var(--sage-deep);
+  /* anneau vert (espace) puis second filet doré, puis halo vert qui coupe la ligne du temps */
+  box-shadow:
+    0 0 0 3px var(--sage),
+    0 0 0 4px #d6be8c,
+    0 0 0 9px var(--sage),
+    0 6px 14px 6px rgba(30, 40, 15, 0.25);
+  transition: transform 0.3s ease;
+}
+.tpl-hortensia .h-program-item:hover .h-program-icon {
+  transform: scale(1.06) rotate(-4deg);
+}
+.tpl-hortensia .h-program-icon svg {
+  width: 20px;
+  height: 20px;
+}
+/* Étape sans icône : petit losange doré */
+.tpl-hortensia .h-program-icon.is-empty {
+  width: 10px;
+  height: 10px;
+  margin: 0.4rem 0 0.6rem;
+  border: 0;
+  background: #d6be8c;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 5px var(--sage);
+}
+
+/* =====================================================================
+   Grand écran : composition florale qui encadre l'écran (et non serrée contre le contenu)
+   ===================================================================== */
+/* Enveloppe : glycines qui retombent des deux coins du haut, hortensias posés dans les coins du bas */
+@media (min-aspect-ratio: 3 / 4) {
+  .tpl-hortensia .env-flower {
+    filter: drop-shadow(0 14px 22px rgba(60, 70, 40, 0.16));
+  }
+  .tpl-hortensia .env-flower-1 {
+    width: clamp(260px, 24vw, 430px);
+    left: 2vw;
+    right: auto;
+    top: auto;
+    bottom: -7%;
+    transform: rotate(-8deg);
+  }
+  .tpl-hortensia .env-flower-2 {
+    width: clamp(240px, 22vw, 400px);
+    left: auto;
+    right: 1vw;
+    top: -6%;
+    bottom: auto;
+    transform: none;
+    transform-origin: 60% 0;
+  }
+  .tpl-hortensia .env-flower-3 {
+    width: clamp(210px, 19vw, 340px);
+    left: auto;
+    right: 3vw;
+    top: auto;
+    bottom: -6%;
+    transform: scaleX(-1) rotate(-6deg);
+    animation-delay: -4s;
+  }
+  .tpl-hortensia .env-flower-4 {
+    width: clamp(220px, 20vw, 360px);
+    left: 1vw;
+    top: -6%;
+    transform: scaleX(-1);
+    transform-origin: 40% 0;
+    animation-duration: 12s;
+    animation-delay: -6s;
+  }
+}
+/* Fleurs des sections : cachées sur téléphone (le contenu occupe toute la largeur) */
+.tpl-hortensia .h-edge {
+  display: none;
+}
+@media (min-width: 1100px) {
+  .tpl-hortensia .h-edge {
+    display: block;
+    z-index: 0;
+    animation: h-sway 10s ease-in-out infinite;
+  }
+  .tpl-hortensia .h-announce,
+  .tpl-hortensia .h-countdown-sec,
+  .tpl-hortensia .h-venue-sec,
+  .tpl-hortensia .h-rsvp-sec {
+    overflow: hidden;
+  }
+  /* Faire-part : hortensia en bas à gauche, glycine qui retombe en haut à droite */
+  .tpl-hortensia .h-edge-announce-l {
+    width: clamp(260px, 21vw, 380px);
+    left: 4vw;
+    bottom: -40px;
+    transform: rotate(-10deg);
+  }
+  .tpl-hortensia .h-edge-announce-r {
+    width: clamp(240px, 19vw, 340px);
+    right: 4vw;
+    top: -20px;
+    transform-origin: 60% 0;
+    animation-duration: 12s;
+  }
+  /* Compte à rebours : hortensia sur la droite */
+  .tpl-hortensia .h-edge-countdown-r {
+    width: clamp(200px, 15vw, 280px);
+    right: 8vw;
+    top: 50%;
+    margin-top: -150px;
+    transform: scaleX(-1) rotate(-12deg);
+    animation-delay: -3s;
+  }
+  /* Lieu : hortensia sur la gauche */
+  .tpl-hortensia .h-edge-venue-l {
+    width: clamp(220px, 16vw, 300px);
+    left: 7vw;
+    top: 18%;
+    transform: rotate(8deg);
+    animation-delay: -5s;
+  }
+  /* Réponse : glycine en haut à droite, hortensia en bas à gauche */
+  .tpl-hortensia .h-edge-rsvp-r {
+    width: clamp(220px, 17vw, 320px);
+    right: 5vw;
+    top: -10px;
+    transform-origin: 60% 0;
+    animation-duration: 12s;
+    animation-delay: -2s;
+  }
+  .tpl-hortensia .h-edge-rsvp-l {
+    width: clamp(220px, 16vw, 300px);
+    left: 5vw;
+    bottom: 20px;
+    transform: rotate(-6deg);
+    animation-delay: -7s;
+  }
+  /* Programme, histoire et fin : un peu plus grands et plus près des bords */
+  .tpl-hortensia .h-program-flower {
+    width: clamp(260px, 20vw, 360px);
+    left: 4vw;
+    top: 30%;
+  }
+  .tpl-hortensia .h-story-flower {
+    width: clamp(260px, 20vw, 360px);
+    right: 4vw;
+  }
+  .tpl-hortensia .h-closing-flower-1 {
+    width: clamp(280px, 22vw, 380px);
+    left: 4vw;
+  }
+  .tpl-hortensia .h-closing-flower-2 {
+    width: clamp(260px, 20vw, 340px);
+    right: 4vw;
+  }
+}
+
+/* =====================================================================
+   Animations romantiques
+   ===================================================================== */
+
+/* ---------- Fleurettes blanches qui tombent (accueil, faire-part, fin) ---------- */
+.tpl-hortensia .h-florets {
+  z-index: 0;
+}
+.tpl-hortensia .h-hero .h-florets {
+  z-index: 1;
+}
+.tpl-hortensia .h-florets .fp-petal {
+  filter: blur(var(--blur)) drop-shadow(0 3px 4px rgba(60, 70, 40, 0.18));
+}
+.tpl-hortensia .h-florets .fp-petal.is-bokeh {
+  filter: blur(var(--blur));
+}
+
+/* ---------- Poussière dorée qui scintille ---------- */
+.tpl-hortensia .sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+.tpl-hortensia .sparkles i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff6d8, #e3c98f 55%, transparent 70%);
+  box-shadow: 0 0 6px 2px rgba(240, 215, 150, 0.55);
+  opacity: 0;
+  animation: h-twinkle var(--d) ease-in-out var(--delay) infinite;
+}
+@keyframes h-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.4) translateY(0);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1) translateY(-10px);
+  }
+}
+
+/* ---------- Monogramme qui se dessine à la plume ---------- */
+.tpl-hortensia .mono-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.tpl-hortensia .mono-sprig,
+.tpl-hortensia .monogram-letter {
+  opacity: 0;
+}
+/* Accueil : après l'ouverture de l'enveloppe */
+html[data-invite-open] .tpl-hortensia .h-hero .mono-draw,
+.tpl-hortensia .reveal.is-visible .mono-draw {
+  animation: h-draw 2.2s cubic-bezier(0.55, 0, 0.3, 1) 0.2s forwards;
+}
+html[data-invite-open] .tpl-hortensia .h-hero .mono-draw-2,
+.tpl-hortensia .reveal.is-visible .mono-draw-2 {
+  animation-delay: 0.5s;
+}
+html[data-invite-open] .tpl-hortensia .h-hero .mono-draw-3,
+.tpl-hortensia .reveal.is-visible .mono-draw-3 {
+  animation-duration: 1.2s;
+  animation-delay: 1.5s;
+}
+html[data-invite-open] .tpl-hortensia .h-hero .mono-sprig,
+.tpl-hortensia .reveal.is-visible .mono-sprig {
+  transform-origin: 60px 15px;
+  animation: h-sprig 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 1.6s forwards;
+}
+html[data-invite-open] .tpl-hortensia .h-hero .monogram-letter,
+.tpl-hortensia .reveal.is-visible .monogram-letter {
+  animation: h-letter 1.4s ease 1.1s forwards;
+}
+html[data-invite-open] .tpl-hortensia .h-hero .monogram-letter + .monogram-letter,
+.tpl-hortensia .reveal.is-visible .monogram-letter + .monogram-letter {
+  animation-delay: 1.5s;
+}
+/* L'accueil n'attend plus le fondu général : le monogramme se dessine lui-même */
+html[data-invite-open] .tpl-hortensia .h-hero .monogram.h-in {
+  animation: none;
+  opacity: 1;
+}
+@keyframes h-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes h-sprig {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes h-letter {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+  }
+}
+.tpl-hortensia .h-hero-date.h-in {
+  animation-delay: 2.1s !important;
+  letter-spacing: 0.08em;
+}
+html[data-invite-open] .tpl-hortensia .h-hero-date.h-in {
+  animation-name: h-date-in;
+  animation-duration: 1.6s;
+}
+@keyframes h-date-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.4em;
+    filter: blur(4px);
+  }
+}
+
+/* ---------- Titres écrits à la plume (dévoilement de gauche à droite) ---------- */
+.tpl-hortensia .reveal .h-title {
+  clip-path: inset(-20% 100% -20% 0);
+  transition: clip-path 1.6s cubic-bezier(0.6, 0, 0.3, 1) 0.15s;
+}
+.tpl-hortensia .reveal.is-visible .h-title {
+  clip-path: inset(-20% -5% -20% 0);
+}
+/* Filet doré qui s'ouvre depuis le centre, le losange tourne en apparaissant */
+.tpl-hortensia .reveal .h-rule {
+  transform: scaleX(0);
+  transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.9s;
+}
+.tpl-hortensia .reveal.is-visible .h-rule {
+  transform: scaleX(1);
+}
+.tpl-hortensia .reveal .h-rule::after {
+  transform: translate(-50%, -50%) rotate(-135deg) scale(0);
+  transition: transform 0.8s ease 1.4s;
+}
+.tpl-hortensia .reveal.is-visible .h-rule::after {
+  transform: translate(-50%, -50%) rotate(45deg) scale(1);
+}
+
+/* ---------- Faire-part : la carte s'ouvre, les hortensias éclosent ---------- */
+.tpl-hortensia .h-announce .reveal {
+  transform: translateY(30px) scale(0.97);
+  transition: opacity 1.2s ease, transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tpl-hortensia .h-announce .reveal.is-visible {
+  transform: none;
+}
+.tpl-hortensia .reveal .h-card-flower {
+  opacity: 0;
+  scale: 0.55;
+  transition: opacity 1.2s ease 0.5s, scale 1.6s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.5s;
+}
+.tpl-hortensia .reveal.is-visible .h-card-flower {
+  opacity: 1;
+  scale: 1;
+}
+.tpl-hortensia .reveal.is-visible .h-card-flower-2 {
+  transition-delay: 0.8s;
+}
+/* puis elles respirent doucement */
+.tpl-hortensia .reveal.is-visible .h-card-flower {
+  animation: h-breathe 6s ease-in-out 2.2s infinite;
+}
+@keyframes h-breathe {
+  50% {
+    scale: 1.04;
+    rotate: 2deg;
+  }
+}
+/* Les lignes du faire-part apparaissent une à une */
+.tpl-hortensia .h-card > p,
+.tpl-hortensia .h-card > a,
+.tpl-hortensia .h-card > .h-quote {
+  opacity: 0;
+  translate: 0 10px;
+  transition: opacity 0.9s ease, translate 0.9s ease;
+}
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(n) {
+  opacity: 1;
+  translate: 0 0;
+}
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(3) { transition-delay: 0.35s; }
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(4) { transition-delay: 0.55s; }
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(5) { transition-delay: 0.75s; }
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(6) { transition-delay: 0.9s; }
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(7) { transition-delay: 1.05s; }
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(8) { transition-delay: 1.2s; }
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(9) { transition-delay: 1.35s; }
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(10) { transition-delay: 1.5s; }
+.tpl-hortensia .reveal.is-visible .h-card > :nth-child(n + 11) { transition-delay: 1.65s; }
+/* Les prénoms s'écrivent */
+.tpl-hortensia .h-card .h-names {
+  clip-path: inset(-30% 100% -30% 0);
+  transition: clip-path 1.8s cubic-bezier(0.6, 0, 0.3, 1) 0.3s, opacity 0.6s ease;
+}
+.tpl-hortensia .reveal.is-visible .h-card .h-names {
+  clip-path: inset(-30% -5% -30% 0);
+}
+
+/* ---------- Cadres verts qui flottent doucement ---------- */
+.tpl-hortensia .reveal.is-visible .h-panel {
+  animation: h-float 7s ease-in-out 1.2s infinite;
+}
+@keyframes h-float {
+  50% {
+    translate: 0 -8px;
+  }
+}
+
+/* ---------- Programme : les étapes arrivent l'une après l'autre ---------- */
+.tpl-hortensia .h-program-item {
+  opacity: 0;
+  translate: 0 18px;
+  transition: opacity 0.9s ease, translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.5s + var(--i, 0) * 0.28s);
+}
+.tpl-hortensia .reveal.is-visible .h-program-item {
+  opacity: 1;
+  translate: 0 0;
+}
+.tpl-hortensia .h-program-item .h-program-icon {
+  scale: 0.3;
+  transition: scale 0.9s cubic-bezier(0.3, 1.6, 0.5, 1), transform 0.3s ease;
+  transition-delay: calc(0.6s + var(--i, 0) * 0.28s), 0s;
+}
+.tpl-hortensia .reveal.is-visible .h-program-item .h-program-icon {
+  scale: 1;
+}
+/* La ligne du temps se déroule de haut en bas */
+.tpl-hortensia .reveal .h-program::before {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 2.4s cubic-bezier(0.5, 0, 0.3, 1) 0.4s;
+}
+.tpl-hortensia .reveal.is-visible .h-program::before {
+  transform: scaleY(1);
+}
+
+/* ---------- Photos dévoilées comme un rideau qui se lève ---------- */
+.tpl-hortensia .gallery-cell.reveal {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.4s cubic-bezier(0.6, 0, 0.25, 1);
+}
+.tpl-hortensia .gallery-cell.reveal.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+.tpl-hortensia .gallery-cell.reveal .gallery-btn img {
+  scale: 1.15;
+  transition: scale 2.4s cubic-bezier(0.2, 0.7, 0.2, 1), transform 1.2s ease;
+}
+.tpl-hortensia .gallery-cell.reveal.is-visible .gallery-btn img {
+  scale: 1;
+}
+
+/* ---------- Histoire : chaque chapitre glisse doucement ---------- */
+.tpl-hortensia .story-item.reveal {
+  transform: translateX(-24px);
+}
+.tpl-hortensia .story-item.reveal:nth-child(even) {
+  transform: translateX(24px);
+}
+.tpl-hortensia .story-item.reveal.is-visible {
+  transform: none;
+}
+
+/* ---------- Enveloppe : reflet nacré qui passe, cachet qui respire ---------- */
+.tpl-hortensia .envelope::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.38) 48%, rgba(255, 250, 235, 0.15) 52%, transparent 62%);
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  animation: h-sheen 5.5s ease-in-out 1.5s infinite;
+  mix-blend-mode: soft-light;
+}
+.tpl-hortensia .is-opening .envelope::after {
+  display: none;
+}
+@keyframes h-sheen {
+  0% {
+    background-position: 130% 0;
+  }
+  55%,
+  100% {
+    background-position: -30% 0;
+  }
+}
+.tpl-hortensia .envelope-screen:not(.is-opening) .envelope-seal {
+  animation: h-seal-breathe 3.2s ease-in-out infinite;
+}
+@keyframes h-seal-breathe {
+  50% {
+    transform: translate(-50%, -50%) translateZ(1px) scale(1.035);
+    filter: drop-shadow(0 6px 10px rgba(60, 50, 30, 0.25));
+  }
+}
+
+/* ---------- Fin : la signature s'écrit ---------- */
+.tpl-hortensia .h-closing .reveal .h-names {
+  clip-path: inset(-30% 100% -30% 0);
+  transition: clip-path 2s cubic-bezier(0.6, 0, 0.3, 1) 1.2s;
+}
+.tpl-hortensia .h-closing .reveal.is-visible .h-names {
+  clip-path: inset(-30% -5% -30% 0);
+}
+
+/* ---------- Sans animations demandées : tout est affiché tel quel ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .tpl-hortensia .mono-draw {
+    stroke-dashoffset: 0;
+  }
+  .tpl-hortensia .mono-sprig,
+  .tpl-hortensia .monogram-letter,
+  .tpl-hortensia .h-card-flower,
+  .tpl-hortensia .h-card > p,
+  .tpl-hortensia .h-card > a,
+  .tpl-hortensia .h-card > .h-quote,
+  .tpl-hortensia .h-program-item {
+    opacity: 1 !important;
+    translate: none !important;
+    scale: none !important;
+  }
+  .tpl-hortensia .h-title,
+  .tpl-hortensia .h-names,
+  .tpl-hortensia .gallery-cell.reveal {
+    clip-path: none !important;
+  }
+  .tpl-hortensia .h-rule,
+  .tpl-hortensia .h-program::before {
+    transform: none !important;
+  }
+  .tpl-hortensia .sparkles {
+    display: none;
+  }
+}
+
+/* Indication d'ouverture : tient toujours dans l'enveloppe, même étroite */
+.tpl-hortensia .envelope-hint {
+  font-size: clamp(0.5rem, 2.25cqw, 0.7rem);
+  letter-spacing: 0.08em;
+}
+
+/* Hortensia du coin bas droit : un peu plus en dehors de la carte pour ne pas couvrir la citation */
+.tpl-hortensia .h-card-flower-2 {
+  right: -62px;
+  bottom: -78px;
+}
+@media (max-width: 420px) {
+  .tpl-hortensia .h-card-flower-2 {
+    right: -40px;
+    bottom: -64px;
+  }
+}
+
+/* ----- Polices (v2) : Marcellus n'a qu'une graisse — pas de faux gras ; tailles ajustées ----- */
+.tpl-hortensia .h-label,
+.tpl-hortensia .h-btn,
+.tpl-hortensia .btn,
+.tpl-hortensia .envelope-kicker,
+.tpl-hortensia .envelope-hint,
+.tpl-hortensia h3,
+.tpl-hortensia .h-fullnames,
+.tpl-hortensia .h-program-title,
+.tpl-hortensia .family-role,
+.tpl-hortensia .field,
+.tpl-hortensia .h-made-with,
+.tpl-hortensia .h-panel-kicker {
+  font-weight: 400;
+}
+.tpl-hortensia .h-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.26em;
+}
+.tpl-hortensia .h-names {
+  font-size: clamp(2.8rem, 12.5vw, 3.9rem);
+  line-height: 1.2;
+}
+.tpl-hortensia .h-title {
+  font-size: clamp(2.7rem, 11.5vw, 3.5rem);
+}
+.tpl-hortensia .h-date-long {
+  font-size: 1.4rem;
+  letter-spacing: 0.12em;
+}
+.tpl-hortensia .h-hero-date {
+  font-size: 1.6rem;
+  letter-spacing: 0.14em;
+}
+.tpl-hortensia .countdown-num {
+  font-size: 2rem;
+}
+.tpl-hortensia .h-program-time {
+  font-size: 1.7rem;
+  letter-spacing: 0.04em;
+}
+.tpl-hortensia .h-intro,
+.tpl-hortensia .story-item p {
+  font-size: 1.12rem;
+  line-height: 1.65;
+}
+.tpl-hortensia .quote blockquote {
+  font-size: 1.18rem;
+}
+.tpl-hortensia .h-panel-title,
+.tpl-hortensia .rsvp-done-title,
+.tpl-hortensia .ticket-inline-name {
+  font-size: 2.6rem;
+}
+
+@media (max-width: 420px) {
+  .tpl-hortensia .h-date-long {
+    font-size: 1.18rem;
+    letter-spacing: 0.08em;
+  }
+}

@@ -1,0 +1,121 @@
+/* Espace client : compte connecté (retour « Mes événements », déconnexion) */
+.cs-events-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.4rem 0 0.2rem;
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(246, 240, 231, 0.08);
+  color: rgba(246, 240, 231, 0.85) !important;
+  font-size: 0.78rem;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.cs-events-link:hover {
+  background: rgba(246, 240, 231, 0.16);
+}
+.cs-account {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid rgba(246, 240, 231, 0.1);
+}
+.cs-account-avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #c9a46a;
+  color: #1b1408;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+.cs-account-who {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  text-decoration: none;
+  border-radius: 8px;
+}
+.cs-account-who:hover strong {
+  color: #e8d5b5;
+}
+.cs-account-who strong {
+  font-size: 0.82rem;
+  color: #f6f0e7;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-account-who small {
+  font-size: 0.7rem;
+  color: rgba(246, 240, 231, 0.55);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cs-account button {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0.35rem;
+  border-radius: 8px;
+  color: rgba(246, 240, 231, 0.65);
+  cursor: pointer;
+}
+.cs-account button:hover {
+  background: rgba(246, 240, 231, 0.1);
+  color: #f6f0e7;
+}
+.cs-mhead-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+.cs-mhead-back,
+.cs-mhead-logout {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 0.76rem;
+  color: rgba(246, 240, 231, 0.75) !important;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cs-banner-admin {
+  display: grid;
+  gap: 0.4rem;
+  background: #e8eff8 !important;
+  color: #2f5d8a !important;
+}
+.cs-banner-admin p {
+  margin: 0;
+}
+.cs-banner-hint {
+  font-size: 0.85em;
+  opacity: 0.85;
+}
+.cs-banner-admin button {
+  justify-self: start;
+  margin-top: 0.2rem;
+  border: 1px solid #b9cde3;
+  border-radius: 999px;
+  padding: 0.45rem 0.9rem;
+  background: #fff;
+  color: #2f5d8a;
+  font: inherit;
+  font-size: 0.85em;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cs-banner-admin button:hover {
+  background: #2f5d8a;
+  color: #fff;
+}

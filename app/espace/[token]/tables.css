@@ -1,0 +1,384 @@
+/* =====================================================================
+   Espace client — plan de table (indicateurs, outils, glisser-déposer,
+   vue liste imprimable)
+   ===================================================================== */
+.tp-intro-mobile {
+  display: none;
+}
+
+/* ---------- Indicateurs ---------- */
+.tp-kpis {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+.tp-kpi {
+  display: grid;
+  align-content: center;
+  gap: 0.1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+.tp-kpi strong {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.tp-kpi strong small {
+  font-family: var(--font-body), sans-serif;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.tp-kpi span {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+.tp-kpi.is-ok strong {
+  color: var(--green);
+}
+.tp-kpi.is-warn {
+  background: #fff8ea;
+  border-color: #efdcb5;
+}
+.tp-kpi.is-warn strong {
+  color: var(--amber);
+}
+.tp-kpi-main {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: #f6f0e7;
+  border: 0;
+  background: radial-gradient(ellipse at 100% 0%, rgba(201, 164, 106, 0.3), transparent 60%), var(--onyx);
+}
+.tp-kpi-main > div {
+  display: grid;
+}
+.tp-kpi-main strong {
+  color: #f3e3c4;
+}
+.tp-kpi-main span {
+  color: rgba(246, 240, 231, 0.65);
+}
+.tp-ring {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  transform: rotate(-90deg);
+}
+.tp-ring circle {
+  fill: none;
+  stroke-width: 7;
+}
+.tp-ring-track {
+  stroke: rgba(246, 240, 231, 0.12);
+}
+.tp-ring-value {
+  stroke: #e8d5b5;
+  stroke-linecap: round;
+  transition: stroke-dasharray 0.8s var(--ease);
+}
+
+/* ---------- Outils ---------- */
+.tp-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+.tp-find {
+  flex: 1 1 260px;
+  display: grid;
+  gap: 0.3rem;
+}
+.tp-find-result {
+  font-size: 0.78rem;
+  color: var(--gold-deep);
+}
+.tp-views {
+  margin: 0 !important;
+}
+.tp-only {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.7rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.tp-only input {
+  accent-color: var(--onyx);
+}
+.tp-absent summary {
+  cursor: pointer;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.tp-absent p {
+  margin: 0.3rem 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+/* ---------- Tables : jauge, avatars, glisser-déposer, recherche ---------- */
+.tp-meter {
+  height: 4px;
+  margin: 0.35rem 0 0.2rem;
+  border-radius: 99px;
+  background: #f1ebe0;
+  overflow: hidden;
+}
+.tp-meter i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--bi-gold-gradient);
+  transition: width 0.6s var(--ease);
+}
+.tp-table.is-over .tp-meter i {
+  background: var(--red);
+}
+.tp-avatar {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f3eee5;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.tp-avatar.is-yes {
+  background: #e3f0e3;
+  color: var(--green);
+}
+.tp-guest-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-align: left;
+}
+.tp-chip[draggable='true'],
+.tp-guest[draggable='true'] {
+  cursor: grab;
+}
+.tp-chip[draggable='true']:active,
+.tp-guest[draggable='true']:active {
+  cursor: grabbing;
+}
+.tp-table.is-drop {
+  border-style: solid !important;
+  border-color: var(--gold) !important;
+  background: #fff8ea !important;
+  box-shadow: 0 0 0 5px rgba(201, 164, 106, 0.22);
+  transform: scale(1.015);
+}
+.tp-table.is-found,
+.tp-list-table.is-found {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(201, 164, 106, 0.28);
+  animation: tp-found 1.2s var(--ease) 2;
+}
+.tp-guest.is-found {
+  border-color: var(--gold);
+  background: #fff3da;
+  font-weight: 600;
+}
+@keyframes tp-found {
+  50% {
+    box-shadow: 0 0 0 9px rgba(201, 164, 106, 0.12);
+  }
+}
+
+/* ---------- Vue liste ---------- */
+.tp-print-title {
+  display: none;
+}
+.tp-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.8rem;
+}
+.tp-list-table {
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  border: 1.5px solid var(--line);
+  background: #fff;
+  break-inside: avoid;
+}
+.tp-list-table header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding-bottom: 0.5rem;
+  margin-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.tp-list-table h4 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: 1rem;
+}
+.tp-list-table header > span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.tp-list-table header > span.is-full {
+  color: var(--green);
+}
+.tp-list-table header > span.is-over {
+  color: var(--red);
+}
+.tp-list-table ol {
+  margin: 0;
+  padding: 0 0 0 1.1rem;
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.88rem;
+}
+.tp-list-table li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+.tp-list-table li > span {
+  flex: 1;
+  min-width: 0;
+}
+.tp-list-table li small {
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+.tp-list-table .cs-link-btn {
+  font-size: 0.74rem;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.tp-list-table li:hover .cs-link-btn,
+.tp-list-table .cs-link-btn:focus-visible {
+  opacity: 1;
+}
+/* En vue liste, la colonne « À placer » reste à gauche sur ordinateur */
+.tp-layout.is-list .tp-tray {
+  max-height: calc(100vh - 90px);
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 900px) {
+  .tp-intro-desktop {
+    display: none;
+  }
+  .tp-intro-mobile {
+    display: block;
+  }
+  .tp-kpis {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .tp-kpi-main {
+    grid-column: 1 / -1;
+  }
+  .tp-kpi {
+    padding: 0.65rem 0.75rem;
+  }
+  .tp-kpi strong {
+    font-size: 1.3rem;
+  }
+  .tp-kpi:not(.tp-kpi-main) span {
+    font-size: 0.7rem;
+  }
+  .tp-toolbar {
+    gap: 0.5rem;
+  }
+  .tp-find {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  .tp-find-result {
+    font-size: 0.72rem;
+  }
+  .tp-toolbar .cs-btn-gold {
+    flex: 1 1 100%;
+    justify-content: center;
+    order: 3;
+  }
+  .tp-kpi-main {
+    padding: 0.6rem 0.8rem;
+  }
+  .tp-ring {
+    width: 40px;
+    height: 40px;
+  }
+  /* Tout le monde est placé : la colonne « À placer » disparaît (l'indicateur suffit) */
+  .tp-tray.is-empty {
+    display: none;
+  }
+  .cs-pagehead p {
+    font-size: 0.82rem;
+  }
+  .tp-list-table .cs-link-btn {
+    opacity: 1;
+  }
+}
+
+/* ---------- Impression (vue liste) ---------- */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  .cs-side,
+  .cs-mhead,
+  .cs-tabbar,
+  .cs-pagehead,
+  .tp-kpis,
+  .tp-toolbar,
+  .tp-tray,
+  .cs-banner,
+  .tp-actionbar,
+  .tp-more,
+  .tp-list-table .cs-link-btn,
+  .ui-toasts,
+  .ui-progress {
+    display: none !important;
+  }
+  .cs,
+  .cs-body,
+  .cs-main {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+  .tp-layout {
+    display: block !important;
+  }
+  .tp-print-title {
+    display: block;
+    grid-column: 1 / -1;
+    margin: 0 0 0.5rem;
+    font-family: var(--font-display), serif;
+    font-size: 1.4rem;
+    font-weight: 500;
+  }
+  .tp-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .tp-list-table {
+    border: 1px solid #ccc;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+}

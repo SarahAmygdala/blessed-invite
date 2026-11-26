@@ -1,0 +1,52 @@
+/* =====================================================================
+   Grands écrans : les pages utilisent la largeur disponible
+   ---------------------------------------------------------------------
+   Les tailles de texte et d'images ne changent pas : seuls les conteneurs
+   s'élargissent, pour que le contenu s'étale vers la gauche et la droite
+   au lieu de laisser de grands vides sur les côtés.
+   Une seule échelle pour tout le projet (site, espace client, admin).
+   En dessous de 1440 px, rien ne change.
+   ===================================================================== */
+@media (min-width: 1440px) {
+  :root {
+    --page-max: 1320px;
+  }
+}
+@media (min-width: 1680px) {
+  :root {
+    --page-max: 1520px;
+  }
+}
+@media (min-width: 1920px) {
+  :root {
+    --page-max: 1720px;
+  }
+}
+@media (min-width: 2400px) {
+  :root {
+    --page-max: 2000px;
+  }
+}
+
+/* « html » devant : prioritaire sur les largeurs définies dans les feuilles de chaque partie */
+@media (min-width: 1440px) {
+  /* Site public */
+  html .s-wrap {
+    max-width: var(--page-max);
+  }
+  /* Admin */
+  html .wrap,
+  html .adm-content > main,
+  html .adm-content .wrap,
+  html .od.wrap {
+    max-width: var(--page-max);
+  }
+  /* Espace d'un événement */
+  html .cs-body > * {
+    max-width: var(--page-max);
+  }
+  /* Compte client : Mes événements, Mon profil */
+  html .me-page > * {
+    width: min(var(--page-max), 100%);
+  }
+}
