@@ -1,0 +1,2093 @@
+/* =====================================================================
+   Modèle « Royal » : bleu roi profond, titres et filets à la feuille d'or (texture réelle),
+   diamants qui scintillent, enveloppe bleue à liseré doré scellée d'un diamant.
+   ===================================================================== */
+.tpl-royal {
+  --navy: #061643;
+  --royal: #0d2c80;
+  --royal-2: #143a9e;
+  --deep: #081d58;
+  --gold: #e3c27a;
+  --gold-deep: #b98b2e;
+  --gold-line: rgba(227, 194, 122, 0.55);
+  --cream: #f4ecda;
+  --cream-soft: rgba(244, 236, 218, 0.78);
+  --gold-img: url('/templates/royal/gold.jpg');
+  /* Teintes de la palette (triplets RVB pour les transparences) : redéfinies par les variantes (ex. Chocolat) */
+  --c-ink: 6, 22, 67;
+  --c-mid: 20, 58, 158;
+  --c-glow: 40, 90, 210;
+  --c-glow2: 30, 70, 180;
+  --c-dark: 4, 12, 40;
+  --c-ice: 200, 220, 255;
+  --env-1: #123a9a;
+  --env-2: #0a2366;
+  --flap-1: #1a48b8;
+  --flap-2: #0b2770;
+  --flapb-1: #0c2b7c;
+  --flapb-2: #1543ad;
+  --flapt-1: #1d4fc4;
+  --flapt-2: #0e2f86;
+  --seal-bg: #0b2366;
+  --made-bg: #040e2e;
+  /* Noms attendus par les composants partagés */
+  --accent: var(--gold);
+  --accent-deep: var(--gold);
+  --line: rgba(227, 194, 122, 0.35);
+  --bg: var(--navy);
+  --bg-tint: var(--deep);
+  --sec-bg: var(--royal);
+  --sec-ink: var(--cream);
+  --sec-soft: var(--cream-soft);
+  --sec-accent: var(--gold);
+  --sec-line: rgba(227, 194, 122, 0.35);
+  /* Polices : Cinzel Decorative (prénoms, monogramme), Great Vibes (titres), Cinzel (capitales), Cormorant Garamond (texte) */
+  --font-display: 'Cinzel Decorative';
+  --font-script: 'Great Vibes';
+  --font-caps: 'Cinzel';
+  --font-serif: 'Cormorant Garamond';
+
+  background: var(--navy);
+  color: var(--cream);
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.6;
+  text-align: center;
+  overflow-x: hidden;
+}
+.tpl-royal .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Dorure : texte et filets à la vraie texture d'or, avec un reflet qui glisse ---------- */
+.tpl-royal .ry-gold {
+  background: var(--gold-img) 0 50% / 340px auto repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: ry-gold-shift 14s linear infinite alternate;
+}
+@keyframes ry-gold-shift {
+  to {
+    background-position: 340px 50%;
+  }
+}
+/* Cadre doré : un filet en texture or (masque : seul le bord est visible) */
+.tpl-royal .ry-frame,
+.tpl-royal .family-item,
+.tpl-royal .rsvp-form,
+.tpl-royal .rsvp-done,
+.tpl-royal .ry-btn,
+.tpl-royal .btn:not(.btn-link) {
+  position: relative;
+}
+.tpl-royal .ry-frame::before,
+.tpl-royal .family-item::before,
+.tpl-royal .rsvp-form::before,
+.tpl-royal .rsvp-done::before,
+.tpl-royal .ry-btn::before,
+.tpl-royal .btn:not(.btn-link)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: var(--gold-img) center / 320px auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* Rangée de petits diamants le long des quatre bords (sertis sur le filet doré) */
+/* Cadres sans diamants : leur fond seul */
+.tpl-royal .ry-frame,
+.tpl-royal .family-item,
+.tpl-royal .rsvp-form,
+.tpl-royal .rsvp-done {
+  background: var(--ry-bg, transparent);
+}
+/* Faire-part et programme seulement */
+.tpl-royal .ry-announce .ry-card,
+.tpl-royal .ry-program-panel {
+  --gem: 14px;
+  --gem-img: url('/templates/royal/diamond-sm.webp');
+  background:
+    var(--gem-img) 0 0 / var(--gem) var(--gem) space no-repeat,
+    var(--gem-img) 0 100% / var(--gem) var(--gem) space no-repeat,
+    var(--gem-img) 0 0 / var(--gem) var(--gem) no-repeat space,
+    var(--gem-img) 100% 0 / var(--gem) var(--gem) no-repeat space,
+    var(--ry-bg, transparent);
+}
+/* Second filet, plus fin, à l'intérieur */
+.tpl-royal .ry-frame-double::after {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--gold-img) center / 320px auto;
+  opacity: 0.8;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+/* Diamants aux quatre coins d'un cadre */
+.tpl-royal .ry-corner {
+  position: absolute;
+  z-index: 2;
+  width: 22px;
+  height: 22px;
+  background: url('/templates/royal/diamond-sm.webp') center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.55));
+  animation: ry-twinkle 3.2s ease-in-out infinite;
+}
+.tpl-royal .ry-corner-tl {
+  left: -11px;
+  top: -11px;
+}
+.tpl-royal .ry-corner-tr {
+  right: -11px;
+  top: -11px;
+  animation-delay: -0.8s;
+}
+.tpl-royal .ry-corner-bl {
+  left: -11px;
+  bottom: -11px;
+  animation-delay: -1.6s;
+}
+.tpl-royal .ry-corner-br {
+  right: -11px;
+  bottom: -11px;
+  animation-delay: -2.4s;
+}
+@keyframes ry-twinkle {
+  0%,
+  100% {
+    transform: scale(0.85) rotate(0deg);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.4)) brightness(1);
+  }
+  50% {
+    transform: scale(1.1) rotate(20deg);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9)) brightness(1.35);
+  }
+}
+
+/* ---------- Sections : velours bleu roi, motif damassé très discret ---------- */
+.tpl-royal .ry-sec {
+  position: relative;
+  padding: 4.6rem 1.3rem;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(var(--c-glow), 0.45), transparent 70%),
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.035) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    radial-gradient(circle at 75% 75%, rgba(227, 194, 122, 0.05) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(var(--royal), var(--deep));
+}
+.tpl-royal .ry-deep {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(var(--c-glow2), 0.4), transparent 70%),
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.03) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(var(--deep), var(--navy));
+}
+/* Liseré doré entre deux sections */
+.tpl-royal .ry-sec + .ry-sec::before {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-line), transparent);
+}
+.tpl-royal .ry-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.tpl-royal .ry-title {
+  margin: 0;
+  padding: 0 0.2em;
+  font-family: var(--font-script), cursive;
+  font-weight: 400;
+  font-size: clamp(2.7rem, 12vw, 3.5rem);
+  line-height: 1.2;
+}
+.tpl-royal .ry-label {
+  margin: 0.6rem 0 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.tpl-royal .ry-muted {
+  margin: 0.15rem 0;
+  color: var(--cream-soft);
+}
+.tpl-royal .ry-intro {
+  margin: 1.2rem auto 0;
+  max-width: 30rem;
+  font-size: 1.08rem;
+}
+.tpl-royal h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+/* Séparateur : filets dorés et diamant */
+.tpl-royal .ry-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 0.6rem auto 1.6rem;
+}
+.tpl-royal .ry-divider i {
+  width: 70px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+.tpl-royal .ry-divider i:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+.tpl-royal .ry-divider img {
+  width: 18px;
+  height: 18px;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+  animation: ry-twinkle 3.6s ease-in-out infinite;
+}
+
+/* ---------- Prénoms et monogramme ---------- */
+.tpl-royal .ry-names {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 8.6vw, 2.6rem);
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+.tpl-royal .ry-names-amp {
+  display: inline-block;
+  margin: 0 0.18em;
+  font-family: var(--font-script), cursive;
+  font-weight: 400;
+  font-size: 1.25em;
+  vertical-align: -0.12em;
+}
+.tpl-royal .ry-names-sm {
+  font-size: clamp(1.5rem, 7vw, 2rem);
+  margin: 0.3rem 0;
+}
+.tpl-royal .ry-mono {
+  display: inline-grid;
+  justify-items: center;
+  gap: 0.2rem;
+}
+.tpl-royal .ry-mono-gem {
+  width: 26px;
+  height: 26px;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.85));
+  animation: ry-twinkle 3s ease-in-out infinite;
+}
+.tpl-royal .ry-mono-letters {
+  display: inline-flex;
+  align-items: flex-start;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: clamp(3.6rem, 17vw, 5rem);
+  line-height: 1;
+}
+.tpl-royal .ry-mono-amp {
+  align-self: center;
+  margin: 0.25em -0.08em 0;
+  font-family: var(--font-script), cursive;
+  font-size: 0.55em;
+}
+.tpl-royal .ry-mono-b {
+  transform: translateY(0.38em);
+}
+.tpl-royal .ry-mono-rule {
+  width: 150px;
+  height: 1px;
+  margin-top: 0.7em;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.tpl-royal .ry-mono-sm .ry-mono-letters {
+  font-size: 2.2rem;
+}
+.tpl-royal .ry-mono-sm .ry-mono-gem {
+  width: 18px;
+  height: 18px;
+}
+.tpl-royal .ry-mono-sm .ry-mono-rule {
+  display: none;
+}
+
+/* ---------- Boutons : filet doré, texte doré ---------- */
+.tpl-royal .ry-btn,
+.tpl-royal .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+  padding: 0.95rem 1.8rem;
+  border: 0;
+  border-radius: 2px;
+  background: rgba(var(--c-ink), 0.35);
+  color: var(--gold) !important;
+  font-family: var(--font-caps), serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.3s, transform 0.2s;
+}
+.tpl-royal .ry-btn::after,
+.tpl-royal .btn:not(.btn-link)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 236, 190, 0.28) 50%, transparent 70%) -120% 0 / 220% 100% no-repeat;
+  transition: background-position 0.9s ease;
+}
+.tpl-royal .ry-btn:hover,
+.tpl-royal .btn:hover {
+  background: rgba(227, 194, 122, 0.12);
+  transform: translateY(-1px);
+}
+.tpl-royal .ry-btn:hover::after,
+.tpl-royal .btn:not(.btn-link):hover::after {
+  background-position: 120% 0;
+}
+.tpl-royal .btn-link {
+  background: none;
+  color: var(--cream-soft) !important;
+  text-decoration: underline;
+  letter-spacing: 0.1em;
+  margin-top: 0.4rem;
+}
+.tpl-royal .btn:disabled {
+  opacity: 0.6;
+}
+.tpl-royal .contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* =====================================================================
+   Enveloppe : velours bleu, liseré doré sur chaque rabat, scellée d'un diamant.
+   Au toucher, le diamant étincelle, les rabats s'ouvrent en 3D, puis l'invitation apparaît.
+   ===================================================================== */
+.tpl-royal .envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 45%, rgba(var(--c-glow), 0.55), transparent 70%),
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.04) 0 2px, transparent 3px) 0 0 / 40px 40px,
+    linear-gradient(160deg, var(--royal-2), var(--navy));
+}
+.tpl-royal .envelope-screen.is-opening {
+  animation: ry-screen-out 0.7s ease 1.4s forwards;
+}
+.tpl-royal .envelope-deco {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tpl-royal .envelope {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 1.6rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  perspective: 1200px;
+}
+.tpl-royal .envelope-art {
+  position: relative;
+  width: min(86vw, 480px);
+  aspect-ratio: 1.45;
+  border-radius: 6px;
+  background: linear-gradient(160deg, var(--env-1), var(--env-2));
+  box-shadow: 0 40px 70px -30px rgba(0, 0, 0, 0.7), inset 0 0 0 1.5px var(--gold-line);
+  transform-style: preserve-3d;
+}
+/* Rabats : formes découpées, liseré doré par une ombre portée nette */
+.tpl-royal .envelope-flap {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 0.8px #f0d48e) drop-shadow(0 1px 0 rgba(227, 194, 122, 0.9));
+  transition: transform 1s cubic-bezier(0.6, 0, 0.3, 1);
+}
+.tpl-royal .envelope-flap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.05) 0 2px, transparent 3px) 0 0 / 34px 34px,
+    linear-gradient(160deg, var(--flap-1), var(--flap-2));
+}
+.tpl-royal .flap-left::before {
+  clip-path: polygon(0 0, 53% 52%, 0 100%);
+}
+.tpl-royal .flap-right::before {
+  clip-path: polygon(100% 0, 47% 52%, 100% 100%);
+}
+.tpl-royal .flap-bottom::before {
+  clip-path: polygon(0 100%, 50% 44%, 100% 100%);
+  background: linear-gradient(0deg, var(--flapb-1), var(--flapb-2));
+}
+.tpl-royal .flap-top {
+  z-index: 2;
+  transform-origin: 50% 0;
+}
+.tpl-royal .flap-top::before {
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  background: linear-gradient(180deg, var(--flapt-1), var(--flapt-2));
+}
+.tpl-royal .flap-left {
+  transform-origin: 0 50%;
+}
+.tpl-royal .flap-right {
+  transform-origin: 100% 50%;
+}
+.tpl-royal .flap-bottom {
+  transform-origin: 50% 100%;
+}
+/* Sceau : un diamant serti dans un anneau doré */
+.tpl-royal .envelope-seal {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 56%;
+  width: 24%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: url('/templates/royal/diamond.webp') center / 84% no-repeat, radial-gradient(circle, var(--seal-bg) 60%, transparent 61%);
+  box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.7);
+  animation: ry-seal-glow 2.8s ease-in-out infinite;
+}
+.tpl-royal .envelope-seal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 3px;
+  border-radius: 50%;
+  background: var(--gold-img) center / 200px auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+/* Étincelle qui traverse le diamant */
+.tpl-royal .envelope-seal::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  height: 150%;
+  translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0 40deg, rgba(255, 255, 255, 0.8) 45deg, transparent 50deg 130deg, rgba(255, 255, 255, 0.7) 135deg, transparent 140deg 220deg, rgba(255, 255, 255, 0.8) 225deg, transparent 230deg 310deg, rgba(255, 255, 255, 0.7) 315deg, transparent 320deg);
+  -webkit-mask: radial-gradient(circle, #000 0 18%, transparent 52%);
+  mask: radial-gradient(circle, #000 0 18%, transparent 52%);
+  opacity: 0.55;
+  animation: ry-star 6s linear infinite;
+  pointer-events: none;
+}
+@keyframes ry-seal-glow {
+  50% {
+    box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.7), 0 0 26px 2px rgba(var(--c-ice), 0.45);
+  }
+}
+@keyframes ry-star {
+  to {
+    rotate: 360deg;
+  }
+}
+.tpl-royal .envelope-text {
+  display: grid;
+  gap: 0.2rem;
+}
+.tpl-royal .envelope-kicker {
+  font-family: var(--font-caps), serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.tpl-royal .envelope-recipient {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(2.2rem, 10vw, 3rem);
+  line-height: 1.15;
+  background: var(--gold-img) center / 300px auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.tpl-royal .envelope-hint {
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+  animation: ry-pulse 2.4s ease-in-out infinite;
+}
+@keyframes ry-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+/* Ouverture */
+.tpl-royal .is-opening .envelope-seal {
+  animation: ry-seal-burst 0.9s cubic-bezier(0.3, 0.7, 0.3, 1) forwards;
+}
+.tpl-royal .is-opening .flap-top {
+  transform: rotateX(178deg);
+  transition-delay: 0.45s;
+}
+.tpl-royal .is-opening .flap-left {
+  transform: rotateY(-75deg);
+  transition-delay: 0.75s;
+}
+.tpl-royal .is-opening .flap-right {
+  transform: rotateY(75deg);
+  transition-delay: 0.75s;
+}
+.tpl-royal .is-opening .flap-bottom {
+  transform: rotateX(-75deg);
+  transition-delay: 0.85s;
+}
+.tpl-royal .is-opening .envelope-art {
+  animation: ry-env-zoom 1s cubic-bezier(0.6, 0, 0.3, 1) 1.05s forwards;
+}
+.tpl-royal .is-opening .envelope-text,
+.tpl-royal .is-opening .envelope-hint {
+  opacity: 0;
+  transition: opacity 0.4s;
+  animation: none;
+}
+@keyframes ry-seal-burst {
+  40% {
+    transform: scale(1.25) rotate(25deg);
+    filter: brightness(1.6) drop-shadow(0 0 24px rgba(255, 255, 255, 0.95));
+  }
+  100% {
+    transform: scale(0.2) rotate(90deg);
+    opacity: 0;
+  }
+}
+@keyframes ry-env-zoom {
+  to {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes ry-screen-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* ---------- Diamants qui tombent ---------- */
+.tpl-royal .ry-sparkle {
+  z-index: 1;
+}
+.tpl-royal .ry-sparkle .fp-petal {
+  filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.6));
+}
+
+/* =====================================================================
+   Accueil
+   ===================================================================== */
+.tpl-royal .ry-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(var(--c-glow), 0.55), transparent 70%),
+    linear-gradient(160deg, var(--royal-2), var(--navy));
+}
+/* Sans photo : grand cadre doré autour de l'écran */
+.tpl-royal .ry-hero:not(.has-photo)::after {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  padding: 1.5px;
+  background: var(--gold-img) center / 320px auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.tpl-royal .ry-hero-img,
+.tpl-royal .ry-hero-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.tpl-royal .ry-hero-blur {
+  display: none;
+}
+.tpl-royal .ry-hero-veil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tpl-royal .ry-hero.has-photo .ry-hero-veil {
+  background: linear-gradient(rgba(var(--c-ink), 0.25), transparent 30%, transparent 48%, rgba(var(--c-ink), 0.82) 78%, var(--royal) 100%);
+}
+.tpl-royal .ry-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 2rem 1.2rem;
+}
+.tpl-royal .ry-hero.has-photo .ry-hero-inner {
+  align-self: end;
+  padding-bottom: max(2.4rem, 5vh);
+}
+.tpl-royal .ry-hero-names {
+  margin-top: 0.6rem;
+}
+.tpl-royal .ry-hero-date {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-caps), serif;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+}
+@media (min-aspect-ratio: 5 / 4) {
+  .tpl-royal .ry-hero-blur {
+    display: block;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    filter: blur(30px) brightness(0.7);
+  }
+  .tpl-royal .ry-hero-img {
+    object-fit: contain;
+  }
+}
+/* Arrivée après l'ouverture */
+html:not([data-invite-open]) .tpl-royal .ry-in {
+  opacity: 0;
+}
+html[data-invite-open] .tpl-royal .ry-in {
+  animation: ry-rise 1.3s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(0.2s + var(--i, 0) * 0.25s);
+}
+html[data-invite-open] .tpl-royal .ry-hero-img {
+  animation: ry-kenburns 10s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+@keyframes ry-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+    filter: blur(5px);
+  }
+}
+@keyframes ry-kenburns {
+  from {
+    transform: scale(1.12);
+  }
+}
+
+/* =====================================================================
+   Faire-part
+   ===================================================================== */
+.tpl-royal .ry-card {
+  padding: 2.8rem 1.5rem 2.6rem;
+  --ry-bg: linear-gradient(170deg, rgba(var(--c-mid), 0.55), rgba(var(--c-ink), 0.65));
+  box-shadow: 0 40px 60px -40px rgba(0, 0, 0, 0.8);
+}
+.tpl-royal .ry-headline {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.tpl-royal .ry-fullnames {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  color: var(--cream-soft);
+}
+.tpl-royal .ry-card .ry-divider {
+  margin: 1.1rem auto 1rem;
+}
+.tpl-royal .ry-date-long {
+  margin: 0;
+  font-family: var(--font-script), cursive;
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  line-height: 1.2;
+}
+.tpl-royal .ry-venue {
+  margin: 0.8rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--cream);
+}
+.tpl-royal .ry-venue-lg {
+  font-size: 1.45rem;
+  margin-top: 0;
+}
+.tpl-royal .ry-address {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-line);
+  text-underline-offset: 3px;
+}
+.tpl-royal .ry-quote {
+  margin-top: 1.4rem;
+}
+.tpl-royal .quote {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+.tpl-royal .quote-mark {
+  display: block;
+  font-size: 3.4rem;
+  line-height: 0.6;
+  height: 1.6rem;
+  color: var(--gold);
+}
+.tpl-royal .quote blockquote {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.08rem;
+}
+.tpl-royal .quote figcaption {
+  margin-top: 0.6rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* ---------- Compte à rebours ---------- */
+.tpl-royal .ry-cd {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.tpl-royal .ry-cd-cell {
+  display: grid;
+  gap: 0.35rem;
+  padding: 1rem 0.2rem 0.85rem;
+  --ry-bg: rgba(var(--c-ink), 0.45);
+}
+.tpl-royal .ry-cd-num {
+  font-family: var(--font-caps), serif;
+  font-size: clamp(1.6rem, 7.4vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1;
+  animation: ry-gold-shift 14s linear infinite alternate, ry-tick 0.6s ease;
+}
+.tpl-royal .ry-cd-label {
+  font-family: var(--font-caps), serif;
+  font-size: 0.52rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.tpl-royal .countdown-done {
+  font-family: var(--font-script), cursive;
+  font-size: 2.6rem;
+}
+@keyframes ry-tick {
+  from {
+    opacity: 0.2;
+    transform: translateY(-8px);
+  }
+}
+
+/* ---------- Photos : trois tirages en éventail ---------- */
+.tpl-royal .gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 1.6rem 0;
+  padding: 1rem 0 0.5rem;
+}
+.tpl-royal .gallery-cell {
+  position: relative;
+  flex: 0 0 37vw;
+  max-width: 250px;
+  margin: 0 -4vw;
+}
+.tpl-royal .gallery-cell:nth-child(3n + 2) {
+  z-index: 2;
+}
+.tpl-royal .gallery-btn {
+  display: block;
+  width: 100%;
+  padding: 6px 6px 22px;
+  border: 0;
+  border-radius: 2px;
+  background: #fbf7ee;
+  box-shadow: 0 0 0 1px rgba(227, 194, 122, 0.7), 0 24px 34px -18px rgba(0, 0, 0, 0.75);
+  cursor: zoom-in;
+  rotate: -7deg;
+  transition: rotate 0.5s cubic-bezier(0.3, 0.8, 0.3, 1.3), scale 0.5s cubic-bezier(0.3, 0.8, 0.3, 1.3), translate 0.5s ease;
+}
+.tpl-royal .gallery-cell:nth-child(3n + 2) .gallery-btn {
+  rotate: 0deg;
+  scale: 1.08;
+  translate: 0 -10px;
+}
+.tpl-royal .gallery-cell:nth-child(3n) .gallery-btn {
+  rotate: 7deg;
+}
+.tpl-royal .gallery-btn img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 28%;
+}
+.tpl-royal .gallery-btn:hover,
+.tpl-royal .gallery-btn:focus-visible {
+  rotate: 0deg;
+  scale: 1.12;
+  position: relative;
+  z-index: 4;
+}
+@media (min-width: 900px) {
+  .tpl-royal .section-photos .ry-inner {
+    max-width: 1000px;
+  }
+  .tpl-royal .gallery-cell {
+    flex-basis: 270px;
+    max-width: 270px;
+    margin: 0 -1.2rem;
+  }
+}
+.tpl-royal .lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(var(--c-dark), 0.95);
+}
+.tpl-royal .lightbox img {
+  max-width: 92vw;
+  max-height: 84vh;
+  object-fit: contain;
+}
+.tpl-royal .lightbox-nav,
+.tpl-royal .lightbox-close {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.tpl-royal .lightbox-prev {
+  left: 0.8rem;
+}
+.tpl-royal .lightbox-next {
+  right: 0.8rem;
+}
+.tpl-royal .lightbox-close {
+  top: 1rem;
+  right: 1rem;
+}
+.tpl-royal .lightbox-count {
+  position: absolute;
+  bottom: 1.2rem;
+  color: var(--cream-soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+/* ---------- Familles ---------- */
+.tpl-royal .family {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+.tpl-royal .family-1 {
+  grid-template-columns: minmax(0, 300px);
+  justify-content: center;
+}
+.tpl-royal .family-item {
+  padding: 1.6rem 0.9rem;
+  --ry-bg: rgba(var(--c-ink), 0.45);
+}
+.tpl-royal .family-role {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-royal .family-names {
+  margin: 0;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--cream);
+}
+@media (max-width: 380px) {
+  .tpl-royal .family {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Histoire : photo à gauche, récit à droite ---------- */
+.tpl-royal .ry-story {
+  display: grid;
+  gap: 1.4rem;
+  text-align: left;
+}
+.tpl-royal .ry-story-sec.has-photo .ry-story {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+}
+.tpl-royal .ry-story-photo {
+  padding: 6px;
+}
+.tpl-royal .ry-story-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.tpl-royal .story-item {
+  padding: 0 0 1rem;
+}
+.tpl-royal .story-item + .story-item {
+  padding-top: 1rem;
+  border-top: 1px solid var(--gold-line);
+}
+.tpl-royal .story-item p {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--cream-soft);
+}
+.tpl-royal .see-more-body {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tpl-royal .see-more .reveal {
+  opacity: 1;
+  transform: none;
+}
+.tpl-royal .see-more.is-collapsed .see-more-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--deep) 88%);
+}
+.tpl-royal .see-more-btn {
+  margin-top: 0.6rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--gold);
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+@media (max-width: 420px) {
+  .tpl-royal .ry-story-sec.has-photo .ry-story {
+    gap: 1rem;
+  }
+  .tpl-royal .story-item p {
+    font-size: 0.95rem;
+  }
+}
+
+/* ---------- Programme : fil d'or vertical, étapes dans des losanges dorés ---------- */
+.tpl-royal .ry-program-panel {
+  padding: 2.4rem 1rem 2.2rem;
+  --ry-bg: linear-gradient(170deg, rgba(var(--c-mid), 0.5), rgba(var(--c-ink), 0.6));
+}
+.tpl-royal .ry-program-panel .ry-title {
+  margin-top: 0.2rem;
+}
+.tpl-royal .ry-program {
+  position: relative;
+  margin: 1.6rem auto 0;
+  padding: 0.4rem 0;
+  max-width: 460px;
+  list-style: none;
+}
+/* Le fil d'or */
+.tpl-royal .ry-program::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  translate: -50% 0;
+  background: var(--gold-img) center / 320px auto;
+  transform-origin: 50% 0;
+}
+.tpl-royal .ry-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px minmax(0, 1fr);
+  align-items: center;
+  padding: 0.9rem 0;
+}
+.tpl-royal .ry-step-gem {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  rotate: 45deg;
+  background: var(--navy);
+  box-shadow: 0 0 0 4px rgba(var(--c-ink), 0.9), 0 0 16px rgba(227, 194, 122, 0.25);
+}
+.tpl-royal .ry-step-gem::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  background: var(--gold-img) center / 200px auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+.tpl-royal .ry-step-gem > span {
+  display: grid;
+  place-items: center;
+  rotate: -45deg;
+  color: var(--gold);
+}
+.tpl-royal .ry-step-gem > span:empty::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--gold-img) center / 100px auto;
+  rotate: 45deg;
+}
+.tpl-royal .ry-step-text {
+  grid-row: 1;
+  display: grid;
+  gap: 0.1rem;
+  padding: 0 0.8rem;
+}
+.tpl-royal .ry-step.is-left .ry-step-text {
+  grid-column: 1;
+  text-align: right;
+}
+.tpl-royal .ry-step.is-right .ry-step-text {
+  grid-column: 3;
+  text-align: left;
+}
+.tpl-royal .ry-step-time {
+  font-family: var(--font-caps), serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.tpl-royal .ry-step-title {
+  font-family: var(--font-caps), serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.tpl-royal .ry-step-place,
+.tpl-royal .ry-step-desc {
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--cream-soft);
+}
+/* Le fil se déroule, les étapes arrivent de chaque côté */
+.tpl-royal .reveal .ry-program::before {
+  transform: scaleY(0);
+  transition: transform 2s cubic-bezier(0.5, 0, 0.2, 1) 0.4s;
+}
+.tpl-royal .reveal.is-visible .ry-program::before {
+  transform: none;
+}
+.tpl-royal .reveal .ry-step-gem {
+  scale: 0;
+  transition: scale 0.7s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  transition-delay: calc(0.6s + var(--i) * 0.3s);
+}
+.tpl-royal .reveal .ry-step-text {
+  opacity: 0;
+  translate: -24px 0;
+  transition: opacity 0.8s ease, translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition-delay: calc(0.75s + var(--i) * 0.3s);
+}
+.tpl-royal .reveal .ry-step.is-right .ry-step-text {
+  translate: 24px 0;
+}
+.tpl-royal .reveal.is-visible .ry-step-gem {
+  scale: 1;
+}
+.tpl-royal .reveal.is-visible .ry-step-text {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- Lieu ---------- */
+.tpl-royal .ry-map {
+  margin: 1.6rem 0 0;
+  padding: 6px;
+}
+.tpl-royal .ry-map iframe {
+  display: block;
+  width: 100%;
+  height: 260px;
+  border: 0;
+  filter: saturate(0.75);
+}
+
+/* ---------- Dress code, cadeaux ---------- */
+.tpl-royal .section-dress .ry-title {
+  margin-bottom: 0.8rem;
+}
+.tpl-royal .dresscode-label {
+  margin: 1.2rem 0 0.7rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-royal .swatches {
+  display: flex;
+  justify-content: center;
+}
+.tpl-royal .swatch {
+  width: 50px;
+  height: 50px;
+  margin: 0 -5px;
+  border-radius: 50%;
+  border: 3px solid var(--gold);
+  box-shadow: 0 6px 12px -4px rgba(0, 0, 0, 0.5);
+}
+.tpl-royal .dresscode-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.8rem;
+}
+.tpl-royal .dresscode-photos-1 {
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
+}
+.tpl-royal .dresscode-photo {
+  padding: 5px;
+  border: 1px solid var(--gold-line);
+}
+.tpl-royal .dresscode-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+.tpl-royal .gift-details {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px dashed var(--gold-line);
+  font-size: 0.95rem;
+  color: var(--gold);
+}
+
+/* ---------- RSVP ---------- */
+.tpl-royal .ry-rsvp-sec .ry-inner {
+  max-width: 480px;
+}
+.tpl-royal .rsvp-preview-note {
+  margin: 0 auto 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--cream-soft);
+}
+.tpl-royal .rsvp-form,
+.tpl-royal .rsvp-done {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 2rem 1.4rem;
+  text-align: left;
+  --ry-bg: linear-gradient(170deg, rgba(var(--c-mid), 0.5), rgba(var(--c-ink), 0.7));
+}
+.tpl-royal .rsvp-done {
+  text-align: center;
+  align-items: center;
+}
+.tpl-royal .rsvp-done p {
+  margin: 0;
+}
+.tpl-royal .rsvp-done-title {
+  font-family: var(--font-script), cursive;
+  font-size: 2.4rem;
+  line-height: 1.2;
+  color: var(--gold);
+}
+.tpl-royal .rsvp-for {
+  margin: 0;
+  text-align: center;
+}
+.tpl-royal .rsvp-choice {
+  display: grid;
+  gap: 0.6rem;
+}
+.tpl-royal .choice {
+  padding: 0.9rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--cream);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.tpl-royal .choice.is-active {
+  border-color: transparent;
+  background: var(--gold-img) center / 320px auto;
+  color: var(--navy);
+  font-weight: 700;
+}
+.tpl-royal .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.tpl-royal .field select,
+.tpl-royal .field textarea {
+  padding: 0.7rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--cream);
+  font-family: var(--font-serif), serif;
+  font-size: 1.05rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tpl-royal .field select option {
+  color: #111;
+}
+.tpl-royal .rsvp-form .btn {
+  margin-top: 0;
+}
+.tpl-royal .form-error {
+  margin: 0;
+  color: #ffb4a8;
+}
+.tpl-royal .rsvp-deadline,
+.tpl-royal .rsvp-closed {
+  margin: 0;
+  text-align: center;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--cream-soft);
+}
+.tpl-royal .ticket-inline {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 1.5rem 1.1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.3rem;
+  overflow-wrap: anywhere;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed var(--gold-line);
+}
+.tpl-royal .ticket-inline > * {
+  max-width: 100%;
+}
+.tpl-royal .ticket-inline .btn {
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+.tpl-royal .ticket-inline-kicker {
+  margin: 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-royal .ticket-inline-qr {
+  width: 180px;
+  height: 180px;
+  margin: 0.5rem 0 0.2rem;
+  padding: 8px;
+  background: #fff;
+}
+.tpl-royal .ticket-inline-code {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--cream-soft);
+}
+.tpl-royal .ticket-inline-name {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-script), cursive;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--gold);
+}
+.tpl-royal .ticket-inline-seats {
+  margin: 0;
+}
+.tpl-royal .ticket-inline-table {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 1.1rem;
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+.tpl-royal .ticket-inline-table span {
+  font-family: var(--font-caps), serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream-soft);
+}
+.tpl-royal .ticket-inline-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.85rem;
+  color: var(--cream-soft);
+}
+
+/* ---------- Fin ---------- */
+.tpl-royal .ry-closing {
+  padding-bottom: 0;
+  overflow: hidden;
+}
+.tpl-royal .ry-closing .ry-inner {
+  padding-bottom: 4rem;
+}
+.tpl-royal .ry-closing-text {
+  margin: 1rem 0 0;
+  font-style: italic;
+  color: var(--cream-soft);
+}
+.tpl-royal .ry-made-with {
+  position: relative;
+  z-index: 2;
+  margin: 0 -1.3rem;
+  padding: 1rem;
+  background: var(--made-bg);
+  color: var(--cream-soft);
+  font-family: var(--font-caps), serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.tpl-royal .ry-made-with strong {
+  color: var(--gold);
+}
+
+/* ---------- Musique ---------- */
+.tpl-royal .music-btn {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 14px;
+  border: 1px solid var(--gold-line);
+  border-radius: 50%;
+  background: var(--navy);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.tpl-royal .music-btn span {
+  width: 3px;
+  height: 6px;
+  background: var(--gold);
+}
+.tpl-royal .music-btn.is-playing span {
+  animation: ry-eq 0.9s ease-in-out infinite;
+}
+.tpl-royal .music-btn.is-playing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.tpl-royal .music-btn.is-playing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes ry-eq {
+  50% {
+    height: 18px;
+  }
+}
+
+/* ---------- Apparitions ---------- */
+.tpl-royal .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s ease;
+}
+.tpl-royal .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Titres : écrits de gauche à droite */
+.tpl-royal .reveal .ry-title {
+  clip-path: inset(-25% 100% -35% -10%);
+  transition: clip-path 1.5s cubic-bezier(0.45, 0, 0.2, 1) 0.15s;
+}
+.tpl-royal .reveal.is-visible .ry-title {
+  clip-path: inset(-25% -10% -35% -10%);
+}
+/* Filets du séparateur qui s'étirent depuis le diamant */
+.tpl-royal .reveal .ry-divider i {
+  transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.3, 0.8, 0.2, 1) 0.5s;
+}
+.tpl-royal .reveal .ry-divider i:first-child {
+  transform-origin: 100% 50%;
+}
+.tpl-royal .reveal .ry-divider i:last-child {
+  transform-origin: 0 50%;
+}
+.tpl-royal .reveal.is-visible .ry-divider i {
+  transform: none;
+}
+/* Faire-part : les filets dorés se dessinent (apparition du cadre) */
+.tpl-royal .reveal .ry-card::before,
+.tpl-royal .reveal .ry-card::after,
+.tpl-royal .reveal .ry-program-panel::before,
+.tpl-royal .reveal .ry-program-panel::after {
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.2s;
+}
+.tpl-royal .reveal.is-visible .ry-card::before,
+.tpl-royal .reveal.is-visible .ry-card::after,
+.tpl-royal .reveal.is-visible .ry-program-panel::before,
+.tpl-royal .reveal.is-visible .ry-program-panel::after {
+  clip-path: inset(0 0 0 0);
+}
+.tpl-royal .ry-program-panel.reveal::before,
+.tpl-royal .ry-program-panel.reveal::after {
+  clip-path: inset(0 50% 0 50%);
+  transition: clip-path 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.2s;
+}
+.tpl-royal .ry-program-panel.reveal.is-visible::before,
+.tpl-royal .ry-program-panel.reveal.is-visible::after {
+  clip-path: inset(0 0 0 0);
+}
+/* Photos : distribuées depuis le centre comme des cartes */
+.tpl-royal .gallery-cell.reveal {
+  transform: translateY(40px) scale(0.85);
+  transition: opacity 0.8s ease, transform 1s cubic-bezier(0.2, 0.8, 0.2, 1.1);
+}
+.tpl-royal .gallery-cell.reveal.is-visible {
+  transform: none;
+}
+
+@media (max-width: 420px) {
+  .tpl-royal .ry-sec {
+    padding: 4.2rem 1.05rem;
+  }
+  .tpl-royal .ry-closing {
+    padding-bottom: 0;
+  }
+  .tpl-royal .ry-made-with {
+    margin: 0 -1.05rem;
+  }
+  .tpl-royal .ry-card {
+    padding: 2.6rem 1.15rem 2.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-royal *,
+  .tpl-royal *::before,
+  .tpl-royal *::after {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+}
+
+/* Faire-part et programme : la rangée de diamants remplace les filets dorés */
+.tpl-royal .ry-announce .ry-card::before,
+.tpl-royal .ry-announce .ry-card::after,
+.tpl-royal .ry-program-panel::before,
+.tpl-royal .ry-program-panel::after {
+  display: none;
+}
+
+/* =====================================================================
+   Améliorations (v2) : chaque section
+   ===================================================================== */
+
+/* ---------- Liseré entre sections : un petit diamant au centre ---------- */
+.tpl-royal .ry-sec + .ry-sec::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  translate: -50% -50%;
+  background: url('/templates/royal/diamond-sm.webp') center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+}
+
+/* ---------- Enveloppe : un reflet doré traverse le velours ---------- */
+.tpl-royal .envelope-art::after {
+  content: '';
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 232, 170, 0.22) 48%, rgba(255, 255, 255, 0.35) 50%, rgba(255, 232, 170, 0.22) 52%, transparent 65%) -160% 0 / 260% 100% no-repeat;
+  animation: ry-env-sheen 4.5s ease-in-out 1s infinite;
+  pointer-events: none;
+}
+.tpl-royal .is-opening .envelope-art::after {
+  display: none;
+}
+@keyframes ry-env-sheen {
+  0% {
+    background-position: -160% 0;
+  }
+  55%,
+  100% {
+    background-position: 260% 0;
+  }
+}
+
+/* ---------- Accueil : coins Art déco, titre, invitation à défiler ---------- */
+.tpl-royal .ry-deco {
+  position: absolute;
+  z-index: 2;
+  width: 54px;
+  height: 54px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--gold), var(--gold)) 0 0 / 100% 1.5px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 0 0 / 1.5px 100% no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 8px 8px / 26px 1px no-repeat,
+    linear-gradient(var(--gold), var(--gold)) 8px 8px / 1px 26px no-repeat;
+  opacity: 0.85;
+}
+.tpl-royal .ry-deco-tl {
+  left: 16px;
+  top: 62px;
+}
+.tpl-royal .ry-deco-tr {
+  right: 16px;
+  top: 62px;
+  transform: scaleX(-1);
+}
+.tpl-royal .ry-deco-bl {
+  left: 16px;
+  bottom: 16px;
+  transform: scaleY(-1);
+}
+.tpl-royal .ry-deco-br {
+  right: 16px;
+  bottom: 16px;
+  transform: scale(-1, -1);
+}
+/* Sans photo, le grand cadre doré fait déjà le tour : coins un peu en retrait */
+.tpl-royal .ry-hero:not(.has-photo) .ry-deco {
+  margin: 10px;
+}
+html[data-invite-open] .tpl-royal .ry-deco {
+  animation: ry-deco-in 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) 0.4s both;
+}
+@keyframes ry-deco-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 100% 0);
+  }
+  to {
+    opacity: 0.85;
+    clip-path: inset(0 0 0 0);
+  }
+}
+.tpl-royal .ry-hero-headline {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.tpl-royal .ry-scroll {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  margin-top: 1.2rem;
+  font-family: var(--font-caps), serif;
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+}
+.tpl-royal .ry-scroll i {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(var(--gold), transparent);
+  transform-origin: 50% 0;
+  animation: ry-scroll-line 2.2s ease-in-out infinite;
+}
+@keyframes ry-scroll-line {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+/* ---------- Faire-part : la lumière court sur la rangée de diamants, les lignes apparaissent une à une ---------- */
+.tpl-royal .ry-announce .ry-card::before,
+.tpl-royal .ry-program-panel::before {
+  display: block;
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  padding: 14px;
+  clip-path: none;
+  background: linear-gradient(115deg, transparent 40%, rgba(255, 255, 255, 0.85) 50%, transparent 60%) -150% 0 / 250% 100% no-repeat;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  mix-blend-mode: screen;
+  animation: ry-gem-run 5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes ry-gem-run {
+  0% {
+    background-position: -150% 0;
+  }
+  50%,
+  100% {
+    background-position: 250% 0;
+  }
+}
+.tpl-royal .reveal .ry-card > :not(.ry-corner) {
+  opacity: 0;
+  translate: 0 12px;
+  transition: opacity 0.8s ease, translate 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tpl-royal .reveal.is-visible .ry-card > :not(.ry-corner) {
+  opacity: 1;
+  translate: 0 0;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(5) {
+  transition-delay: 0.3s;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(6) {
+  transition-delay: 0.45s;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(7) {
+  transition-delay: 0.6s;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(8) {
+  transition-delay: 0.75s;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(9) {
+  transition-delay: 0.9s;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(10) {
+  transition-delay: 1.02s;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(11) {
+  transition-delay: 1.14s;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(12) {
+  transition-delay: 1.26s;
+}
+.tpl-royal .reveal.is-visible .ry-card > :nth-child(n + 13) {
+  transition-delay: 1.38s;
+}
+/* Les prénoms s'écrivent */
+.tpl-royal .reveal .ry-card .ry-names {
+  clip-path: inset(-30% 100% -40% -5%);
+  transition: opacity 0.5s ease 0.3s, translate 0.9s ease 0.3s, clip-path 1.6s cubic-bezier(0.45, 0, 0.2, 1) 0.35s;
+}
+.tpl-royal .reveal.is-visible .ry-card .ry-names {
+  clip-path: inset(-30% -5% -40% -5%);
+}
+
+/* ---------- Compte à rebours : chiffres qui basculent, date dessous ---------- */
+.tpl-royal .ry-cd-cell {
+  perspective: 300px;
+}
+.tpl-royal .ry-cd-num {
+  display: inline-block;
+  animation: ry-gold-shift 14s linear infinite alternate, ry-flip 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+@keyframes ry-flip {
+  from {
+    opacity: 0.2;
+    transform: rotateX(-90deg);
+  }
+}
+.tpl-royal .ry-cd-when {
+  margin: 1.4rem 0 0;
+  font-family: var(--font-caps), serif;
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-royal .reveal .ry-cd-cell {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.tpl-royal .reveal.is-visible .ry-cd-cell {
+  opacity: 1;
+  transform: none;
+}
+.tpl-royal .reveal.is-visible .ry-cd-cell:nth-child(2) {
+  transition-delay: 0.12s;
+}
+.tpl-royal .reveal.is-visible .ry-cd-cell:nth-child(3) {
+  transition-delay: 0.24s;
+}
+.tpl-royal .reveal.is-visible .ry-cd-cell:nth-child(4) {
+  transition-delay: 0.36s;
+}
+
+/* ---------- Photos : halo doré derrière l'éventail, les tirages flottent doucement ---------- */
+.tpl-royal .section-photos .gallery {
+  position: relative;
+}
+.tpl-royal .section-photos .gallery::before {
+  content: '';
+  position: absolute;
+  z-index: 0;
+  left: 50%;
+  top: 50%;
+  width: min(90vw, 560px);
+  aspect-ratio: 1.6;
+  translate: -50% -50%;
+  background: radial-gradient(closest-side, rgba(227, 194, 122, 0.28), transparent);
+  pointer-events: none;
+}
+.tpl-royal .gallery-cell.reveal.is-visible .gallery-btn {
+  animation: ry-float 6s ease-in-out infinite;
+}
+.tpl-royal .gallery-cell:nth-child(2) .gallery-btn {
+  animation-delay: -2s;
+}
+.tpl-royal .gallery-cell:nth-child(3) .gallery-btn {
+  animation-delay: -4s;
+}
+@keyframes ry-float {
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* ---------- Familles : diamant au sommet de chaque cadre, esperluette dorée entre deux familles ---------- */
+.tpl-royal .family-item::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  translate: -50% -50%;
+  background: url('/templates/royal/diamond-sm.webp') center / contain no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.7));
+  animation: ry-twinkle 3.4s ease-in-out infinite;
+}
+.tpl-royal .family-2 {
+  position: relative;
+  gap: 2.4rem;
+}
+.tpl-royal .family-2::after {
+  content: '&';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  font-family: var(--font-script), cursive;
+  font-size: 2.4rem;
+  line-height: 1;
+  background: var(--gold-img) center / 200px auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  pointer-events: none;
+}
+@media (max-width: 380px) {
+  .tpl-royal .family-2 {
+    gap: 3rem;
+  }
+}
+.tpl-royal .family-names {
+  font-size: 1.15rem;
+}
+
+/* ---------- Histoire : lettrine dorée au début de chaque paragraphe ---------- */
+.tpl-royal .story-item p::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-family: var(--font-display), serif;
+  font-size: 2.6em;
+  font-weight: 700;
+  line-height: 0.8;
+  color: var(--gold);
+}
+.tpl-royal .ry-story-photo {
+  box-shadow: 0 30px 40px -28px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Programme : les losanges pulsent doucement une fois apparus ---------- */
+.tpl-royal .reveal.is-visible .ry-step-gem {
+  animation: ry-gem-pulse 3.2s ease-in-out infinite;
+  animation-delay: calc(1.6s + var(--i) * 0.3s);
+}
+@keyframes ry-gem-pulse {
+  50% {
+    box-shadow: 0 0 0 4px rgba(var(--c-ink), 0.9), 0 0 22px 4px rgba(227, 194, 122, 0.45);
+  }
+}
+
+/* ---------- Lieu ---------- */
+.tpl-royal .ry-venue-sec .ry-venue-lg {
+  font-family: var(--font-display), serif;
+  font-weight: 700;
+  font-size: 1.4rem;
+  color: var(--gold);
+}
+
+/* ---------- Cadeaux : carte encadrée ---------- */
+.tpl-royal .ry-gift {
+  padding: 2.4rem 1.4rem;
+  --ry-bg: linear-gradient(170deg, rgba(var(--c-mid), 0.45), rgba(var(--c-ink), 0.6));
+}
+
+/* ---------- Réponse : choix lumineux, champ actif doré ---------- */
+.tpl-royal .choice:hover {
+  border-color: var(--gold);
+  background: rgba(227, 194, 122, 0.08);
+}
+.tpl-royal .choice.is-active {
+  box-shadow: 0 0 22px rgba(227, 194, 122, 0.35);
+}
+.tpl-royal .field select:focus,
+.tpl-royal .field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(227, 194, 122, 0.18);
+}
+
+/* ---------- Fin : rayons dorés qui tournent lentement derrière le monogramme ---------- */
+.tpl-royal .ry-closing-mono {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  padding: 2.2rem 2.6rem;
+}
+.tpl-royal .ry-rays {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 300px;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(227, 194, 122, 0.22) 0 2deg, transparent 2deg 12deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 22%, #000 30%, transparent 70%);
+  mask: radial-gradient(circle, transparent 0 22%, #000 30%, transparent 70%);
+  animation: ry-star 40s linear infinite;
+  pointer-events: none;
+}
+.tpl-royal .ry-closing-mono .ry-mono {
+  position: relative;
+}
+.tpl-royal .ry-closing-text {
+  font-family: var(--font-script), cursive;
+  font-style: normal;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpl-royal .reveal .ry-card > :not(.ry-corner),
+  .tpl-royal .reveal .ry-cd-cell {
+    opacity: 1;
+    translate: 0 0;
+    transform: none;
+  }
+  .tpl-royal .reveal .ry-card .ry-names {
+    clip-path: none;
+  }
+}
+
+/* ---------- Accueil : cœur doré qui se dessine, puis bat doucement ---------- */
+.tpl-royal .ry-heart {
+  width: 46px;
+  height: auto;
+  margin-bottom: 0.2rem;
+  overflow: visible;
+  filter: drop-shadow(0 0 8px rgba(227, 194, 122, 0.55));
+}
+.tpl-royal .ry-heart-line {
+  fill: none;
+  stroke: url(#ry-gold-pat);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.tpl-royal .ry-heart-fill {
+  fill: url(#ry-gold-pat);
+  opacity: 0;
+}
+html[data-invite-open] .tpl-royal .ry-heart-line {
+  animation: ry-heart-draw 2.2s cubic-bezier(0.55, 0, 0.3, 1) 0.4s forwards;
+}
+html[data-invite-open] .tpl-royal .ry-heart-fill {
+  animation: ry-heart-fill 1.2s ease 2.3s forwards;
+}
+html[data-invite-open] .tpl-royal .ry-heart {
+  animation: ry-heart-beat 2.6s ease-in-out 3.4s infinite;
+}
+@keyframes ry-heart-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes ry-heart-fill {
+  to {
+    opacity: 0.35;
+  }
+}
+@keyframes ry-heart-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  12% {
+    transform: scale(1.12);
+  }
+  24% {
+    transform: scale(1);
+  }
+  36% {
+    transform: scale(1.08);
+  }
+  48% {
+    transform: scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-royal .ry-heart-line {
+    stroke-dashoffset: 0;
+  }
+  .tpl-royal .ry-heart-fill {
+    opacity: 0.35;
+  }
+}

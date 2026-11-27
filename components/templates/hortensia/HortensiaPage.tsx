@@ -211,7 +211,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
             <div className="h-card">
               <Flower kind="hydrangea" className="h-card-flower h-card-flower-1" />
               <Flower kind="hydrangea" className="h-card-flower h-card-flower-2" />
-              {guest && <p className="h-dear">{t.dear(guest.name)}</p>}
+              {c.headline && <p className="h-dear">{c.headline}</p>}
               <p className="h-names">
                 {c.hosts.map((h, i) => (
                   <span key={h}>
@@ -221,7 +221,6 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
                 ))}
               </p>
               {c.hostsFull?.some(Boolean) && <p className="h-fullnames">{c.hostsFull.filter(Boolean).join('  &  ')}</p>}
-              <p className="h-label">{c.headline}</p>
               <p className="h-date-long">{d.long(c.date)}</p>
               <p className="h-label">
                 {t.at} {d.time(c.date)}
@@ -409,6 +408,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
                 deadlinePassed={deadlinePassed}
                 deadlineLabel={c.rsvpDeadline ? d.long(c.rsvpDeadline) : undefined}
                 ticketEnabled={plan.qrTicket}
+                table={plan.tables ? guest.table : undefined}
               />
             ) : plan.rsvp && preview ? (
               <>

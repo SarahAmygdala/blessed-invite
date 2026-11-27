@@ -1,0 +1,48 @@
+/* =====================================================================
+   Modèle « Onyx » : la palette noir et gris anthracite du modèle « Royal ».
+   Seules les couleurs changent ; la dorure, les diamants et les animations restent ceux de Royal.
+   ===================================================================== */
+.tpl-royal.is-onyx {
+  --navy: #0b0b0c;
+  --royal: #2a2b2e;
+  --royal-2: #3b3c40;
+  --deep: #161718;
+  --cream: #f3efe8;
+  --cream-soft: rgba(243, 239, 232, 0.76);
+  --bg: var(--navy);
+  --bg-tint: var(--deep);
+  --sec-bg: var(--royal);
+  /* Triplets RVB (transparences) */
+  --c-ink: 11, 11, 12;
+  --c-mid: 66, 67, 72;
+  --c-glow: 150, 152, 160;
+  --c-glow2: 120, 122, 130;
+  --c-dark: 5, 5, 6;
+  --c-ice: 235, 238, 245;
+  /* Enveloppe en papier noir satiné, reflets gris */
+  --env-1: #3a3b3f;
+  --env-2: #121213;
+  --flap-1: #4a4b50;
+  --flap-2: #1a1a1c;
+  --flapb-1: #1d1d1f;
+  --flapb-2: #45464b;
+  --flapt-1: #55565c;
+  --flapt-2: #222224;
+  --seal-bg: #121213;
+  --made-bg: #050506;
+}
+/* Sections : dégradé noir → anthracite, comme un marbre sombre fumé */
+.tpl-royal.is-onyx .ry-sec {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(150, 152, 160, 0.22), transparent 70%),
+    radial-gradient(ellipse 60% 40% at 15% 85%, rgba(255, 255, 255, 0.04), transparent 70%),
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.035) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    radial-gradient(circle at 75% 75%, rgba(227, 194, 122, 0.05) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(var(--royal), var(--deep));
+}
+.tpl-royal.is-onyx .ry-deep {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(120, 122, 130, 0.2), transparent 70%),
+    radial-gradient(circle at 25% 25%, rgba(255, 255, 255, 0.03) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(var(--deep), var(--navy));
+}

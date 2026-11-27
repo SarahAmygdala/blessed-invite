@@ -179,7 +179,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     createdAt: now,
     content: {
       hosts: ['Hasina', 'Mamy'],
-      headline: 'Se disent oui',
+      headline: 'Mariage',
       date: '2027-09-09T14:00:00+03:00',
       city: 'Antsirabe',
       intro: 'Nous sommes impatients de partager ce moment rempli d’amour avec vous, entourés de nos familles et de nos amis.',
@@ -248,6 +248,183 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     },
   };
 
+  // Démo du modèle « Printemps » (fleurs des champs, hirondelles)
+  const spring: EventRecord = {
+    id: 'evt-demo-printemps',
+    slug: 'tiana-et-rado',
+    type: 'mariage',
+    template: 'printemps',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Tiana & Rado',
+    clientToken: 'ESPACEPRINTEMPS',
+    createdAt: now,
+    content: {
+      hosts: ['Tiana', 'Rado'],
+      headline: 'Notre Mariage',
+      date: '2027-10-16T14:00:00+03:00',
+      city: 'Fianarantsoa',
+      intro: 'C’est avec une immense joie que nous vous invitons à célébrer notre union, entourés de ceux que nous aimons.',
+      quote: { text: 'Je t’ai aimée d’un amour éternel ; c’est pourquoi je te conserve ma bonté.', author: 'Jérémie 31:3' },
+      family: [
+        { role: 'Parents de la mariée', names: 'M. et Mme Ravelomanana' },
+        { role: 'Parents du marié', names: 'M. et Mme Andriamihaja' },
+      ],
+      story: [
+        { title: 'La rencontre', text: 'Un dimanche de printemps, à la sortie de la chorale, un sourire a suffi pour que tout commence.' },
+        { title: 'La demande', text: 'Sous les jacarandas en fleurs, Rado a posé un genou à terre. La réponse tenait en un mot : oui.' },
+      ],
+      program: [
+        { time: '13:30', title: 'Accueil des invités', icon: 'welcome' },
+        { time: '14:00', title: 'Cérémonie religieuse', place: 'Cathédrale d’Ambozontany', icon: 'church' },
+        { time: '16:30', title: 'Vin d’honneur', place: 'Jardin de l’hôtel', icon: 'champagne' },
+        { time: '19:00', title: 'Dîner & soirée dansante', place: 'Hôtel Zomatel', icon: 'dance' },
+      ],
+      venue: { name: 'Hôtel Zomatel', address: 'Tsianolondroa, Fianarantsoa', mapQuery: 'Zomatel, Fianarantsoa, Madagascar' },
+      dressCode: { text: 'Tenue de cocktail, couleurs pastel bienvenues', colors: ['#F4D9DF', '#D8D2EC', '#CFDDF0', '#E7EEDB'] },
+      gifts: { text: 'Votre présence est notre plus beau cadeau. Une urne sera à disposition pour ceux qui le souhaitent.' },
+      rsvpDeadline: '2027-09-15T23:59:00+03:00',
+      contacts: [{ name: 'Tiana', phone: '261340000005' }],
+      closing: 'Avec tout notre amour',
+    },
+  };
+
+  // Démo du modèle « Royal » (bleu roi et or)
+  const royal: EventRecord = {
+    id: 'evt-demo-royal',
+    slug: 'miora-et-andry',
+    type: 'mariage',
+    template: 'royal',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Miora & Andry',
+    clientToken: 'ESPACEROYAL',
+    createdAt: now,
+    content: {
+      hosts: ['Miora', 'Andry'],
+      headline: 'Se disent oui',
+      date: '2027-12-11T15:00:00+03:00',
+      city: 'Antananarivo',
+      intro: 'Nous avons l’immense joie de vous convier à notre mariage, une soirée placée sous le signe de l’élégance et de l’amour.',
+      quote: { text: 'Deux valent mieux qu’un… et la corde à trois brins ne se rompt pas facilement.', author: 'Ecclésiaste 4:9-12' },
+      family: [
+        { role: 'Parents de la mariée', names: 'M. et Mme Rakotoarisoa' },
+        { role: 'Parents du marié', names: 'M. et Mme Randrianasolo' },
+      ],
+      story: [
+        { title: 'La rencontre', text: 'Un gala de charité, une valse, et deux regards qui ne se sont plus quittés.' },
+        { title: 'La promesse', text: 'Sous les lumières de la ville, Andry a demandé la main de Miora. La suite, nous voulons l’écrire avec vous.' },
+      ],
+      program: [
+        { time: '14:00', title: 'Mairie', place: 'Hôtel de ville d’Analakely', icon: 'townhall' },
+        { time: '15:30', title: 'Bénédiction nuptiale', place: 'Cathédrale d’Andohalo', icon: 'church' },
+        { time: '18:00', title: 'Vin d’honneur', icon: 'champagne' },
+        { time: '19:00', title: 'Séance photo', icon: 'camera' },
+        { time: '20:00', title: 'Réception', place: 'Carlton Anosy', icon: 'dinner' },
+        { time: '22:00', title: 'Gâteau & piste de danse', icon: 'cake' },
+      ],
+      venue: { name: 'Carlton Anosy', address: 'Rue Pierre Stibbe, Anosy, Antananarivo', mapQuery: 'Carlton Anosy, Antananarivo, Madagascar' },
+      dressCode: { text: 'Tenue de soirée : bleu roi, or ou noir', colors: ['#0D2C80', '#E3C27A', '#111111', '#F4ECDA'] },
+      gifts: { text: 'Votre présence est notre plus beau cadeau. Une urne sera à disposition pour ceux qui le souhaitent.' },
+      rsvpDeadline: '2027-11-10T23:59:00+03:00',
+      contacts: [{ name: 'Miora', phone: '261340000006' }],
+      closing: 'Avec tout notre amour',
+    },
+  };
+
+  // Démo du modèle « Chocolat » (brun chocolat et or)
+  const choco: EventRecord = {
+    id: 'evt-demo-chocolat',
+    slug: 'nomena-et-fitia',
+    type: 'mariage',
+    template: 'chocolat',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Nomena & Fitia',
+    clientToken: 'ESPACECHOCO',
+    createdAt: now,
+    content: {
+      hosts: ['Nomena', 'Fitia'],
+      headline: 'Se disent oui',
+      date: '2027-08-21T15:00:00+03:00',
+      city: 'Mahajanga',
+      intro: 'Avec une immense joie, nous vous invitons à partager le plus beau jour de notre vie, dans une ambiance chaleureuse et élégante.',
+      quote: { text: 'L’amour ne périt jamais.', author: '1 Corinthiens 13:8' },
+      family: [
+        { role: 'Parents de la mariée', names: 'M. et Mme Andrianjafy' },
+        { role: 'Parents du marié', names: 'M. et Mme Rabemanantsoa' },
+      ],
+      story: [
+        { title: 'Le début', text: 'Une rencontre au bord de la mer, un café partagé, et des heures à parler sans voir le temps passer.' },
+        { title: 'Pour toujours', text: 'Dix ans plus tard, nous voulons dire oui devant ceux que nous aimons le plus.' },
+      ],
+      program: [
+        { time: '14:00', title: 'Mairie', icon: 'townhall' },
+        { time: '15:00', title: 'Vin d’honneur', icon: 'champagne' },
+        { time: '16:30', title: 'Photos', icon: 'camera' },
+        { time: '20:30', title: 'Réception', place: 'Hôtel Le Paradisa', icon: 'dinner' },
+        { time: '21:30', title: 'Piste de danse', icon: 'dance' },
+        { time: '23:30', title: 'Pièce montée', icon: 'cake' },
+      ],
+      venue: { name: 'Hôtel Le Paradisa', address: 'Boulevard Marcoz, Mahajanga', mapQuery: 'Mahajanga, Madagascar' },
+      dressCode: { text: 'Tenue de soirée : chocolat, crème ou doré', colors: ['#4A2413', '#E3C27A', '#F6EAD8', '#1F0E07'] },
+      gifts: { text: 'Votre présence est notre plus beau cadeau. Une urne sera à disposition pour ceux qui le souhaitent.' },
+      rsvpDeadline: '2027-07-20T23:59:00+03:00',
+      contacts: [{ name: 'Nomena', phone: '261340000007' }],
+      closing: 'Avec tout notre amour',
+    },
+  };
+
+  // Démo du modèle « Onyx » (noir et gris anthracite)
+  const onyx: EventRecord = {
+    id: 'evt-demo-onyx',
+    slug: 'haja-et-lalaina',
+    type: 'mariage',
+    template: 'onyx',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Haja & Lalaina',
+    clientToken: 'ESPACEONYX',
+    createdAt: now,
+    content: {
+      hosts: ['Haja', 'Lalaina'],
+      headline: 'Se disent oui',
+      date: '2027-11-06T16:00:00+03:00',
+      city: 'Antsirabe',
+      intro: 'Nous serions honorés de votre présence pour célébrer notre union, lors d’une soirée chic et intime.',
+      quote: { text: 'Mets-moi comme un sceau sur ton cœur.', author: 'Cantique des cantiques 8:6' },
+      family: [
+        { role: 'Parents de la mariée', names: 'M. et Mme Razanamparany' },
+        { role: 'Parents du marié', names: 'M. et Mme Rakotondrabe' },
+      ],
+      story: [
+        { title: 'Le premier regard', text: 'Un concert de jazz, une table partagée, et une conversation qui ne s’est jamais vraiment arrêtée.' },
+        { title: 'Le grand jour', text: 'Après des années de complicité, nous voulons écrire la suite avec vous à nos côtés.' },
+      ],
+      program: [
+        { time: '15:00', title: 'Mairie', icon: 'townhall' },
+        { time: '16:00', title: 'Bénédiction', place: 'Église luthérienne', icon: 'church' },
+        { time: '18:00', title: 'Cocktail', icon: 'cocktail' },
+        { time: '19:30', title: 'Dîner', place: 'Hôtel des Thermes', icon: 'dinner' },
+        { time: '22:00', title: 'Soirée dansante', icon: 'dance' },
+      ],
+      venue: { name: 'Hôtel des Thermes', address: 'Avenue de l’Indépendance, Antsirabe', mapQuery: 'Hôtel des Thermes, Antsirabe, Madagascar' },
+      dressCode: { text: 'Black tie : noir, gris ou argent', colors: ['#0B0B0C', '#3B3C40', '#9A9CA3', '#E3C27A'] },
+      gifts: { text: 'Votre présence est notre plus beau cadeau. Une urne sera à disposition pour ceux qui le souhaitent.' },
+      rsvpDeadline: '2027-10-06T23:59:00+03:00',
+      contacts: [{ name: 'Haja', phone: '261340000008' }],
+      closing: 'Avec tout notre amour',
+    },
+  };
+
   const g = (id: string, token: string, name: string, maxSeats: number, extra: Partial<Guest> = {}): Guest => ({
     id,
     eventId: wedding.id,
@@ -281,6 +458,14 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
   guests.push({ ...g('gst-7', 'HASINA2027', 'Famille Razafy', 3), eventId: garden.id });
   // Invité de démo du modèle « Bohème »
   guests.push({ ...g('gst-8', 'LOVA2027', 'Famille Rasoa', 2), eventId: boho.id });
+  // Invité de démo du modèle « Printemps »
+  guests.push({ ...g('gst-9', 'TIANA2027', 'Famille Rabe', 3), eventId: spring.id });
+  // Invité de démo du modèle « Royal »
+  guests.push({ ...g('gst-10', 'ROYAL2027', 'Famille Rakotoarisoa', 4), eventId: royal.id });
+  // Invité de démo du modèle « Chocolat »
+  guests.push({ ...g('gst-11', 'CHOCO2027', 'Famille Rasolofo', 3), eventId: choco.id });
+  // Invité de démo du modèle « Onyx »
+  guests.push({ ...g('gst-12', 'ONYX2027', 'Famille Randria', 2), eventId: onyx.id });
 
   const sampleOrder: Order = {
     id: 'ord-demo-1',
@@ -307,5 +492,5 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     notes: 'Nous voudrions notre photo de fiançailles dans l’invitation.',
   };
 
-  return { events: [wedding, birthday, baptism, graduation, garden, boho], guests, orders: [sampleOrder] };
+  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx], guests, orders: [sampleOrder] };
 }

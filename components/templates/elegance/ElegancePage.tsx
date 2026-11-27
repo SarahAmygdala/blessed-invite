@@ -361,6 +361,7 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
                 deadlinePassed={deadlinePassed}
                 deadlineLabel={c.rsvpDeadline ? d.long(c.rsvpDeadline) : undefined}
                 ticketEnabled={plan.qrTicket}
+                table={plan.tables ? guest.table : undefined}
               />
             ) : plan.rsvp && preview ? (
               <>

@@ -1167,6 +1167,26 @@ html[data-invite-open] .tpl-boheme .b-names.b-in {
 .tpl-boheme .ticket-inline-seats {
   margin: 0;
 }
+/* Table de l'invité sur le billet */
+.tpl-boheme .ticket-inline-table {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 1.1rem;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent-deep, var(--accent));
+}
+.tpl-boheme .ticket-inline-table span {
+  font-family: var(--font-caps, var(--font-serif)), serif;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
 .tpl-boheme .ticket-inline-note {
   margin: 0.3rem 0 0;
   font-size: 0.8rem;

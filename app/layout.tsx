@@ -17,9 +17,11 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 // Marque : Cinzel (titres, logo) + Jost (texte). Modèles d'invitation : Cormorant Garamond, Great Vibes, Montserrat,
 // pour « Pétales » : Bodoni Moda (titres, dates), Pinyon Script (prénoms), EB Garamond (texte),
 // pour « Hortensia » : Alex Brush (prénoms, titres), Marcellus (capitales, dates), Cormorant Garamond (texte),
-// pour « Bohème » : Monsieur La Doulaise (prénoms, titres), Cinzel (capitales, dates), Montserrat (texte).
+// pour « Bohème » : Monsieur La Doulaise (prénoms, titres), Cinzel (capitales, dates), Montserrat (texte),
+// pour « Printemps » : Parisienne (prénoms, titres), Italiana (dates, chiffres), Lora (texte), Josefin Sans (capitales),
+// pour « Royal » : Cinzel Decorative (prénoms, monogramme), Great Vibes (titres), Cinzel (capitales), Cormorant Garamond (texte).
 const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Jost:wght@300..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Alex+Brush&family=Marcellus&family=Monsieur+La+Doulaise&display=swap';
+  'https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Jost:wght@300..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Alex+Brush&family=Marcellus&family=Monsieur+La+Doulaise&family=Parisienne&family=Italiana&family=Lora:ital,wght@0,400..600;1,400..500&family=Josefin+Sans:wght@300..600&family=Cinzel+Decorative:wght@400;700&display=swap';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -13,12 +13,14 @@ interface Props {
   deadlinePassed: boolean;
   deadlineLabel?: string;
   ticketEnabled: boolean;
+  /** Table de l'invité (plan de salle), affichée sur le billet */
+  table?: string;
   /** Formulaire d'exemple (aperçu) : rien n'est envoyé, la réponse est simulée */
   preview?: boolean;
 }
 
 /** Billet d'entrée QR, directement dans l'invitation. Le QR est généré par le serveur (signé). */
-function InlineTicket({ token, guestName, seats, preview }: { token: string; guestName: string; seats: number; preview?: boolean }) {
+function InlineTicket({ token, guestName, seats, table, preview }: { token: string; guestName: string; seats: number; table?: string; preview?: boolean }) {
   // ?s= : nouvelle image si le nombre de places change
   const { t } = useInviteText();
   const T = t.ticket;
@@ -34,6 +36,12 @@ function InlineTicket({ token, guestName, seats, preview }: { token: string; gue
       <p className="ticket-inline-seats">
         {admitA} <strong>{seats}</strong> {admitB}
       </p>
+      {table && (
+        <p className="ticket-inline-table">
+          <span>{T.table}</span>
+          {table}
+        </p>
+      )}
       <p className="ticket-inline-note">{T.note}</p>
       {preview ? (
         <p className="ticket-inline-note">
@@ -109,7 +117,7 @@ export default function RsvpForm(p: Props) {
           </button>
         )}
         {/* Billet d'entrée affiché tout de suite sous la réponse « oui » */}
-        {status === 'yes' && p.ticketEnabled && <InlineTicket token={p.token} guestName={p.guestName} seats={seats} preview={p.preview} />}
+        {status === 'yes' && p.ticketEnabled && <InlineTicket token={p.token} guestName={p.guestName} seats={seats} table={p.table} preview={p.preview} />}
       </div>
     );
   }

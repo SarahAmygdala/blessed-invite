@@ -1,0 +1,47 @@
+/* =====================================================================
+   Modèle « Chocolat » : la palette brun chocolat du modèle « Royal ».
+   Seules les couleurs changent ; la dorure, les diamants et les animations restent ceux de Royal.
+   ===================================================================== */
+.tpl-royal.is-chocolat {
+  --navy: #1f0e07;
+  --royal: #4a2413;
+  --royal-2: #62331b;
+  --deep: #2f160b;
+  --cream: #f6ead8;
+  --cream-soft: rgba(246, 234, 216, 0.78);
+  --bg: var(--navy);
+  --bg-tint: var(--deep);
+  --sec-bg: var(--royal);
+  /* Triplets RVB (transparences) */
+  --c-ink: 31, 14, 7;
+  --c-mid: 98, 51, 27;
+  --c-glow: 168, 102, 56;
+  --c-glow2: 140, 82, 44;
+  --c-dark: 20, 9, 4;
+  --c-ice: 255, 228, 190;
+  /* Enveloppe en cuir chocolat */
+  --env-1: #5a2d17;
+  --env-2: #2e150a;
+  --flap-1: #6e3a1f;
+  --flap-2: #3a1b0d;
+  --flapb-1: #3d1d0e;
+  --flapb-2: #683620;
+  --flapt-1: #7a4224;
+  --flapt-2: #43200f;
+  --seal-bg: #2e150a;
+  --made-bg: #160904;
+}
+/* Fond velouté un peu plus chaud dans les sections */
+.tpl-royal.is-chocolat .ry-sec {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(168, 102, 56, 0.35), transparent 70%),
+    radial-gradient(circle at 25% 25%, rgba(255, 240, 220, 0.035) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    radial-gradient(circle at 75% 75%, rgba(227, 194, 122, 0.05) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(var(--royal), var(--deep));
+}
+.tpl-royal.is-chocolat .ry-deep {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(140, 82, 44, 0.32), transparent 70%),
+    radial-gradient(circle at 25% 25%, rgba(255, 240, 220, 0.03) 0 2px, transparent 3px) 0 0 / 46px 46px,
+    linear-gradient(var(--deep), var(--navy));
+}

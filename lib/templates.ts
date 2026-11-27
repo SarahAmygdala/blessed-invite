@@ -2,6 +2,10 @@ import type { ComponentType } from 'react';
 import ElegancePage from '@/components/templates/elegance/ElegancePage';
 import HortensiaPage from '@/components/templates/hortensia/HortensiaPage';
 import BohemePage from '@/components/templates/boheme/BohemePage';
+import PrintempsPage from '@/components/templates/printemps/PrintempsPage';
+import RoyalPage from '@/components/templates/royal/RoyalPage';
+import ChocolatPage from '@/components/templates/chocolat/ChocolatPage';
+import OnyxPage from '@/components/templates/onyx/OnyxPage';
 import type { TemplateProps } from '@/components/templates/types';
 
 /**
@@ -14,6 +18,10 @@ const COMPONENTS: Record<string, ComponentType<TemplateProps>> = {
   elegance: ElegancePage,
   hortensia: HortensiaPage,
   boheme: BohemePage,
+  printemps: PrintempsPage,
+  royal: RoyalPage,
+  chocolat: ChocolatPage,
+  onyx: OnyxPage,
 };
 
 export function getTemplate(id: string) {

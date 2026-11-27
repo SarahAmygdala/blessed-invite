@@ -92,6 +92,7 @@ const fr = {
     note: 'Présentez ce QR code à l’entrée. Faites une capture d’écran pour l’avoir même sans internet.',
     exampleNote: 'Billet d’exemple : chaque invité reçoit le sien après avoir répondu « oui ».',
     open: 'Ouvrir / imprimer le billet',
+    table: 'Votre table',
   },
 };
 
@@ -152,7 +153,7 @@ const mg: InviteDict = {
   rsvp: {
     chooseError: 'Azafady, lazao raha ho tonga ianao.',
     error: 'Nisy olana, andramo indray.',
-    doneYes: 'Misaotra, voaray izany!',
+    doneYes: 'Voaray tompoko fa misaotra',
     seatsConfirmed: (n: number, name: string) => `Toerana ${n} voamarina ho an’i ${name}.`,
     doneNo: 'Misaotra nampahafantatra anay',
     missYou: 'Halahelo anao izahay. Hieritreritra anao izahay amin’io andro io.',
@@ -176,6 +177,7 @@ const mg: InviteDict = {
     note: 'Asehoy amin’ny fidirana ity QR code ity. Makà sary (capture d’écran) mba hananana azy na tsy misy internet aza.',
     exampleNote: 'Tapakila ohatra: samy mahazo ny azy ny vahiny tsirairay rehefa namaly « eny ».',
     open: 'Hanokatra / hanonta ny tapakila',
+    table: 'Latabatra',
   },
 };
 
@@ -257,6 +259,7 @@ const en: InviteDict = {
     note: 'Show this QR code at the entrance. Take a screenshot to have it even offline.',
     exampleNote: 'Example ticket: each guest receives their own after replying “yes”.',
     open: 'Open / print the ticket',
+    table: 'Your table',
   },
 };
 
@@ -324,6 +327,7 @@ export function storyTitle(type: EventType, hosts: string[], lang: Lang): string
 const DEFAULT_HEADLINES: Record<string, Partial<Record<Lang, string>>> = {
   'notre mariage': { mg: 'Mariazinay', en: 'Our Wedding' },
   'nous nous marions': { mg: 'Mariazinay', en: 'Our Wedding' },
+  mariage: { mg: 'Mariazy', en: 'Wedding' },
 };
 
 /** Langue principale et langues proposées aux invités (par défaut : français, et les trois proposées). */
