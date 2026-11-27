@@ -8,6 +8,8 @@ import { getTemplate } from '@/lib/templates';
 import { eventTitle, formatLongDate } from '@/lib/format';
 import { accessFor } from '@/lib/accounts';
 import ComingSoon from '@/components/invite/ComingSoon';
+import { InviteLangProvider } from '@/components/invite/InviteLang';
+import { eventLanguages } from '@/lib/i18n/invite';
 
 export const dynamic = 'force-dynamic';
 
@@ -62,6 +64,7 @@ export default async function InvitationPage({ params, searchParams }: Props) {
   }
 
   const Template = getTemplate(event.template).component;
+  const langs = eventLanguages(event.content);
   return (
     <>
       {draft && (
@@ -73,7 +76,10 @@ export default async function InvitationPage({ params, searchParams }: Props) {
       )}
       {unpaid !== null && <Watermark />}
       {/* Sans lien personnel, la démo et l'aperçu du brouillon montrent un formulaire RSVP d'exemple */}
-      <Template event={event} plan={plan} guest={guest} preview={!guest && (!!event.isDemo || draft)} />
+      {/* Sélecteur FR · MG · EN pour les invités */}
+      <InviteLangProvider main={langs.main} offered={langs.offered} offset={draft}>
+        <Template event={event} plan={plan} guest={guest} preview={!guest && (!!event.isDemo || draft)} />
+      </InviteLangProvider>
     </>
   );
 }

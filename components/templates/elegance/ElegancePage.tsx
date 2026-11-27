@@ -9,13 +9,16 @@ import Gallery from '@/components/invite/Gallery';
 import DressCode from '@/components/invite/DressCode';
 import Quote from '@/components/invite/Quote';
 import Family from '@/components/invite/Family';
-import { eventTitle, formatLongDate, formatTime, initials } from '@/lib/format';
-import { storyCopy } from '@/lib/story';
+import { eventTitle, initials } from '@/lib/format';
+import { useInvite } from '@/components/invite/InviteLang';
+import { storyTitle } from '@/lib/i18n/invite';
+import type { EventContent } from '@/lib/types';
 import ProgramIcon from '@/components/invite/ProgramIcon';
 import FallingPetals from '@/components/invite/FallingPetals';
 import FocusImg from '@/components/invite/FocusImg';
 import SeeMore from '@/components/invite/SeeMore';
 import type { TemplateProps } from '../types';
+import { realPhotos } from '@/lib/photos';
 import './elegance.css';
 
 const IMG = '/templates/roses';
@@ -47,21 +50,8 @@ const Ribbon = () => (
   </svg>
 );
 
-const TZ = 'Indian/Antananarivo';
-
-/** 20.03.2027 */
-function numericDate(iso: string) {
-  return new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).replace(/\//g, '.');
-}
-
-/** « samedi » */
-function weekday(iso: string) {
-  return new Date(iso).toLocaleDateString('fr-FR', { weekday: 'long', timeZone: TZ });
-}
-
 /** Lien « Ajouter à Google Agenda » (début à l'heure de l'événement, 6 h de durée) */
-function calendarUrl(event: TemplateProps['event']) {
-  const c = event.content;
+function calendarUrl(c: EventContent) {
   const start = new Date(c.date);
   const end = new Date(start.getTime() + 6 * 3600 * 1000);
   const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -81,7 +71,7 @@ function calendarUrl(event: TemplateProps['event']) {
  * Les sections vides sont masquées.
  */
 export default function ElegancePage({ event, plan, guest, preview = false }: TemplateProps) {
-  const c = event.content;
+  const { c, t, d, lang } = useInvite(event.content);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -91,6 +81,7 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
   const mapQuery = c.venue.mapQuery || `${c.venue.name}, ${c.venue.address}`;
   const hasIcons = c.program.some((p) => p.icon);
   // Photo du couple pour le fond de l'accueil : la 1re vraie photo de la galerie (pas les illustrations de démo)
+  const photos = realPhotos(c.gallery);
   const heroPhoto = c.gallery?.find((p) => !p.toLowerCase().endsWith('.svg'));
 
   function startMusic() {
@@ -113,12 +104,12 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
 
   return (
     <main className="tpl-elegance">
-      <Envelope recipient={guest?.name} monogram={monogram} label="Touchez l’enveloppe pour l’ouvrir" onOpen={startMusic} />
+      <Envelope recipient={guest?.name} monogram={monogram} onOpen={startMusic} />
 
       {c.musicUrl && (
         <>
           <audio ref={audioRef} src={c.musicUrl} loop preload="auto" />
-          <button className={`music-btn ${playing ? 'is-playing' : ''}`} onClick={toggleMusic} title={c.musicTitle} aria-label={playing ? 'Couper la musique' : 'Lancer la musique'}>
+          <button className={`music-btn ${playing ? 'is-playing' : ''}`} onClick={toggleMusic} title={c.musicTitle} aria-label={playing ? t.musicOff : t.musicOn}>
             <span />
             <span />
             <span />
@@ -175,16 +166,16 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
       <section className="sec is-red save-date" id="bienvenue">
         <div className="sec-inner">
           <Reveal>
-            {guest && <p className="dear">Cher(s) {guest.name},</p>}
+            {guest && <p className="dear">{t.dear(guest.name)}</p>}
             <p className="intro">{c.intro}</p>
           </Reveal>
           <Reveal delay={120}>
             <div className="date-card">
-              <p className="date-kicker">Rendez-vous le</p>
-              <p className="date-day">{weekday(c.date)}</p>
-              <p className="big-date">{numericDate(c.date)}</p>
+              <p className="date-kicker">{t.dateKicker}</p>
+              <p className="date-day">{d.dayName(c.date)}</p>
+              <p className="big-date">{d.dots(c.date)}</p>
               <p className="big-time">
-                <span>à</span> {formatTime(c.date)}
+                <span>{t.at}</span> {d.time(c.date)}
               </p>
               <p className="date-place">
                 {c.venue.name} · {c.city}
@@ -192,16 +183,16 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
             </div>
           </Reveal>
           <Reveal delay={220}>
-            <p className="countdown-kicker">Plus que</p>
+            <p className="countdown-kicker">{t.countdownLeft}</p>
             <Countdown date={c.date} />
           </Reveal>
           <Reveal delay={300}>
-            <a className="btn btn-primary cal-btn" href={calendarUrl(event)} target="_blank" rel="noreferrer">
+            <a className="btn btn-primary cal-btn" href={calendarUrl(c)} target="_blank" rel="noreferrer">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" aria-hidden="true">
                 <rect x="3.5" y="5" width="17" height="15" rx="2" />
                 <path d="M3.5 10h17M8 3v4M16 3v4M12 13.5v4M10 15.5h4" />
               </svg>
-              Ajouter à mon agenda
+              {t.addToCalendar}
             </a>
           </Reveal>
         </div>
@@ -212,7 +203,7 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
         <section className="sec is-paper">
           <div className="sec-inner">
             <Reveal>
-              <h2 className="section-title">{c.hosts.length > 1 ? 'Nos familles' : 'La famille'}</h2>
+              <h2 className="section-title">{t.families(c.hosts.length > 1)}</h2>
               <Ornament />
             </Reveal>
             <Family members={c.family} />
@@ -225,7 +216,7 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
         <section className="sec is-red">
           <div className="sec-inner">
             <Reveal>
-              <h2 className="section-title">{storyCopy(event.type, c.hosts).title}</h2>
+              <h2 className="section-title">{storyTitle(event.type, c.hosts, lang)}</h2>
               <Ornament />
             </Reveal>
             {/* Histoire longue : repliée, avec « Voir la suite » */}
@@ -245,14 +236,14 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
       )}
 
       {/* Photos (5 maximum) */}
-      {c.gallery && c.gallery.length > 0 && (
+      {photos.length > 0 && (
         <section className="sec is-paper section-photos">
           <div className="sec-inner">
             <Reveal>
-              <h2 className="section-title">{c.hosts.length > 1 ? 'Nos moments' : 'En images'}</h2>
+              <h2 className="section-title">{t.moments(c.hosts.length > 1)}</h2>
               <Ornament />
             </Reveal>
-            <Gallery photos={c.gallery} focus={c.photoFocus} />
+            <Gallery photos={photos} focus={c.photoFocus} />
           </div>
         </section>
       )}
@@ -263,7 +254,7 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
           <div className="sec-inner">
             <Rose className="program-rose" />
             <Reveal>
-              <h2 className="section-title">Le programme</h2>
+              <h2 className="section-title">{t.theProgram}</h2>
             </Reveal>
             <ol className={`program ${hasIcons ? 'has-icons' : ''}`}>
               {c.program.map((p, i) => (
@@ -293,23 +284,23 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
         <div className="sec-inner">
           <Rose className="venue-rose" />
           <Reveal>
-            <h2 className="section-title">Le lieu</h2>
+            <h2 className="section-title">{t.venue}</h2>
             <Ornament />
             <p className="venue-name">{c.venue.name}</p>
             <p className="venue-address">{c.venue.address}</p>
-            <p className="venue-time">à partir de {formatTime(c.date)}</p>
+            <p className="venue-time">{t.from} {d.time(c.date)}</p>
           </Reveal>
           <Reveal delay={150}>
             <div className="map">
               <iframe
-                title={`Carte : ${c.venue.name}`}
+                title={`${t.map} : ${c.venue.name}`}
                 src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>
             <a className="btn btn-primary" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`} target="_blank" rel="noreferrer">
-              Itinéraire
+              {t.directions}
             </a>
           </Reveal>
         </div>
@@ -322,8 +313,8 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
             <Reveal>
               {/* Carte « faire-part » : double filet rouge, petite rose sur tige posée dans le coin */}
               <div className="dc-card">
-                <p className="dc-kicker">Tenue souhaitée</p>
-                <h2 className="section-title">Dress code</h2>
+                <p className="dc-kicker">{t.dressWanted}</p>
+                <h2 className="section-title">{t.dressCode}</h2>
                 {/* Petite rose couchée sous le titre, en guise de séparateur */}
                 <span className="dc-rose-wrap" aria-hidden="true">
                   <Rose className="dc-rose" stem />
@@ -340,7 +331,7 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
         <section className="sec is-red">
           <div className="sec-inner">
             <Reveal>
-              <h2 className="section-title">Cadeaux</h2>
+              <h2 className="section-title">{t.gifts}</h2>
               <Ornament />
               <p className="intro">{c.gifts.text}</p>
               {c.gifts.details && <p className="gift-details">{c.gifts.details}</p>}
@@ -354,8 +345,8 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
         <FallingPetals count={8} seed={17} className="fp-soft" />
         <div className="sec-inner">
           <Reveal>
-            <p className="rsvp-date">{numericDate(c.date)}</p>
-            <h2 className="section-title">{plan.rsvp ? 'Confirmez votre présence' : 'Une question ?'}</h2>
+            <p className="rsvp-date">{d.dots(c.date)}</p>
+            <h2 className="section-title">{plan.rsvp ? t.rsvpLong : t.question}</h2>
             <Ornament />
           </Reveal>
           <Reveal delay={120}>
@@ -368,29 +359,28 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
                 initialSeats={guest.seatsConfirmed}
                 initialMessage={guest.message}
                 deadlinePassed={deadlinePassed}
-                deadlineLabel={c.rsvpDeadline ? formatLongDate(c.rsvpDeadline) : undefined}
+                deadlineLabel={c.rsvpDeadline ? d.long(c.rsvpDeadline) : undefined}
                 ticketEnabled={plan.qrTicket}
               />
             ) : plan.rsvp && preview ? (
               <>
                 {/* Aperçu : formulaire d'exemple, comme le verra un invité (aucune réponse enregistrée) */}
-                <p className="rsvp-preview-note">Aperçu du formulaire : chaque invité le remplit depuis son lien personnel.</p>
+                <p className="rsvp-preview-note">{t.previewNote}</p>
                 <RsvpForm
                   token="APERCU"
-                  guestName="Famille Exemple"
+                  guestName={t.exampleGuest}
                   maxSeats={2}
                   initialStatus="pending"
                   initialSeats={0}
                   deadlinePassed={false}
-                  deadlineLabel={c.rsvpDeadline ? formatLongDate(c.rsvpDeadline) : undefined}
+                  deadlineLabel={c.rsvpDeadline ? d.long(c.rsvpDeadline) : undefined}
                   ticketEnabled={plan.qrTicket}
                   preview
                 />
               </>
             ) : plan.rsvp ? (
               <p className="intro">
-                La confirmation se fait depuis le lien personnel que vous avez reçu
-                {c.rsvpDeadline ? `, avant le ${formatLongDate(c.rsvpDeadline)}.` : '.'}
+                {c.rsvpDeadline ? `${t.rsvpViaLink.replace(/.$/, '')}, ${t.before} ${d.long(c.rsvpDeadline)}.` : t.rsvpViaLink}
               </p>
             ) : (
               <Contacts contacts={c.contacts} />
@@ -403,13 +393,13 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
         <FallingPetals count={8} seed={23} />
         <div className="sec-inner">
           <Reveal className="closing-card">
-            <p className="closing-kicker">Merci</p>
-            <p className="closing-text">{c.closing ?? 'Avec toute notre affection'}</p>
+            <p className="closing-kicker">{t.thanks}</p>
+            <p className="closing-text">{c.closing ?? t.closing}</p>
             <p className="closing-names">{title}</p>
             {/* Le ruban se dessine quand la section apparaît */}
             <Ribbon />
             <p className="closing-date">
-              <span>{numericDate(c.date)}</span>
+              <span>{d.dots(c.date)}</span>
               <i aria-hidden="true" />
               <span>{c.city}</span>
             </p>
@@ -417,7 +407,7 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
               <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                 <path d="m6 15 6-6 6 6" />
               </svg>
-              Revoir l’invitation
+              {t.replay}
             </a>
           </Reveal>
         </div>
@@ -427,7 +417,7 @@ export default function ElegancePage({ event, plan, guest, preview = false }: Te
           <Rose className="closing-rose closing-rose-3" />
         </div>
         <p className="made-with">
-          Invitation créée avec amour par <strong>Blessed Invite</strong>
+          {t.madeWith} <strong>Blessed Invite</strong>
         </p>
       </footer>
     </main>

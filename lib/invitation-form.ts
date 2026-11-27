@@ -1,4 +1,4 @@
-import type { EventContent, ProgramItem } from './types';
+import type { ContentTranslation, EventContent, InviteLang, ProgramItem } from './types';
 import { isProgramIcon } from './program-icons';
 
 /**
@@ -35,6 +35,46 @@ export interface InvitationForm {
   giftsText: string;
   giftsDetails: string;
   rsvpDeadline: string;
+  /** Langue du contenu et langues proposées aux invités */
+  langMain: InviteLang;
+  langOffered: InviteLang[];
+  /** Traductions des textes libres, par langue (listes alignées sur programme / histoire / familles) */
+  tr: Record<InviteLang, TranslationForm>;
+}
+
+export interface TranslationForm {
+  headline: string;
+  intro: string;
+  closing: string;
+  quote: string;
+  quoteAuthor: string;
+  dressCode: string;
+  gifts: string;
+  giftsDetails: string;
+  story: { title: string; text: string }[];
+  program: { title: string; place: string; description: string }[];
+  family: { role: string }[];
+}
+
+const FORM_LANGS: InviteLang[] = ['fr', 'mg', 'en'];
+/** Au moins un texte non vide, à n'importe quelle profondeur */
+const hasText = (v: unknown): boolean => (typeof v === 'string' ? v.trim() !== '' : Array.isArray(v) ? v.some(hasText) : !!v && typeof v === 'object' && Object.values(v).some(hasText));
+const isFormLang = (v: unknown): v is InviteLang => v === 'fr' || v === 'mg' || v === 'en';
+
+function translationToForm(t: ContentTranslation | undefined, c: EventContent): TranslationForm {
+  return {
+    headline: t?.headline ?? '',
+    intro: t?.intro ?? '',
+    closing: t?.closing ?? '',
+    quote: t?.quote ?? '',
+    quoteAuthor: t?.quoteAuthor ?? '',
+    dressCode: t?.dressCode ?? '',
+    gifts: t?.gifts ?? '',
+    giftsDetails: t?.giftsDetails ?? '',
+    story: (c.story ?? []).map((_, i) => ({ title: t?.story?.[i]?.title ?? '', text: t?.story?.[i]?.text ?? '' })),
+    program: c.program.map((_, i) => ({ title: t?.program?.[i]?.title ?? '', place: t?.program?.[i]?.place ?? '', description: t?.program?.[i]?.description ?? '' })),
+    family: (c.family ?? []).map((_, i) => ({ role: t?.family?.[i]?.role ?? '' })),
+  };
 }
 
 /** Date et heure locales (Madagascar) d'une date ISO : ["2027-06-12", "14:00"] */
@@ -74,6 +114,9 @@ export function contentToForm(c: EventContent): InvitationForm {
     giftsText: c.gifts?.text ?? '',
     giftsDetails: c.gifts?.details ?? '',
     rsvpDeadline: localParts(c.rsvpDeadline)[0],
+    langMain: isFormLang(c.languages?.main) ? c.languages.main : 'fr',
+    langOffered: (c.languages?.offered ?? FORM_LANGS).filter(isFormLang),
+    tr: { fr: translationToForm(c.translations?.fr, c), mg: translationToForm(c.translations?.mg, c), en: translationToForm(c.translations?.en, c) },
   };
 }
 
@@ -199,6 +242,56 @@ export function applyInvitationForm(c: EventContent, raw: unknown, opts: { admin
       dressCode: dressText || colors.length || dressPhotos.length ? { text: dressText, colors, photos: dressPhotos.length ? dressPhotos : undefined } : undefined,
       gifts: giftsText ? { text: giftsText, details: str(b.giftsDetails, 200) || undefined } : undefined,
       rsvpDeadline: DATE.test(deadline) ? `${deadline}T23:59:00+03:00` : undefined,
+      ...applyLanguages(c, b, opts.admin, {
+        // Index des lignes gardées (mêmes règles que plus haut) : les traductions restent alignées
+        program: keptIndexes(b.program, 20, (x) => !!str(x.title, 80)),
+        story: keptIndexes(b.story, 6, (x) => !!str(x.text, 1200)),
+        family: keptIndexes(b.family, 12, (x) => !!str(x.names, 160)),
+      }),
     },
   };
+}
+
+/**
+ * Langues et traductions. Comme pour le contenu principal, l'accroche, le mot de fin et les descriptions
+ * du programme ne se traduisent que depuis l'admin : côté client, leurs traductions existantes sont gardées.
+ */
+function keptIndexes(v: unknown, max: number, keep: (x: Record<string, unknown>) => boolean): number[] {
+  return (Array.isArray(v) ? v.slice(0, max) : []).flatMap((x, i) => (x && typeof x === 'object' && keep(x as Record<string, unknown>) ? [i] : []));
+}
+
+function applyLanguages(
+  c: EventContent,
+  b: Record<string, unknown>,
+  admin: boolean,
+  kept: { program: number[]; story: number[]; family: number[] },
+): Pick<EventContent, 'languages' | 'translations'> {
+  const main = isFormLang(b.langMain) ? b.langMain : 'fr';
+  const offeredRaw = (Array.isArray(b.langOffered) ? b.langOffered : FORM_LANGS).filter(isFormLang);
+  const offered = FORM_LANGS.filter((l) => l === main || offeredRaw.includes(l));
+  const rawTr = b.tr && typeof b.tr === 'object' ? (b.tr as Record<string, unknown>) : {};
+  const translations: Partial<Record<InviteLang, ContentTranslation>> = {};
+  for (const lang of FORM_LANGS) {
+    if (lang === main) continue;
+    const t = rawTr[lang] && typeof rawTr[lang] === 'object' ? (rawTr[lang] as Record<string, unknown>) : {};
+    const old = c.translations?.[lang];
+    const list = (v: unknown, idx: number[]) => idx.map((i) => (Array.isArray(v) && v[i] && typeof v[i] === 'object' ? (v[i] as Record<string, unknown>) : {}));
+    const out: ContentTranslation = {
+      headline: admin ? str(t.headline, 120) : old?.headline,
+      intro: str(t.intro, 1000),
+      closing: admin ? str(t.closing, 200) : old?.closing,
+      quote: str(t.quote, 400),
+      quoteAuthor: str(t.quoteAuthor, 100),
+      dressCode: str(t.dressCode, 300),
+      gifts: str(t.gifts, 500),
+      giftsDetails: str(t.giftsDetails, 200),
+      story: list(t.story, kept.story).map((x) => ({ title: str(x.title, 80), text: str(x.text, 1200) })),
+      program: list(t.program, kept.program).map((x, i) => ({ title: str(x.title, 80), place: str(x.place, 80), description: admin ? str(x.description, 200) : (old?.program?.[i]?.description ?? '') })),
+      family: list(t.family, kept.family).map((x) => ({ role: str(x.role, 80) })),
+    };
+    // On ne garde que ce qui est rempli (une langue sans aucune traduction n'est pas enregistrée)
+    // Les listes gardent leur longueur (alignées sur le contenu principal), les champs vides sont retirés
+    if (hasText(out)) translations[lang] = JSON.parse(JSON.stringify(out, (_, v) => (v === '' ? undefined : v)));
+  }
+  return { languages: { main, offered }, translations: Object.keys(translations).length ? translations : undefined };
 }

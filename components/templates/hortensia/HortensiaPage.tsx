@@ -12,9 +12,12 @@ import FocusImg from '@/components/invite/FocusImg';
 import SeeMore from '@/components/invite/SeeMore';
 import ProgramIcon from '@/components/invite/ProgramIcon';
 import FallingPetals from '@/components/invite/FallingPetals';
-import { eventTitle, formatLongDate, formatTime } from '@/lib/format';
-import { storyCopy } from '@/lib/story';
+import { eventTitle } from '@/lib/format';
+import { useInvite } from '@/components/invite/InviteLang';
+import { storyTitle } from '@/lib/i18n/invite';
+import type { EventContent } from '@/lib/types';
 import type { TemplateProps } from '../types';
+import { realPhotos } from '@/lib/photos';
 import './hortensia.css';
 
 const IMG = '/templates/hortensia';
@@ -44,15 +47,8 @@ function Sparkles({ count = 14, seed = 1 }: { count?: number; seed?: number }) {
     </span>
   );
 }
-const TZ = 'Indian/Antananarivo';
-
-/** 09.09.2025 */
-const numericDate = (iso: string) =>
-  new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).replace(/\//g, '.');
-
 /** Lien « Ajouter à Google Agenda » (6 h de durée) */
-function calendarUrl(event: TemplateProps['event']) {
-  const c = event.content;
+function calendarUrl(c: EventContent) {
   const start = new Date(c.date);
   const end = new Date(start.getTime() + 6 * 3600 * 1000);
   const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -123,7 +119,7 @@ function Monogram({ hosts, className = '' }: { hosts: string[]; className?: stri
  * hortensias et glycines à l'aquarelle, cadres verts à coins échancrés. Les sections vides sont masquées.
  */
 export default function HortensiaPage({ event, plan, guest, preview = false }: TemplateProps) {
-  const c = event.content;
+  const { c, t, d, lang } = useInvite(event.content);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -132,6 +128,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
   const mapQuery = c.venue.mapQuery || `${c.venue.name}, ${c.venue.address}`;
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
   const hasIcons = c.program.some((p) => p.icon);
+  const photos = realPhotos(c.gallery);
   const heroPhoto = c.gallery?.find((p) => !p.toLowerCase().endsWith('.svg'));
 
   function startMusic() {
@@ -155,7 +152,6 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
     <main className="tpl-hortensia">
       <Envelope
         recipient={guest?.name}
-        label="Touchez l’enveloppe pour l’ouvrir"
         onOpen={startMusic}
         decoration={
           <>
@@ -170,7 +166,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
       {c.musicUrl && (
         <>
           <audio ref={audioRef} src={c.musicUrl} loop preload="auto" />
-          <button className={`music-btn ${playing ? 'is-playing' : ''}`} onClick={toggleMusic} title={c.musicTitle} aria-label={playing ? 'Couper la musique' : 'Lancer la musique'}>
+          <button className={`music-btn ${playing ? 'is-playing' : ''}`} onClick={toggleMusic} title={c.musicTitle} aria-label={playing ? t.musicOff : t.musicOn}>
             <span />
             <span />
             <span />
@@ -199,7 +195,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
           <Monogram hosts={c.hosts} className="h-in" />
           <h1 className="sr-only">{title}</h1>
           <p className="h-hero-date h-in" style={{ '--i': 1 } as React.CSSProperties}>
-            {numericDate(c.date)}
+            {d.dots(c.date)}
           </p>
         </div>
       </section>
@@ -215,7 +211,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
             <div className="h-card">
               <Flower kind="hydrangea" className="h-card-flower h-card-flower-1" />
               <Flower kind="hydrangea" className="h-card-flower h-card-flower-2" />
-              {guest && <p className="h-dear">Cher(s) {guest.name},</p>}
+              {guest && <p className="h-dear">{t.dear(guest.name)}</p>}
               <p className="h-names">
                 {c.hosts.map((h, i) => (
                   <span key={h}>
@@ -226,8 +222,10 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
               </p>
               {c.hostsFull?.some(Boolean) && <p className="h-fullnames">{c.hostsFull.filter(Boolean).join('  &  ')}</p>}
               <p className="h-label">{c.headline}</p>
-              <p className="h-date-long">{formatLongDate(c.date)}</p>
-              <p className="h-label">à {formatTime(c.date)}</p>
+              <p className="h-date-long">{d.long(c.date)}</p>
+              <p className="h-label">
+                {t.at} {d.time(c.date)}
+              </p>
               <p className="h-venue">{c.venue.name}</p>
               <a className="h-address" href={mapsLink} target="_blank" rel="noreferrer">
                 {c.venue.address}
@@ -249,11 +247,11 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
         <div className="h-inner">
           <Reveal>
             <div className="h-panel">
-              <p className="h-panel-kicker">Le grand jour approche</p>
-              <p className="h-panel-title">Plus que</p>
+              <p className="h-panel-kicker">{t.bigDayNear}</p>
+              <p className="h-panel-title">{t.countdownLeft}</p>
               <Countdown date={c.date} />
-              <a className="h-btn h-btn-light" href={calendarUrl(event)} target="_blank" rel="noreferrer">
-                Ajouter à mon agenda
+              <a className="h-btn h-btn-light" href={calendarUrl(c)} target="_blank" rel="noreferrer">
+                {t.addToCalendar}
               </a>
             </div>
           </Reveal>
@@ -265,7 +263,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
         <section className="h-sec h-toile">
           <div className="h-inner">
             <Reveal>
-              <h2 className="h-title">{c.hosts.length > 1 ? 'Nos familles' : 'La famille'}</h2>
+              <h2 className="h-title">{t.families(c.hosts.length > 1)}</h2>
               <span className="h-rule" aria-hidden="true" />
             </Reveal>
             <Family members={c.family} />
@@ -279,7 +277,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
           <Flower kind="wisteria" className="h-story-flower" />
           <div className="h-inner">
             <Reveal>
-              <h2 className="h-title">{storyCopy(event.type, c.hosts).title}</h2>
+              <h2 className="h-title">{storyTitle(event.type, c.hosts, lang)}</h2>
               <span className="h-rule" aria-hidden="true" />
             </Reveal>
             <SeeMore maxHeight={520}>
@@ -297,14 +295,14 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
       )}
 
       {/* Photos */}
-      {c.gallery && c.gallery.length > 0 && (
+      {photos.length > 0 && (
         <section className="h-sec h-toile section-photos">
           <div className="h-inner">
             <Reveal>
-              <h2 className="h-title">{c.hosts.length > 1 ? 'Nos moments' : 'En images'}</h2>
+              <h2 className="h-title">{t.moments(c.hosts.length > 1)}</h2>
               <span className="h-rule" aria-hidden="true" />
             </Reveal>
-            <Gallery photos={c.gallery} focus={c.photoFocus} />
+            <Gallery photos={photos} focus={c.photoFocus} />
           </div>
         </section>
       )}
@@ -316,7 +314,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
           <div className="h-inner">
             <Reveal>
               <div className="h-panel h-panel-tall">
-                <h2 className="h-title h-title-light">Le programme</h2>
+                <h2 className="h-title h-title-light">{t.theProgram}</h2>
                 <ol className={`h-program ${hasIcons ? 'has-icons' : ''}`}>
                   {c.program.map((p, i) => (
                     <li key={`${p.time}-${p.title}`} className="h-program-item" style={{ '--i': i } as React.CSSProperties}>
@@ -343,18 +341,18 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
         <Flower kind="hydrangea" className="h-edge h-edge-venue-l" />
         <div className="h-inner">
           <Reveal>
-            <h2 className="h-title">Le lieu</h2>
+            <h2 className="h-title">{t.venue}</h2>
             <span className="h-rule" aria-hidden="true" />
             <p className="h-venue h-venue-lg">{c.venue.name}</p>
             <p className="h-muted">{c.venue.address}</p>
-            <p className="h-muted">à partir de {formatTime(c.date)}</p>
+            <p className="h-muted">{t.from} {d.time(c.date)}</p>
           </Reveal>
           <Reveal delay={150}>
             <div className="h-map">
-              <iframe title={`Carte : ${c.venue.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe title={`${t.map} : ${c.venue.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
             <a className="h-btn" href={mapsLink} target="_blank" rel="noreferrer">
-              Itinéraire
+              {t.directions}
             </a>
           </Reveal>
         </div>
@@ -366,8 +364,8 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
           <div className="h-inner">
             <Reveal>
               <div className="h-card h-card-soft">
-                <p className="h-label">Tenue souhaitée</p>
-                <h2 className="h-title">Dress code</h2>
+                <p className="h-label">{t.dressWanted}</p>
+                <h2 className="h-title">{t.dressCode}</h2>
                 <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
               </div>
             </Reveal>
@@ -380,7 +378,7 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
         <section className="h-sec h-toile">
           <div className="h-inner">
             <Reveal>
-              <h2 className="h-title">Cadeaux</h2>
+              <h2 className="h-title">{t.gifts}</h2>
               <span className="h-rule" aria-hidden="true" />
               <p className="h-intro">{c.gifts.text}</p>
               {c.gifts.details && <p className="gift-details">{c.gifts.details}</p>}
@@ -395,9 +393,9 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
         <Flower kind="hydrangea" className="h-edge h-edge-rsvp-l" />
         <div className="h-inner">
           <Reveal>
-            <h2 className="h-title">{plan.rsvp ? 'Confirmez votre présence' : 'Une question ?'}</h2>
+            <h2 className="h-title">{plan.rsvp ? t.rsvpLong : t.question}</h2>
             <span className="h-rule" aria-hidden="true" />
-            {c.rsvpDeadline && plan.rsvp && <p className="h-muted">avant le {formatLongDate(c.rsvpDeadline)}</p>}
+            {c.rsvpDeadline && plan.rsvp && <p className="h-muted">{t.before} {d.long(c.rsvpDeadline)}</p>}
           </Reveal>
           <Reveal delay={120}>
             {plan.rsvp && guest ? (
@@ -409,26 +407,26 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
                 initialSeats={guest.seatsConfirmed}
                 initialMessage={guest.message}
                 deadlinePassed={deadlinePassed}
-                deadlineLabel={c.rsvpDeadline ? formatLongDate(c.rsvpDeadline) : undefined}
+                deadlineLabel={c.rsvpDeadline ? d.long(c.rsvpDeadline) : undefined}
                 ticketEnabled={plan.qrTicket}
               />
             ) : plan.rsvp && preview ? (
               <>
-                <p className="rsvp-preview-note">Aperçu du formulaire : chaque invité le remplit depuis son lien personnel.</p>
+                <p className="rsvp-preview-note">{t.previewNote}</p>
                 <RsvpForm
                   token="APERCU"
-                  guestName="Famille Exemple"
+                  guestName={t.exampleGuest}
                   maxSeats={2}
                   initialStatus="pending"
                   initialSeats={0}
                   deadlinePassed={false}
-                  deadlineLabel={c.rsvpDeadline ? formatLongDate(c.rsvpDeadline) : undefined}
+                  deadlineLabel={c.rsvpDeadline ? d.long(c.rsvpDeadline) : undefined}
                   ticketEnabled={plan.qrTicket}
                   preview
                 />
               </>
             ) : plan.rsvp ? (
-              <p className="h-intro">La confirmation se fait depuis le lien personnel que vous avez reçu.</p>
+              <p className="h-intro">{t.rsvpViaLink}</p>
             ) : (
               <div className="contacts">
                 {(c.contacts ?? []).map((ct) => (
@@ -451,15 +449,15 @@ export default function HortensiaPage({ event, plan, guest, preview = false }: T
         <div className="h-inner">
           <Reveal>
             <Monogram hosts={c.hosts} className="is-green" />
-            <p className="h-closing-text">{c.closing ?? 'Avec toute notre affection'}</p>
+            <p className="h-closing-text">{c.closing ?? t.closing}</p>
             <p className="h-names">{title}</p>
             <p className="h-label">
-              {numericDate(c.date)} · {c.city}
+              {d.dots(c.date)} · {c.city}
             </p>
           </Reveal>
         </div>
         <p className="h-made-with">
-          Invitation créée avec amour par <strong>Blessed Invite</strong>
+          {t.madeWith} <strong>Blessed Invite</strong>
         </p>
       </footer>
     </main>

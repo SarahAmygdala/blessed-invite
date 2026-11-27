@@ -99,7 +99,7 @@ export function buildOrder(body: Record<string, unknown>): { order?: Order; erro
 }
 
 const HEADLINES: Record<EventType, string> = {
-  mariage: 'Nous nous marions',
+  mariage: 'Notre Mariage',
   anniversaire: 'fête son anniversaire',
   bapteme: 'Baptême de',
   reussite: 'célèbre sa réussite',

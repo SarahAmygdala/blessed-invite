@@ -29,7 +29,7 @@ export interface EventContent {
   hosts: string[];
   /** Noms complets des personnes à l'honneur, même ordre que hosts : ["Rina Rakotomalala", "Tojo Andriamanana"] */
   hostsFull?: string[];
-  /** Petite phrase au-dessus des noms : "Nous nous marions", "fête ses 30 ans"... */
+  /** Petite phrase au-dessus des noms : "Notre Mariage", "fête ses 30 ans"... */
   headline: string;
   /** Date et heure ISO avec fuseau, ex. 2027-06-12T14:00:00+03:00 */
   date: string;
@@ -56,6 +56,27 @@ export interface EventContent {
   rsvpDeadline?: string;
   contacts?: Contact[];
   closing?: string;
+  /** Langue principale du contenu et langues proposées aux invités (sélecteur FR · MG · EN) */
+  languages?: { main: InviteLang; offered: InviteLang[] };
+  /** Textes du client traduits dans les autres langues (champ vide = texte de la langue principale) */
+  translations?: Partial<Record<InviteLang, ContentTranslation>>;
+}
+
+export type InviteLang = 'fr' | 'mg' | 'en';
+
+/** Traduction des textes libres. Les listes suivent l'ordre du contenu principal (même index). */
+export interface ContentTranslation {
+  headline?: string;
+  intro?: string;
+  closing?: string;
+  quote?: string;
+  quoteAuthor?: string;
+  story?: { title?: string; text?: string }[];
+  program?: { title?: string; place?: string; description?: string }[];
+  family?: { role?: string }[];
+  dressCode?: string;
+  gifts?: string;
+  giftsDetails?: string;
 }
 
 export interface EventRecord {

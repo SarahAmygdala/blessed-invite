@@ -1,0 +1,52 @@
+/* Sélecteur de langue des invitations (FR · MG · EN) : petite pilule en verre, en haut à droite */
+.bi-lang {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 60; /* au-dessus de l'enveloppe (50) */
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 6px 18px -10px rgba(0, 0, 0, 0.35);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+/* Aperçu du brouillon : sous le bandeau noir du haut */
+.bi-lang.is-offset {
+  top: 2.4rem;
+}
+.bi-lang button {
+  min-width: 34px;
+  height: 28px;
+  padding: 0 0.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: #4a4038;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s;
+}
+.bi-lang button:hover {
+  background: rgba(0, 0, 0, 0.06);
+}
+.bi-lang button.is-active {
+  background: #2b2420;
+  color: #fff;
+}
+.bi-lang button:focus-visible {
+  outline: 2px solid #b8924a;
+  outline-offset: 1px;
+}
+@media print {
+  .bi-lang {
+    display: none;
+  }
+}

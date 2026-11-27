@@ -27,7 +27,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     createdAt: now,
     content: {
       hosts: ['Rina', 'Tojo'],
-      headline: 'Nous nous marions',
+      headline: 'Notre Mariage',
       date: '2027-06-12T14:00:00+03:00',
       city: 'Antananarivo',
       intro:
@@ -223,7 +223,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     createdAt: now,
     content: {
       hosts: ['Lova', 'Tsiry'],
-      headline: 'Nous nous marions',
+      headline: 'Notre Mariage',
       date: '2027-05-22T15:00:00+03:00',
       city: 'Toamasina',
       intro: 'Nous serons honorés de vous compter parmi nos convives à la réception que nous organisons à l’occasion de notre mariage.',

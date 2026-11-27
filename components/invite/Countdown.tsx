@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useState } from 'react';
+import { useInviteText } from './InviteLang';
 
 function diff(target: number) {
   const ms = Math.max(0, target - Date.now());
@@ -12,6 +13,7 @@ function diff(target: number) {
 }
 
 export default function Countdown({ date }: { date: string }) {
+  const { t } = useInviteText();
   const target = new Date(date).getTime();
   // Rendu vide côté serveur pour éviter un écart d'heure à l'hydratation.
   const [left, setLeft] = useState<ReturnType<typeof diff> | null>(null);
@@ -22,17 +24,17 @@ export default function Countdown({ date }: { date: string }) {
     return () => clearInterval(id);
   }, [target]);
 
-  if (left && target <= Date.now()) return <p className="countdown-done">C’est aujourd’hui !</p>;
+  if (left && target <= Date.now()) return <p className="countdown-done">{t.today}</p>;
 
   return (
-    <div className="countdown" aria-label="Compte à rebours">
+    <div className="countdown" aria-label={t.countdownAria}>
       {(['jours', 'heures', 'minutes', 'secondes'] as const).map((k) => (
         <div key={k} className="countdown-cell">
           {/* key = valeur : le chiffre est recréé à chaque changement, ce qui permet aux modèles de l'animer */}
           <span key={left ? left[k] : '-'} className="countdown-num">
             {left ? String(left[k]).padStart(2, '0') : '--'}
           </span>
-          <span className="countdown-label">{k}</span>
+          <span className="countdown-label">{t.countdown[k]}</span>
         </div>
       ))}
     </div>

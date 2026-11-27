@@ -3,15 +3,16 @@ import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import PhonePreview from '@/components/site/PhonePreview';
 import { Busy, useFeedback } from '@/components/ui/feedback';
-import type { InvitationForm } from '@/lib/invitation-form';
+import type { InvitationForm, TranslationForm } from '@/lib/invitation-form';
 import FocusPicker from './FocusPicker';
+import LanguageFields, { LANG_NAME, translationProgress } from './LanguageFields';
 import FocusImg from '@/components/invite/FocusImg';
 import '../espace.css';
 import '../espace-mobile.css';
 import './editor-icons.css';
 
 export type { InvitationForm };
-import type { EventType } from '@/lib/types';
+import type { EventType, InviteLang } from '@/lib/types';
 import { storyCopy } from '@/lib/story';
 import { PROGRAM_ICONS, PROGRAM_ICON_IDS, suggestProgramIcon } from '@/lib/program-icons';
 import ProgramIcon from '@/components/invite/ProgramIcon';
@@ -40,6 +41,7 @@ const SECTION_GLYPHS: Record<string, string[]> = {
   photos: ['M4 8h3l2-3h6l2 3h3v12H4z', 'M12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'],
   musique: ['M9 18V5l11-2v13', 'M6.5 20.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z', 'M17.5 18.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z'],
   tenue: ['M12 4a2 2 0 1 1 2 2c-1 0-2 .7-2 1.6V8', 'M12 8 3 15.5c-.6.5-.3 1.5.5 1.5h17c.8 0 1.1-1 .5-1.5z'],
+  langues: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M3.6 9h16.8M3.6 15h16.8', 'M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z'],
   cadeaux: ['M4 10h16v11H4z', 'M3 7h18v3H3z', 'M12 7v14', 'M12 7c-1.5-3-5-3-5-1s3 1 5 1zM12 7c1.5-3 5-3 5-1s-3 1-5 1z'],
 };
 function SectionGlyph({ id }: { id: string }) {
@@ -85,6 +87,7 @@ const SECTIONS = [
   { id: 'musique', label: 'Musique' },
   { id: 'tenue', label: 'Dress code' },
   { id: 'cadeaux', label: 'Cadeaux' },
+  { id: 'langues', label: 'Langues' },
 ];
 
 const FAMILY_ROLES = ['Parents de la mariée', 'Parents du marié', 'Parents', 'Témoins', 'Parrain et marraine', 'Demoiselles d’honneur', 'Garçons d’honneur', 'Grands-parents'];
@@ -136,6 +139,7 @@ function PhotoGrid({
   onChange,
   onError,
   onBusy,
+  onUploaded,
   focus,
   onFocus,
 }: {
@@ -147,6 +151,8 @@ function PhotoGrid({
   onChange: (p: string[]) => void;
   onError: (msg: string) => void;
   onBusy: (delta: number) => void;
+  /** Appelée après l'ajout de nouvelles photos (enregistrement automatique) */
+  onUploaded?: () => void;
   /** Cadrage de chaque photo (adresse → "x% y%") */
   focus: Record<string, string>;
   onFocus: (src: string, value: string) => void;
@@ -172,7 +178,8 @@ function PhotoGrid({
     }
     if (added.length) {
       onChange([...photos, ...added]);
-      toast(added.length > 1 ? `${added.length} photos ajoutées : cadrez-les puis enregistrez` : 'Photo ajoutée : indiquez la tête de la personne');
+      onUploaded?.();
+      toast(added.length > 1 ? `${added.length} photos ajoutées : enregistrées, vous pouvez les cadrer` : 'Photo ajoutée : indiquez la tête de la personne');
       // Cadrage proposé tout de suite pour la (première) photo ajoutée
       setFraming(added[0]);
     }
@@ -276,7 +283,7 @@ function MusicField({
     onBusy(-1);
     if (!res?.ok) return onError(data.error);
     onChange(data.url, file.name.replace(/\.(mp3|m4a)$/i, '').replace(/[_-]+/g, ' ').trim());
-    toast('Musique ajoutée : écoutez-la puis enregistrez');
+    toast('Musique ajoutée : enregistrement…');
   }
   const { toast } = useFeedback();
   const picker = (label: string) => (
@@ -321,6 +328,54 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
   const router = useRouter();
   const { toast, confirm } = useFeedback();
   const [f, setF] = useState<InvitationForm>(initial);
+  /**
+   * Version en cours d'écriture : la langue principale, ou une traduction (malgache, anglais).
+   * En mode traduction, les champs de texte affichent et modifient la traduction ; le reste est commun à toutes les langues.
+   */
+  const [ver, setVer] = useState<InviteLang>(initial.langMain);
+  const translating = ver !== f.langMain && f.langOffered.includes(ver);
+  // Langue principale changée, ou langue retirée : on revient à la version principale
+  useEffect(() => setVer(f.langMain), [f.langMain]);
+  useEffect(() => {
+    if (!f.langOffered.includes(ver)) setVer(f.langMain);
+  }, [f.langOffered, ver, f.langMain]);
+  const patchTrForm = (fn: (t: TranslationForm) => TranslationForm) => {
+    setF((x) => ({ ...x, tr: { ...x.tr, [ver]: fn(x.tr[ver]) } }));
+    setSaved(false);
+  };
+  const MAIN_KEY = { headline: 'headline', closing: 'closing', intro: 'intro', quote: 'quoteText', quoteAuthor: 'quoteAuthor', dressCode: 'dressCode', gifts: 'giftsText', giftsDetails: 'giftsDetails' } as const;
+  type TrKey = keyof typeof MAIN_KEY;
+  /** Props à ajouter à un champ traduisible : en mode traduction, il édite la traduction et montre l'original en exemple */
+  const tr = (k: TrKey) =>
+    translating
+      ? {
+          value: f.tr[ver][k],
+          onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => patchTrForm((t) => ({ ...t, [k]: e.target.value })),
+          placeholder: f[MAIN_KEY[k]] || 'Rien à traduire',
+          // Rien à traduire (texte d'origine vide) : champ masqué en mode traduction
+          className: f[MAIN_KEY[k]] ? 'cs-input ed-tr' : 'cs-input ed-tr ed-tr-none',
+          lang: ver,
+        }
+      : {};
+  /** Même chose pour une ligne de liste (programme, histoire, familles) */
+  function trRow(list: 'program' | 'story' | 'family', i: number, k: string, extraClass = '') {
+    if (!translating) return {};
+    const rows = f.tr[ver][list] as Record<string, string>[];
+    const original = (f[list][i] as Record<string, string>)[k];
+    return {
+      value: rows[i]?.[k] ?? '',
+      onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
+        patchTrForm((t) => {
+          const cur = t[list] as Record<string, string>[];
+          const next = Array.from({ length: f[list].length }, (_, j) => ({ ...(cur[j] ?? {}) }));
+          next[i] = { ...next[i], [k]: e.target.value };
+          return { ...t, [list]: next };
+        }),
+      placeholder: original || 'Rien à traduire',
+      className: `cs-input ed-tr ${original ? "" : "ed-tr-none"} ${extraClass}`,
+      lang: ver,
+    };
+  }
   // Libellés de l'histoire selon l'événement (suit les prénoms en direct, ex. « L’histoire de Kanto »)
   const story = storyCopy(eventType, f.hosts);
   const [template, setTemplate] = useState(initialTemplate ?? '');
@@ -339,6 +394,9 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
   /** Nombre de fichiers en cours d'envoi : on n'enregistre pas pendant ce temps */
   const [uploads, setUploads] = useState(0);
   const onBusy = (d: number) => setUploads((n) => Math.max(0, n + d));
+  /** Un fichier vient d'arriver (photo, musique) : on enregistre tout seul dès que plus rien n'est en cours d'envoi */
+  const [autoSave, setAutoSave] = useState(false);
+  const uploaded = () => setAutoSave(true);
 
   // Ctrl/Cmd + S : enregistrer
   useEffect(() => {
@@ -374,13 +432,25 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
     );
   const move = (i: number, d: number) => (setIconFor(null), moveIn('program', i, d));
   type ListKey = 'program' | 'story' | 'family';
-  function moveIn(k: ListKey, i: number, d: number) {
-    const list = [...(f[k] as unknown[])];
-    const j = i + d;
-    if (j < 0 || j >= list.length) return;
-    [list[i], list[j]] = [list[j], list[i]];
-    set(k, list as never);
+  /** Applique la même opération à la liste et à ses traductions (elles restent alignées ligne à ligne) */
+  function listOp(k: ListKey, op: <T>(arr: T[]) => T[]) {
+    setF((x) => {
+      const pad = <T,>(arr: T[]) => Array.from({ length: x[k].length }, (_, j) => arr[j] ?? ({} as T));
+      const tr = Object.fromEntries(Object.entries(x.tr).map(([l, t]) => [l, { ...t, [k]: op(pad(t[k] as unknown[])) }])) as InvitationForm['tr'];
+      return { ...x, [k]: op(x[k] as unknown[]), tr };
+    });
+    setSaved(false);
   }
+  function moveIn(k: ListKey, i: number, d: number) {
+    const j = i + d;
+    if (j < 0 || j >= f[k].length) return;
+    listOp(k, (arr) => {
+      const list = [...arr];
+      [list[i], list[j]] = [list[j], list[i]];
+      return list;
+    });
+  }
+  const removeAt = (k: ListKey, i: number) => listOp(k, (arr) => arr.filter((_, j) => j !== i));
   const patchStory = (i: number, p: Partial<InvitationForm['story'][number]>) => set('story', f.story.map((s, j) => (j === i ? { ...s, ...p } : s)));
   const patchFamily = (i: number, p: Partial<InvitationForm['family'][number]>) => set('family', f.family.map((s, j) => (j === i ? { ...s, ...p } : s)));
   const uploadError = (msg: string) => toast(msg, 'error');
@@ -416,6 +486,12 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
     router.refresh();
   }
   saveRef.current = save;
+  // Sans cela, une musique ou une photo ajoutée restait en brouillon si l'on oubliait « Enregistrer »
+  useEffect(() => {
+    if (!autoSave || uploads > 0 || saving) return;
+    setAutoSave(false);
+    saveRef.current();
+  }, [autoSave, uploads, saving, f]);
 
   // Après enregistrement, le serveur renvoie le contenu normalisé : on repart de celui-ci,
   // sauf si l'utilisateur a modifié quelque chose pendant l'enregistrement (on garde alors sa saisie)
@@ -460,6 +536,15 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
     musique: f.musicUrl ? f.musicTitle || 'Ajoutée' : 'Aucune',
     tenue: [f.dressCode ? 'Consignes' : '', f.dressColors.length ? plural(f.dressColors.length, 'couleur') : '', f.dressPhotos.length ? plural(f.dressPhotos.length, 'photo') : ''].filter(Boolean).join(' · ') || 'Vide',
     cadeaux: f.giftsText ? 'Renseigné' : 'Vide',
+    langues: f.langOffered.length > 1
+      ? f.langOffered
+          .map((l) => {
+            if (l === f.langMain) return l.toUpperCase();
+            const p = translationProgress(f, l, admin);
+            return `${l.toUpperCase()} ${p.done}/${p.total}`;
+          })
+          .join(' · ')
+      : 'Une seule langue',
   };
   // Champ en erreur → section concernée
   const errorSection = error?.field && typeof document !== 'undefined' ? document.querySelector(`[name="${error.field}"]`)?.closest('.ed-section')?.id.replace('ed-', '') : undefined;
@@ -509,8 +594,25 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
         </button>
       </div>
 
+      {f.langOffered.length > 1 && (
+        <div className={`ed-version ${translating ? 'is-translating' : ''}`}>
+          <span className="ed-version-label">Version</span>
+          <div className="ed-version-tabs" role="tablist" aria-label="Langue des textes">
+            {f.langOffered.map((l) => {
+              const p = l === f.langMain ? null : translationProgress(f, l, admin);
+              return (
+                <button key={l} type="button" role="tab" aria-selected={ver === l} className={ver === l ? 'is-active' : ''} onClick={() => setVer(l)}>
+                  {LANG_NAME[l]}
+                  {p ? <small className={p.total && p.done === p.total ? 'is-done' : ''}>{p.done}/{p.total}</small> : <small>principale</small>}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
       <div className="ed-layout">
-        <div className="ed-form">
+        <div className={`ed-form ${translating ? 'is-translating' : ''}`}>
           {/* Noms */}
           <Section id="noms" title={<>{admin ? 'Noms, accroche et modèle' : hosts.length > 1 ? 'Vos noms' : 'Nom'}</>} {...acc('noms')}>
             <p className="cs-hint" style={{ margin: 0 }}>
@@ -520,7 +622,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
               <div className="ed-row">
                 <label className="cs-field ed-grow">
                   <span>Phrase d’accroche (au-dessus des prénoms)</span>
-                  <input className={`cs-input ${err('headline')}`} name="headline" maxLength={120} value={f.headline} onChange={(e) => set('headline', e.target.value)} placeholder="Nous nous marions" />
+                  <input className={`cs-input ${err('headline')}`} name="headline" maxLength={120} value={f.headline} onChange={(e) => set('headline', e.target.value)} placeholder="Notre Mariage" {...tr('headline')} />
                 </label>
                 {templates && templates.length > 0 && (
                   <label className="cs-field">
@@ -679,8 +781,9 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
                     }}
                     placeholder="Ex. Cérémonie religieuse"
                     aria-label={`Étape ${i + 1}`}
+                    {...trRow('program', i, 'title')}
                   />
-                  <input className="cs-input" value={p.place} maxLength={80} onChange={(e) => setItem(i, { place: e.target.value })} placeholder="Lieu (facultatif)" aria-label={`Lieu de l’étape ${i + 1}`} />
+                  <input className="cs-input" value={p.place} maxLength={80} onChange={(e) => setItem(i, { place: e.target.value })} placeholder="Lieu (facultatif)" aria-label={`Lieu de l’étape ${i + 1}`} {...trRow('program', i, 'place')} />
                   <div className="ed-program-tools">
                     <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label="Monter">
                       ↑
@@ -688,7 +791,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
                     <button type="button" onClick={() => move(i, 1)} disabled={i === f.program.length - 1} aria-label="Descendre">
                       ↓
                     </button>
-                    <button type="button" className="is-del" onClick={() => set('program', f.program.filter((_, j) => j !== i))} aria-label={`Supprimer l’étape ${i + 1}`}>
+                    <button type="button" className="is-del" onClick={() => removeAt('program', i)} aria-label={`Supprimer l’étape ${i + 1}`}>
                       ×
                     </button>
                   </div>
@@ -700,6 +803,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
                       onChange={(e) => setItem(i, { description: e.target.value })}
                       placeholder="Précision affichée sous l’étape (facultatif)"
                       aria-label={`Précision de l’étape ${i + 1}`}
+                      {...trRow('program', i, 'description', 'ed-desc')}
                     />
                   )}
                   {/* Choix de l'icône */}
@@ -781,23 +885,23 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
           <Section id="message" title={<>Message et citation</>} {...acc('message')}>
             <label className="cs-field">
               <span>Message d’invitation</span>
-              <textarea className={`cs-input ${err('intro')}`} name="intro" rows={4} maxLength={1000} value={f.intro} onChange={(e) => set('intro', e.target.value)} />
-              <small className="ed-count">{f.intro.length} / 1000</small>
+              <textarea className={`cs-input ${err('intro')}`} name="intro" rows={4} maxLength={1000} value={f.intro} onChange={(e) => set('intro', e.target.value)} {...tr('intro')} />
+              <small className="ed-count">{(translating ? f.tr[ver].intro : f.intro).length} / 1000</small>
             </label>
             <label className="cs-field">
               <span>Citation (facultatif)</span>
-              <textarea className="cs-input" rows={2} maxLength={400} value={f.quoteText} onChange={(e) => set('quoteText', e.target.value)} placeholder="Un verset, un poème, un proverbe…" />
+              <textarea className="cs-input" rows={2} maxLength={400} value={f.quoteText} onChange={(e) => set('quoteText', e.target.value)} placeholder="Un verset, un poème, un proverbe…" {...tr('quote')} />
             </label>
             {f.quoteText && (
               <label className="cs-field">
                 <span>Auteur ou source</span>
-                <input className="cs-input" maxLength={100} value={f.quoteAuthor} onChange={(e) => set('quoteAuthor', e.target.value)} placeholder="Ex. 1 Corinthiens 13:4" />
+                <input className="cs-input" maxLength={100} value={f.quoteAuthor} onChange={(e) => set('quoteAuthor', e.target.value)} placeholder="Ex. 1 Corinthiens 13:4" {...tr('quoteAuthor')} />
               </label>
             )}
             {admin && (
               <label className="cs-field">
                 <span>Mot de fin (bas de l’invitation)</span>
-                <input className="cs-input" maxLength={200} value={f.closing} onChange={(e) => set('closing', e.target.value)} placeholder="Avec toute notre affection" />
+                <input className="cs-input" maxLength={200} value={f.closing} onChange={(e) => set('closing', e.target.value)} placeholder="Avec toute notre affection" {...tr('closing')} />
               </label>
             )}
           </Section>
@@ -812,7 +916,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
               {f.story.map((s, i) => (
                 <li key={i}>
                   <div className="ed-block-head">
-                    <input className="cs-input" value={s.title} maxLength={80} onChange={(e) => patchStory(i, { title: e.target.value })} placeholder={`Titre du chapitre, facultatif (ex. ${story.example})`} aria-label={`Titre du chapitre ${i + 1}`} />
+                    <input className="cs-input" value={s.title} maxLength={80} onChange={(e) => patchStory(i, { title: e.target.value })} placeholder={`Titre du chapitre, facultatif (ex. ${story.example})`} aria-label={`Titre du chapitre ${i + 1}`} {...trRow('story', i, 'title')} />
                     <div className="ed-program-tools">
                       <button type="button" onClick={() => moveIn('story', i, -1)} disabled={i === 0} aria-label="Monter">
                         ↑
@@ -820,12 +924,12 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
                       <button type="button" onClick={() => moveIn('story', i, 1)} disabled={i === f.story.length - 1} aria-label="Descendre">
                         ↓
                       </button>
-                      <button type="button" className="is-del" onClick={() => set('story', f.story.filter((_, j) => j !== i))} aria-label={`Supprimer le chapitre ${i + 1}`}>
+                      <button type="button" className="is-del" onClick={() => removeAt('story', i)} aria-label={`Supprimer le chapitre ${i + 1}`}>
                         ×
                       </button>
                     </div>
                   </div>
-                  <textarea className="cs-input" rows={3} maxLength={1200} value={s.text} onChange={(e) => patchStory(i, { text: e.target.value })} placeholder="Votre texte…" aria-label={`Texte du chapitre ${i + 1}`} />
+                  <textarea className="cs-input" rows={3} maxLength={1200} value={s.text} onChange={(e) => patchStory(i, { text: e.target.value })} placeholder="Votre texte…" aria-label={`Texte du chapitre ${i + 1}`} {...trRow('story', i, 'text')} />
                 </li>
               ))}
             </ol>
@@ -850,7 +954,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
             <ol className="ed-program ed-family">
               {f.family.map((m, i) => (
                 <li key={i}>
-                  <input className="cs-input" list="ed-roles" value={m.role} maxLength={80} onChange={(e) => patchFamily(i, { role: e.target.value })} placeholder="Rôle (ex. Parents du marié)" aria-label={`Rôle ${i + 1}`} />
+                  <input className="cs-input" list="ed-roles" value={m.role} maxLength={80} onChange={(e) => patchFamily(i, { role: e.target.value })} placeholder="Rôle (ex. Parents du marié)" aria-label={`Rôle ${i + 1}`} {...trRow('family', i, 'role')} />
                   <input className="cs-input" value={m.names} maxLength={160} onChange={(e) => patchFamily(i, { names: e.target.value })} placeholder="Noms (ex. M. et Mme Rakoto)" aria-label={`Noms ${i + 1}`} />
                   <div className="ed-program-tools">
                     <button type="button" onClick={() => moveIn('family', i, -1)} disabled={i === 0} aria-label="Monter">
@@ -859,7 +963,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
                     <button type="button" onClick={() => moveIn('family', i, 1)} disabled={i === f.family.length - 1} aria-label="Descendre">
                       ↓
                     </button>
-                    <button type="button" className="is-del" onClick={() => set('family', f.family.filter((_, j) => j !== i))} aria-label={`Supprimer la ligne ${i + 1}`}>
+                    <button type="button" className="is-del" onClick={() => removeAt('family', i)} aria-label={`Supprimer la ligne ${i + 1}`}>
                       ×
                     </button>
                   </div>
@@ -878,7 +982,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
             <p className="cs-hint" style={{ margin: 0 }}>
               JPG, PNG ou WebP, 6 Mo maximum par photo. La première photo est mise en avant. Utilisez ‹ › pour changer l’ordre.
             </p>
-            <PhotoGrid uploadUrl={uploadUrl} photos={f.gallery} max={5} label="Photo" disabled={demo} onChange={(p) => set('gallery', p)} onError={uploadError} onBusy={onBusy} focus={f.photoFocus} onFocus={setFocus} />
+            <PhotoGrid uploadUrl={uploadUrl} photos={f.gallery} max={5} label="Photo" disabled={demo} onChange={(p) => set('gallery', p)} onError={uploadError} onBusy={onBusy} onUploaded={uploaded} focus={f.photoFocus} onFocus={setFocus} />
           </Section>
 
           {/* Musique */}
@@ -888,7 +992,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
               url={f.musicUrl}
               title={f.musicTitle}
               disabled={demo}
-              onChange={(url, name) => setF((x) => (setSaved(false), { ...x, musicUrl: url, musicTitle: url ? x.musicTitle || name || '' : '' }))}
+              onChange={(url, name) => (setF((x) => (setSaved(false), { ...x, musicUrl: url, musicTitle: url ? x.musicTitle || name || '' : '' })), url && uploaded())}
               onTitle={(t) => set('musicTitle', t)}
               onError={uploadError}
               onBusy={onBusy}
@@ -899,7 +1003,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
           <Section id="tenue" title={<>Dress code</>} {...acc('tenue')}>
             <label className="cs-field">
               <span>Consignes de tenue</span>
-              <input className="cs-input" maxLength={300} value={f.dressCode} onChange={(e) => set('dressCode', e.target.value)} placeholder="Ex. tenue de soirée, robe longue, costume clair" />
+              <input className="cs-input" maxLength={300} value={f.dressCode} onChange={(e) => set('dressCode', e.target.value)} placeholder="Ex. tenue de soirée, robe longue, costume clair" {...tr('dressCode')} />
             </label>
             <div className="cs-field">
               <span>Couleurs (6 maximum) : touchez une pastille pour la changer</span>
@@ -933,7 +1037,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
             </div>
             <div className="cs-field">
               <span>Photos d’inspiration (2 maximum)</span>
-              <PhotoGrid uploadUrl={uploadUrl} photos={f.dressPhotos} max={2} label="Inspiration tenue" disabled={demo} onChange={(p) => set('dressPhotos', p)} onError={uploadError} onBusy={onBusy} focus={f.photoFocus} onFocus={setFocus} />
+              <PhotoGrid uploadUrl={uploadUrl} photos={f.dressPhotos} max={2} label="Inspiration tenue" disabled={demo} onChange={(p) => set('dressPhotos', p)} onError={uploadError} onBusy={onBusy} onUploaded={uploaded} focus={f.photoFocus} onFocus={setFocus} />
             </div>
           </Section>
 
@@ -941,12 +1045,30 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
           <Section id="cadeaux" title={<>Cadeaux (facultatif)</>} {...acc('cadeaux')}>
             <label className="cs-field">
               <span>Texte</span>
-              <textarea className="cs-input" rows={2} maxLength={500} value={f.giftsText} onChange={(e) => set('giftsText', e.target.value)} placeholder="Ex. Votre présence est notre plus beau cadeau…" />
+              <textarea className="cs-input" rows={2} maxLength={500} value={f.giftsText} onChange={(e) => set('giftsText', e.target.value)} placeholder="Ex. Votre présence est notre plus beau cadeau…" {...tr('gifts')} />
             </label>
             <label className="cs-field">
               <span>Précision (numéro MVola, urne…)</span>
-              <input className="cs-input" maxLength={200} value={f.giftsDetails} onChange={(e) => set('giftsDetails', e.target.value)} />
+              <input className="cs-input" maxLength={200} value={f.giftsDetails} onChange={(e) => set('giftsDetails', e.target.value)} {...tr('giftsDetails')} />
             </label>
+          </Section>
+
+          {/* Langues : sélecteur FR · MG · EN sur l'invitation et traductions */}
+          <Section id="langues" title={<>Langues de l’invitation</>} {...acc('langues')}>
+            <LanguageFields
+              f={f}
+              admin={admin}
+              current={translating ? ver : f.langMain}
+              onWrite={(l) => {
+                setVer(l);
+                // On remonte au début du formulaire : les champs à remplir sont dans les sections au-dessus
+                document.querySelector(".ed-version")?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }}
+              onChange={(patch) => {
+                setF((x) => ({ ...x, ...patch }));
+                setSaved(false);
+              }}
+            />
           </Section>
         </div>
 
@@ -957,7 +1079,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
               <strong>Aperçu</strong>
               <span>{dirty ? 'Enregistrez pour mettre à jour' : 'À jour'}</span>
             </div>
-            <PhonePreview key={version} src={`${invitationPath}${invitationPath.includes('?') ? '&' : '?'}apercu=${version}`} title="Aperçu de l’invitation" width={236} live />
+            <PhonePreview key={`${version}-${translating ? ver : ''}`} src={`${invitationPath}${invitationPath.includes('?') ? '&' : '?'}apercu=${version}${translating ? `&lang=${ver}` : ''}`} title="Aperçu de l’invitation" width={236} live />
             <a className="cs-btn cs-btn-outline cs-btn-sm" href={invitationPath} target="_blank" rel="noreferrer">
               Ouvrir en grand ↗
             </a>

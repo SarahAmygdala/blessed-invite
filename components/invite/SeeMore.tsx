@@ -1,11 +1,13 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useInviteText } from './InviteLang';
 
 /**
  * Contenu replié au-delà d'une hauteur (ex. une longue « Notre histoire ») :
  * un fondu en bas et un bouton « Voir la suite » / « Réduire ». Rien n'est replié si le texte est court.
  */
 export default function SeeMore({ children, maxHeight = 520, className = '' }: { children: React.ReactNode; maxHeight?: number; className?: string }) {
+  const { t } = useInviteText();
   const inner = useRef<HTMLDivElement>(null);
   const [tooLong, setTooLong] = useState(false);
   const [open, setOpen] = useState(false);
@@ -41,7 +43,7 @@ export default function SeeMore({ children, maxHeight = 520, className = '' }: {
             setOpen((o) => !o);
           }}
         >
-          {open ? 'Réduire' : 'Voir la suite'}
+          {open ? t.seeLess : t.seeMore}
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
             <path d={open ? 'm6 15 6-6 6 6' : 'm6 9 6 6 6-6'} />
           </svg>

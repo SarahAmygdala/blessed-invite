@@ -12,21 +12,19 @@ import FocusImg from '@/components/invite/FocusImg';
 import SeeMore from '@/components/invite/SeeMore';
 import ProgramIcon from '@/components/invite/ProgramIcon';
 import FallingPetals from '@/components/invite/FallingPetals';
-import { eventTitle, formatLongDate, formatTime } from '@/lib/format';
-import { storyCopy } from '@/lib/story';
+import { eventTitle } from '@/lib/format';
+import { useInvite } from '@/components/invite/InviteLang';
+import { storyTitle } from '@/lib/i18n/invite';
+import type { EventContent } from '@/lib/types';
 import type { TemplateProps } from '../types';
+import { realPhotos } from '@/lib/photos';
 import './boheme.css';
 
 const IMG = '/templates/boheme';
-const TZ = 'Indian/Antananarivo';
 /** Feuilles dorées qui tombent */
 const LEAVES = Array.from({ length: 8 }, (_, i) => `${IMG}/leaf-${i + 1}.webp`);
 
-const dayName = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { weekday: 'long', timeZone: TZ });
-const dayMonthYear = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ });
-
-function calendarUrl(event: TemplateProps['event']) {
-  const c = event.content;
+function calendarUrl(c: EventContent) {
   const start = new Date(c.date);
   const end = new Date(start.getTime() + 6 * 3600 * 1000);
   const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -120,7 +118,7 @@ function Twinkles({ count = 10, seed = 1, avoidFaces = false }: { count?: number
  * feuilles dorées qui tombent. Les sections vides sont masquées.
  */
 export default function BohemePage({ event, plan, guest, preview = false }: TemplateProps) {
-  const c = event.content;
+  const { c, t, d, lang } = useInvite(event.content);
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -129,6 +127,7 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
   const mapQuery = c.venue.mapQuery || `${c.venue.name}, ${c.venue.address}`;
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`;
   const hasIcons = c.program.some((p) => p.icon);
+  const photos = realPhotos(c.gallery);
   const heroPhoto = c.gallery?.find((p) => !p.toLowerCase().endsWith('.svg'));
 
   // Les bouquets des bords éclosent quand leur section arrive à l'écran
@@ -182,7 +181,6 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
 
       <Envelope
         recipient={guest?.name}
-        label="Touchez l’enveloppe pour l’ouvrir"
         onOpen={startMusic}
         decoration={
           <>
@@ -198,7 +196,7 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
       {c.musicUrl && (
         <>
           <audio ref={audioRef} src={c.musicUrl} loop preload="auto" />
-          <button className={`music-btn ${playing ? 'is-playing' : ''}`} onClick={toggleMusic} title={c.musicTitle} aria-label={playing ? 'Couper la musique' : 'Lancer la musique'}>
+          <button className={`music-btn ${playing ? 'is-playing' : ''}`} onClick={toggleMusic} title={c.musicTitle} aria-label={playing ? t.musicOff : t.musicOn}>
             <span />
             <span />
             <span />
@@ -229,16 +227,16 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
             {c.hosts.length > 1 && (
               <>
                 <Art name="rings" className="b-hero-rings" eager />
-                <span className="sr-only"> et </span>
+                <span className="sr-only"> {t.and} </span>
                 <span className="b-hero-name">{c.hosts.slice(1).join(' & ')}</span>
               </>
             )}
           </h1>
           <p className="b-hero-date b-in" style={{ '--i': 2 } as React.CSSProperties}>
-            {dayMonthYear(c.date)} · {c.city}
+            {d.dayMonthYear(c.date)} · {c.city}
           </p>
         </div>
-        <a className="b-scroll b-in" href="#bienvenue" style={{ '--i': 3 } as React.CSSProperties} aria-label="Découvrir l’invitation">
+        <a className="b-scroll b-in" href="#bienvenue" style={{ '--i': 3 } as React.CSSProperties} aria-label={t.discover}>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
             <path d="m6 9 6 6 6-6" />
           </svg>
@@ -252,13 +250,15 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
         <div className="b-inner b-split b-split-welcome">
           <div className="b-col">
           <Reveal>
-            {guest && <p className="b-dear">Cher(s) {guest.name},</p>}
+            {guest && <p className="b-dear">{t.dear(guest.name)}</p>}
             <p className="b-intro">{c.intro}</p>
           </Reveal>
           <Reveal delay={120}>
-            <p className="b-day">{dayName(c.date)}</p>
-            <p className="b-bigdate">{dayMonthYear(c.date)}</p>
-            <p className="b-time">à {formatTime(c.date)}</p>
+            <p className="b-day">{d.dayName(c.date)}</p>
+            <p className="b-bigdate">{d.dayMonthYear(c.date)}</p>
+            <p className="b-time">
+              {t.at} {d.time(c.date)}
+            </p>
           </Reveal>
           <Reveal delay={200}>
             <a className="b-ribbon" href={mapsLink} target="_blank" rel="noreferrer">
@@ -279,10 +279,10 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
             <Twinkles count={2} seed={11} />
             <Reveal>
               <div className="b-frame">
-                <p className="b-frame-kicker">Rendez-vous dans</p>
+                <p className="b-frame-kicker">{t.countdownIn}</p>
                 <Countdown date={c.date} />
-                <a className="b-btn b-btn-light" href={calendarUrl(event)} target="_blank" rel="noreferrer">
-                  Ajouter à mon agenda
+                <a className="b-btn b-btn-light" href={calendarUrl(c)} target="_blank" rel="noreferrer">
+                  {t.addToCalendar}
                 </a>
               </div>
             </Reveal>
@@ -297,8 +297,8 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
           <Art name="corner" className="b-edge b-edge-program" />
           <div className="b-inner b-split">
             <Reveal className="b-col b-col-head">
-              <h2 className="b-title">Programme</h2>
-              <p className="b-sub">Nous vous invitons à partager ces moments</p>
+              <h2 className="b-title">{t.program}</h2>
+              <p className="b-sub">{t.programSub}</p>
             </Reveal>
             <Reveal className="b-col">
               <ol className={`b-program ${hasIcons ? 'has-icons' : ''}`}>
@@ -325,7 +325,7 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
           <Art name="bouquet" className="b-edge b-edge-story" />
           <div className="b-inner b-split">
             <Reveal className="b-col b-col-head">
-              <h2 className="b-title">{storyCopy(event.type, c.hosts).title}</h2>
+              <h2 className="b-title">{storyTitle(event.type, c.hosts, lang)}</h2>
             </Reveal>
             <div className="b-col">
             <SeeMore maxHeight={520}>
@@ -348,7 +348,7 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
         <section className="b-sec">
           <div className="b-inner">
             <Reveal>
-              <h2 className="b-title">{c.hosts.length > 1 ? 'Nos familles' : 'La famille'}</h2>
+              <h2 className="b-title">{t.families(c.hosts.length > 1)}</h2>
             </Reveal>
             <Family members={c.family} />
           </div>
@@ -356,13 +356,13 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
       )}
 
       {/* Photos */}
-      {c.gallery && c.gallery.length > 0 && (
+      {photos.length > 0 && (
         <section className="b-sec section-photos">
           <div className="b-inner">
             <Reveal>
-              <h2 className="b-title">{c.hosts.length > 1 ? 'Nos moments' : 'En images'}</h2>
+              <h2 className="b-title">{t.moments(c.hosts.length > 1)}</h2>
             </Reveal>
-            <Gallery photos={c.gallery} focus={c.photoFocus} />
+            <Gallery photos={photos} focus={c.photoFocus} />
           </div>
         </section>
       )}
@@ -372,16 +372,16 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
         <Art name="peony" className="b-edge b-edge-venue" />
         <div className="b-inner b-split">
           <Reveal className="b-col b-col-head">
-            <h2 className="b-title">Le lieu</h2>
+            <h2 className="b-title">{t.venue}</h2>
             <p className="b-venue">{c.venue.name}</p>
             <p className="b-muted">{c.venue.address}</p>
           </Reveal>
           <Reveal delay={150} className="b-col">
             <div className="b-map">
-              <iframe title={`Carte : ${c.venue.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
+              <iframe title={`${t.map} : ${c.venue.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" />
             </div>
             <a className="b-btn" href={mapsLink} target="_blank" rel="noreferrer">
-              Itinéraire
+              {t.directions}
             </a>
           </Reveal>
         </div>
@@ -392,7 +392,7 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
         <section className="b-sec section-dress">
           <div className="b-inner">
             <Reveal>
-              <h2 className="b-title">Dress code</h2>
+              <h2 className="b-title">{t.dressCode}</h2>
             </Reveal>
             <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
           </div>
@@ -404,7 +404,7 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
         <section className="b-sec">
           <div className="b-inner">
             <Reveal>
-              <h2 className="b-title">Cadeaux</h2>
+              <h2 className="b-title">{t.gifts}</h2>
               <p className="b-intro">{c.gifts.text}</p>
               {c.gifts.details && <p className="gift-details">{c.gifts.details}</p>}
             </Reveal>
@@ -417,10 +417,10 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
         <Art name="corner" className="b-edge b-edge-rsvp" />
         <div className="b-inner b-split">
           <Reveal className="b-col b-col-head">
-            <h2 className="b-title">{plan.rsvp ? 'Confirmation' : 'Une question ?'}</h2>
+            <h2 className="b-title">{plan.rsvp ? t.rsvpShort : t.question}</h2>
             {plan.rsvp && c.rsvpDeadline && (
               <p className="b-sub">
-                avant le <strong>{formatLongDate(c.rsvpDeadline)}</strong>
+                {t.before} <strong>{d.long(c.rsvpDeadline)}</strong>
               </p>
             )}
           </Reveal>
@@ -434,26 +434,26 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
                 initialSeats={guest.seatsConfirmed}
                 initialMessage={guest.message}
                 deadlinePassed={deadlinePassed}
-                deadlineLabel={c.rsvpDeadline ? formatLongDate(c.rsvpDeadline) : undefined}
+                deadlineLabel={c.rsvpDeadline ? d.long(c.rsvpDeadline) : undefined}
                 ticketEnabled={plan.qrTicket}
               />
             ) : plan.rsvp && preview ? (
               <>
-                <p className="rsvp-preview-note">Aperçu du formulaire : chaque invité le remplit depuis son lien personnel.</p>
+                <p className="rsvp-preview-note">{t.previewNote}</p>
                 <RsvpForm
                   token="APERCU"
-                  guestName="Famille Exemple"
+                  guestName={t.exampleGuest}
                   maxSeats={2}
                   initialStatus="pending"
                   initialSeats={0}
                   deadlinePassed={false}
-                  deadlineLabel={c.rsvpDeadline ? formatLongDate(c.rsvpDeadline) : undefined}
+                  deadlineLabel={c.rsvpDeadline ? d.long(c.rsvpDeadline) : undefined}
                   ticketEnabled={plan.qrTicket}
                   preview
                 />
               </>
             ) : plan.rsvp ? (
-              <p className="b-intro">La confirmation se fait depuis le lien personnel que vous avez reçu.</p>
+              <p className="b-intro">{t.rsvpViaLink}</p>
             ) : (
               <div className="contacts">
                 {(c.contacts ?? []).map((ct) => (
@@ -474,12 +474,12 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
         <div className="b-inner">
           <Reveal>
             <Art name="rings" className="b-closing-rings" />
-            <p className="b-closing-text">{c.closing ?? 'Avec toute notre affection'}</p>
+            <p className="b-closing-text">{c.closing ?? t.closing}</p>
             <p className="b-names b-names-sm">{title}</p>
           </Reveal>
         </div>
         <p className="b-made-with">
-          Invitation créée avec amour par <strong>Blessed Invite</strong>
+          {t.madeWith} <strong>Blessed Invite</strong>
         </p>
       </footer>
     </main>

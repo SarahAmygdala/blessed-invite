@@ -1,13 +1,15 @@
 'use client';
 import { useEffect, useState } from 'react';
 import FallingPetals from './FallingPetals';
+import { useInviteText } from './InviteLang';
 
 interface Props {
   /** "Famille Rakoto" pour un lien personnel, sinon rien */
   recipient?: string;
   /** Gardé pour compatibilité : le cachet est désormais celui de l'image */
   monogram?: string;
-  label: string;
+  /** Gardé pour compatibilité : la consigne vient du dictionnaire (langue choisie) */
+  label?: string;
   onOpen: () => void;
   /** Décor autour de l'enveloppe (grand écran), propre à chaque modèle. Par défaut : roses et pétales (« Pétales ») */
   decoration?: React.ReactNode;
@@ -18,7 +20,8 @@ interface Props {
  * puis les quatre rabats s'ouvrent en 3D l'un après l'autre et l'invitation apparaît derrière.
  * Ce clic sert aussi à lancer la musique (les navigateurs bloquent le son avant un geste de l'utilisateur).
  */
-export default function Envelope({ recipient, label, onOpen, decoration }: Props) {
+export default function Envelope({ recipient, onOpen, decoration }: Props) {
+  const { t } = useInviteText();
   const [phase, setPhase] = useState<'closed' | 'opening' | 'gone'>('closed');
 
   // Aperçu « vitrine » (?ouverte=1, ex. la page Mes événements) : l'invitation s'affiche déjà ouverte
@@ -62,7 +65,7 @@ export default function Envelope({ recipient, label, onOpen, decoration }: Props
           </>
         )}
       </span>
-      <button type="button" className="envelope" onClick={open} aria-label="Ouvrir l’invitation">
+      <button type="button" className="envelope" onClick={open} aria-label={t.envelopeOpen}>
         {/* L'image découpée en 4 rabats qui se rejoignent sous le cachet */}
         <span className="envelope-art" aria-hidden="true">
           <span className="envelope-flap flap-top" />
@@ -74,14 +77,14 @@ export default function Envelope({ recipient, label, onOpen, decoration }: Props
         <span className="envelope-text">
           {recipient ? (
             <>
-              <span className="envelope-kicker">Une invitation pour</span>
+              <span className="envelope-kicker">{t.invitationFor}</span>
               <span className="envelope-recipient">{recipient}</span>
             </>
           ) : (
-            <span className="envelope-kicker">Vous êtes invité(e)</span>
+            <span className="envelope-kicker">{t.youreInvited}</span>
           )}
         </span>
-        <span className="envelope-hint">{label}</span>
+        <span className="envelope-hint">{t.envelopeHint}</span>
       </button>
     </div>
   );

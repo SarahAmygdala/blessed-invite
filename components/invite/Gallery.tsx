@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import Reveal from './Reveal';
 import FocusImg from './FocusImg';
+import { useInviteText } from './InviteLang';
 
 export const MAX_GALLERY = 5;
 
@@ -10,6 +11,7 @@ export const MAX_GALLERY = 5;
  * (glisser ou flèches pour passer à la suivante). Partagée par tous les modèles.
  */
 export default function Gallery({ photos, focus = {} }: { photos: string[]; focus?: Record<string, string> }) {
+  const { t } = useInviteText();
   const list = photos.slice(0, MAX_GALLERY);
   const [open, setOpen] = useState<number | null>(null);
   const [touchX, setTouchX] = useState<number | null>(null);
@@ -37,7 +39,7 @@ export default function Gallery({ photos, focus = {} }: { photos: string[]; focu
       <div className={`gallery gallery-${list.length}`}>
         {list.map((src, i) => (
           <Reveal key={src + i} delay={i * 90} className={`gallery-cell gallery-cell-${i + 1}`}>
-            <button className="gallery-btn" onClick={() => setOpen(i)} aria-label={`Agrandir la photo ${i + 1}`}>
+            <button className="gallery-btn" onClick={() => setOpen(i)} aria-label={t.enlarge(i + 1)}>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               {/* Cadrage choisi par le client : la tête reste visible malgré le recadrage */}
               <FocusImg src={src} focus={focus[src]} fallback="50% 50%" loading="lazy" />
@@ -64,15 +66,15 @@ export default function Gallery({ photos, focus = {} }: { photos: string[]; focu
           <img src={list[open]} alt="" onClick={(e) => e.stopPropagation()} />
           {list.length > 1 && (
             <>
-              <button className="lightbox-nav lightbox-prev" onClick={(e) => (e.stopPropagation(), go(-1))} aria-label="Photo précédente">
+              <button className="lightbox-nav lightbox-prev" onClick={(e) => (e.stopPropagation(), go(-1))} aria-label={t.prevPhoto}>
                 ‹
               </button>
-              <button className="lightbox-nav lightbox-next" onClick={(e) => (e.stopPropagation(), go(1))} aria-label="Photo suivante">
+              <button className="lightbox-nav lightbox-next" onClick={(e) => (e.stopPropagation(), go(1))} aria-label={t.nextPhoto}>
                 ›
               </button>
             </>
           )}
-          <button className="lightbox-close" onClick={() => setOpen(null)} aria-label="Fermer">
+          <button className="lightbox-close" onClick={() => setOpen(null)} aria-label={t.close}>
             ×
           </button>
           <span className="lightbox-count">
