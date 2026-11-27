@@ -6,6 +6,8 @@ import { Busy, Modal, useFeedback } from '@/components/ui/feedback';
 import { seatsTaken, tableFullError, type TableUsage } from '@/lib/tables';
 import { answerLabel } from '@/lib/rsvp-changes';
 import SendLocked, { LockIcon } from '../SendLocked';
+import Pagination from '@/components/ui/Pagination';
+import { paginate } from '@/lib/paginate';
 
 interface Props {
   token: string;
@@ -38,7 +40,7 @@ const STATUS: Record<Guest['status'], { label: string; cls: string }> = {
 };
 
 /** Nombre d'invités affichés d'un coup : évite une liste interminable sur téléphone */
-const PAGE = 25;
+const PAGE = 20;
 
 function matches(g: Guest, f: FilterId) {
   if (f === 'a-envoyer') return !g.openedAt;
@@ -80,7 +82,7 @@ export default function InvitesClient({ token, slug, title, guests, limit, table
 
   const [filter, setFilter] = useState<FilterId>(FILTERS.some((f) => f.id === initialFilter) ? (initialFilter as FilterId) : 'tous');
   const [query, setQuery] = useState('');
-  const [shown, setShown] = useState(PAGE);
+  const [page, setPage] = useState(1);
   const [adding, setAdding] = useState(false);
   const [menuFor, setMenuFor] = useState<Guest | null>(null);
   const [editing, setEditing] = useState<Guest | null>(null);
@@ -99,7 +101,9 @@ export default function InvitesClient({ token, slug, title, guests, limit, table
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [guests, filter, query, sort, tableFilter, tableNames],
   );
-  useEffect(() => setShown(PAGE), [filter, query, sort, tableFilter]);
+  // Nouveau filtre, tri ou recherche : retour à la page 1
+  useEffect(() => setPage(1), [filter, query, sort, tableFilter]);
+  const paged = paginate(visible, page, PAGE);
 
   const seatsInvited = guests.reduce((s, g) => s + g.maxSeats, 0);
   const seatsYes = guests.reduce((s, g) => s + (g.status === 'yes' ? g.seatsConfirmed : 0), 0);
@@ -286,8 +290,8 @@ export default function InvitesClient({ token, slug, title, guests, limit, table
         </div>
       ) : (
         <>
-          <ul className="cs-guests">
-            {visible.slice(0, shown).map((g) => (
+          <ul className="cs-guests" id="cs-guest-list">
+            {paged.items.map((g) => (
               <li key={g.id} className="cs-guest">
                 <div className="cs-guest-main">
                   <span className={`cs-avatar ${STATUS[g.status].cls}`} aria-hidden="true">
@@ -368,11 +372,7 @@ export default function InvitesClient({ token, slug, title, guests, limit, table
               </li>
             ))}
           </ul>
-          {visible.length > shown && (
-            <button type="button" className="cs-btn cs-btn-outline cs-more-list" onClick={() => setShown((n) => n + PAGE)}>
-              Afficher {Math.min(PAGE, visible.length - shown)} de plus · {visible.length - shown} restant(s)
-            </button>
-          )}
+          <Pagination {...paged} noun="invitations" onPage={setPage} anchor="cs-guest-list" />
         </>
       )}
 

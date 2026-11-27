@@ -4,6 +4,10 @@ import { useRouter } from 'next/navigation';
 import type { Guest, TableDef } from '@/lib/types';
 import { seatsTaken, tableFullError } from '@/lib/tables';
 import { Busy, Modal, Spinner, useFeedback } from '@/components/ui/feedback';
+import Pagination from '@/components/ui/Pagination';
+import { paginate } from '@/lib/paginate';
+
+const TRAY_PAGE = 24;
 
 interface Props {
   token: string;
@@ -56,6 +60,10 @@ export default function TablesClient({ token, tables, guests }: Props) {
     .filter((g) => (!query || norm(g.name).includes(norm(query))) && (!onlyConfirmed || g.status === 'yes'))
     // Les confirmés d'abord, puis les grands groupes (plus difficiles à caser)
     .sort((a, b) => Number(b.status === 'yes') - Number(a.status === 'yes') || taken(b) - taken(a));
+  // Bac « À placer » paginé ; nouvelle recherche ou filtre → page 1
+  const [trayPage, setTrayPage] = useState(1);
+  useEffect(() => setTrayPage(1), [query, onlyConfirmed]);
+  const trayPaged = paginate(shownUnplaced, trayPage, TRAY_PAGE);
 
   // « Où est assis… ? »
   const found = useMemo(() => (find.trim().length >= 2 ? active.filter((g) => norm(g.name).includes(norm(find.trim()))) : []), [find, active]);
@@ -310,8 +318,8 @@ export default function TablesClient({ token, tables, guests }: Props) {
           {unplaced.length === 0 ? (
             <p className="tp-done">{active.length ? 'Tous vos invités ont une table 🎉' : 'Ajoutez d’abord vos invités dans l’onglet Invités.'}</p>
           ) : (
-            <ul className="tp-chips">
-              {shownUnplaced.map((g) => (
+            <ul className="tp-chips" id="tp-tray-list">
+              {trayPaged.items.map((g) => (
                 <li key={g.id}>
                   <button
                     type="button"
@@ -328,6 +336,7 @@ export default function TablesClient({ token, tables, guests }: Props) {
               ))}
             </ul>
           )}
+          <Pagination {...trayPaged} noun="à placer" onPage={setTrayPage} className="pg-compact" />
           <p className="tp-legend">
             <i className="is-yes" /> a confirmé · <i /> sans réponse · chiffre = places
           </p>

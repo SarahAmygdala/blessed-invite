@@ -5,6 +5,8 @@ import { paymentInfo } from '@/lib/payments';
 import { EVENT_TYPE_LABELS, formatDateTime, formatShortDate } from '@/lib/format';
 import { PaymentBadge, StatusBadge } from '@/components/admin/OrderBadges';
 import type { Order } from '@/lib/types';
+import { paginate } from '@/lib/paginate';
+import Pagination from '@/components/ui/Pagination';
 
 export const dynamic = 'force-dynamic';
 
@@ -30,8 +32,10 @@ function matches(o: Order, id: string) {
   return o.status === id;
 }
 
-export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ statut?: string; q?: string }> }) {
-  const { statut = 'tous', q = '' } = await searchParams;
+const PER_PAGE = 20;
+
+export default async function OrdersPage({ searchParams }: { searchParams: Promise<{ statut?: string; q?: string; page?: string }> }) {
+  const { statut = 'tous', q = '', page } = await searchParams;
   const all = await store.listOrders();
   const infos = new Map(all.map((o) => [o.id, paymentInfo(o)]));
   const info = (o: Order) => infos.get(o.id)!;
@@ -49,6 +53,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   );
   const countOf = (id: string) => all.filter((o) => matches(o, id)).length;
   const link = (s: string) => `/admin/commandes?statut=${s}${q ? `&q=${encodeURIComponent(q)}` : ''}`;
+  const paged = paginate(orders, page, PER_PAGE);
 
   return (
     <main className="wrap" style={{ paddingBottom: '3rem' }}>
@@ -92,6 +97,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           ))}
         </nav>
         <form className="adm-search" role="search" action="/admin/commandes">
+          {/* Une nouvelle recherche repart de la page 1 (pas de champ « page ») */}
           <input type="hidden" name="statut" value={statut} />
           <input className="input" type="search" name="q" defaultValue={q} placeholder="Réf., client, téléphone, prénoms…" aria-label="Rechercher une commande" />
           <button className="btn btn-sm">Rechercher</button>
@@ -124,7 +130,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
               </tr>
             </thead>
             <tbody>
-              {orders.map((o) => (
+              {paged.items.map((o) => (
                 <tr key={o.id} className={`ord-row is-${info(o).state}`}>
                   <td data-label="Réf.">
                     <Link href={`/admin/commandes/${o.id}`} className="guest-name adm-row-link">
@@ -162,6 +168,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
           </table>
         )}
       </div>
+      <Pagination {...paged} noun="commandes" hrefFor={(p) => `${link(statut)}&page=${p}`} />
     </main>
   );
 }

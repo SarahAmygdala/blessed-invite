@@ -3,6 +3,8 @@ import { store } from '@/lib/store';
 import { getPlan, guestLimit } from '@/lib/plans';
 import { guestStats } from '@/lib/guests';
 import { EVENT_TYPE_LABELS, eventTitle, formatShortDate } from '@/lib/format';
+import { paginate } from '@/lib/paginate';
+import Pagination from '@/components/ui/Pagination';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,8 +15,10 @@ const FILTERS = [
   { id: 'tous', label: 'Tous' },
 ] as const;
 
-export default async function EventsPage({ searchParams }: { searchParams: Promise<{ f?: string }> }) {
-  const { f = 'avenir' } = await searchParams;
+const PER_PAGE = 12;
+
+export default async function EventsPage({ searchParams }: { searchParams: Promise<{ f?: string; page?: string }> }) {
+  const { f = 'avenir', page } = await searchParams;
   const now = Date.now();
   const all = (await store.listEvents()).sort((a, b) => a.content.date.localeCompare(b.content.date));
   const rows = await Promise.all(all.map(async (e) => ({ e, s: getPlan(e.plan).perGuestLinks ? guestStats(await store.listGuests(e.id)) : null })));
@@ -23,6 +27,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
   const filtered = rows.filter(({ e }) =>
     f === 'brouillons' ? e.status === 'draft' : f === 'passes' ? isPast(e.content.date) : f === 'tous' ? true : !isPast(e.content.date),
   );
+  const paged = paginate(filtered, page, PER_PAGE);
   const count = (id: string) =>
     rows.filter(({ e }) => (id === 'brouillons' ? e.status === 'draft' : id === 'passes' ? isPast(e.content.date) : id === 'tous' ? true : !isPast(e.content.date))).length;
 
@@ -47,7 +52,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
         <div className="card empty">Aucun événement ici.</div>
       ) : (
         <div className="adm-events">
-          {filtered.map(({ e, s }) => {
+          {paged.items.map(({ e, s }) => {
             const plan = getPlan(e.plan);
             const days = Math.ceil((new Date(e.content.date).getTime() - now) / 86400000);
             const answered = s ? s.yes + s.no : 0;
@@ -89,6 +94,7 @@ export default async function EventsPage({ searchParams }: { searchParams: Promi
           })}
         </div>
       )}
+      <Pagination {...paged} noun="événements" hrefFor={(p) => `/admin/evenements?f=${f}&page=${p}`} />
     </main>
   );
 }

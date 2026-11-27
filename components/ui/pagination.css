@@ -1,0 +1,89 @@
+/* Pagination commune : admin et espace client */
+.pg {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  margin: 1.1rem 0 0.4rem;
+}
+.pg-summary {
+  margin: 0;
+  font-size: 0.82rem;
+  color: #7a7068;
+}
+.pg-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.pg-btn {
+  display: inline-grid;
+  place-items: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 0.55rem;
+  border: 1px solid #e4ddd3;
+  border-radius: 10px;
+  background: #fff;
+  color: #2b2420;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+.pg-btn:hover {
+  border-color: #c9b18a;
+  background: #fbf7f0;
+}
+.pg-btn:focus-visible {
+  outline: 2px solid #b8924a;
+  outline-offset: 2px;
+}
+.pg-btn.is-current {
+  background: #2b2420;
+  border-color: #2b2420;
+  color: #fff;
+  cursor: default;
+}
+.pg-btn.is-disabled {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+.pg-gap {
+  min-width: 18px;
+  text-align: center;
+  color: #9a8f86;
+}
+/* Téléphone : résumé au-dessus, pages centrées */
+@media (max-width: 560px) {
+  .pg {
+    justify-content: center;
+  }
+  .pg-summary {
+    width: 100%;
+    text-align: center;
+  }
+  .pg-btn {
+    min-width: 34px;
+    height: 34px;
+  }
+}
+/* Version compacte (bac « À placer » du plan de table) */
+.pg-compact {
+  margin: 0.6rem 0 0.2rem;
+  justify-content: center;
+}
+.pg-compact .pg-summary {
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+}
+.pg-compact .pg-btn {
+  min-width: 30px;
+  height: 30px;
+  font-size: 0.8rem;
+}

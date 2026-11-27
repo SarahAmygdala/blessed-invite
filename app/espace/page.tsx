@@ -14,12 +14,15 @@ import type { EventRecord, Guest } from '@/lib/types';
 import PhonePreview from '@/components/site/PhonePreview';
 import LogoutButton from '@/components/account/LogoutButton';
 import ShareInvite from '@/components/account/ShareInvite';
+import Pagination from '@/components/ui/Pagination';
+import { paginate } from '@/lib/paginate';
 import './events.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Mes événements — Blessed Invite', robots: { index: false, follow: false } };
 
 const DAY = 86_400_000;
+const EVENTS_PER_PAGE = 4;
 
 /** Petites icônes des raccourcis (traits, sans emoji) */
 const ICONS: Record<string, React.ReactNode> = {
@@ -74,7 +77,8 @@ function nextStep(e: EventRecord, guests: Guest[], base: string, perGuest: boole
 }
 
 /** Accueil du compte client : tous ses événements, chacun avec son invitation affichée dans un téléphone. */
-export default async function MyEvents() {
+export default async function MyEvents({ searchParams }: { searchParams: Promise<{ avenir?: string; passes?: string }> }) {
+  const sp = await searchParams;
   const account = await currentAccount();
   if (!account) redirect('/connexion');
 
@@ -98,6 +102,13 @@ export default async function MyEvents() {
   const upcoming = cards.filter((c) => c.days >= 0);
   const past = cards.filter((c) => c.days < 0).reverse();
   const nextEvent = upcoming[0];
+  // Chaque liste a sa propre page dans l'adresse (?avenir=2&passes=1)
+  const upPaged = paginate(upcoming, sp.avenir, EVENTS_PER_PAGE);
+  const pastPaged = paginate(past, sp.passes, EVENTS_PER_PAGE);
+  const pageHref = (key: 'avenir' | 'passes', p: number) => {
+    const q = new URLSearchParams({ avenir: String(upPaged.page), passes: String(pastPaged.page), [key]: String(p) });
+    return `/espace?${q}#${key === 'avenir' ? 'me-upcoming' : 'me-past'}`;
+  };
   // Commandes de ce compte dont l'invitation n'est pas encore créée
   const pending = (await store.listOrders()).filter(
     (o) => (o.clientEmail ?? '').trim().toLowerCase() === account.email && !o.eventId && o.status !== 'cancelled',
@@ -286,24 +297,26 @@ export default async function MyEvents() {
       )}
 
       {upcoming.length > 0 && (
-        <section className="me-section">
+        <section className="me-section" id="me-upcoming">
           <h3>À venir</h3>
           <div className="me-list">
-            {upcoming.map((c) => (
+            {upPaged.items.map((c) => (
               <EventCard key={c.e.id} c={c} />
             ))}
           </div>
+          <Pagination {...upPaged} noun="événements" hrefFor={(p) => pageHref('avenir', p)} />
         </section>
       )}
 
       {past.length > 0 && (
-        <section className="me-section">
+        <section className="me-section" id="me-past">
           <h3>Événements passés</h3>
           <div className="me-list">
-            {past.map((c) => (
+            {pastPaged.items.map((c) => (
               <EventCard key={c.e.id} c={c} />
             ))}
           </div>
+          <Pagination {...pastPaged} noun="événements" hrefFor={(p) => pageHref('passes', p)} />
         </section>
       )}
       </div>

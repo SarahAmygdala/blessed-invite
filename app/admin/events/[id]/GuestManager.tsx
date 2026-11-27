@@ -3,6 +3,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import type { Guest } from '@/lib/types';
 import { Busy, Modal, useFeedback } from '@/components/ui/feedback';
+import Pagination from '@/components/ui/Pagination';
+import { paginate } from '@/lib/paginate';
 
 interface Props {
   eventId: string;
@@ -15,7 +17,7 @@ interface Props {
 }
 
 const STATUS_LABEL = { yes: 'Présent', no: 'Absent', pending: 'En attente' } as const;
-const PAGE = 40;
+const PAGE = 25;
 
 export default function GuestManager({ eventId, slug, title, guests, showTables, showTickets, remaining }: Props) {
   const router = useRouter();
@@ -25,7 +27,7 @@ export default function GuestManager({ eventId, slug, title, guests, showTables,
   const [adding, setAdding] = useState(false);
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<'all' | 'yes' | 'no' | 'pending'>('all');
-  const [shown, setShown] = useState(PAGE);
+  const [page, setPage] = useState(1);
   const [removing, setRemoving] = useState<string | null>(null);
 
   // L'adresse du site n'est connue que dans le navigateur : on la lit après le premier rendu.
@@ -42,7 +44,9 @@ export default function GuestManager({ eventId, slug, title, guests, showTables,
       ),
     [guests, filter, query],
   );
-  useEffect(() => setShown(PAGE), [filter, query]);
+  // Nouveau filtre ou recherche : retour à la page 1
+  useEffect(() => setPage(1), [filter, query]);
+  const paged = paginate(visible, page, PAGE);
   const lines = text.split(/\r?\n/).filter((l) => l.trim()).length;
 
   async function call(url: string, init: RequestInit) {
@@ -96,7 +100,7 @@ export default function GuestManager({ eventId, slug, title, guests, showTables,
 
   return (
     <>
-      <div className="toolbar adm-guest-toolbar">
+      <div className="toolbar adm-guest-toolbar" id="adm-guests">
         <input className="input" type="search" placeholder="Rechercher un nom ou une table" value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Rechercher" />
         <select className="select" style={{ width: 'auto' }} value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)} aria-label="Filtrer">
           <option value="all">Tous ({guests.length})</option>
@@ -139,7 +143,7 @@ export default function GuestManager({ eventId, slug, title, guests, showTables,
               </tr>
             </thead>
             <tbody>
-              {visible.slice(0, shown).map((g) => (
+              {paged.items.map((g) => (
                 <tr key={g.id} className={removing === g.id ? 'is-removing' : ''}>
                   <td data-label="Invité">
                     <div className="guest-name">{g.name}</div>
@@ -191,11 +195,7 @@ export default function GuestManager({ eventId, slug, title, guests, showTables,
           </table>
         )}
       </div>
-      {visible.length > shown && (
-        <button className="btn adm-more" onClick={() => setShown((n) => n + PAGE)}>
-          Afficher {Math.min(PAGE, visible.length - shown)} de plus · {visible.length - shown} restant(s)
-        </button>
-      )}
+      <Pagination {...paged} noun="invitations" onPage={setPage} anchor="adm-guests" />
 
       <Modal
         open={adding}
