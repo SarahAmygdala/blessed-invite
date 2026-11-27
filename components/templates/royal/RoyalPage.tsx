@@ -60,6 +60,9 @@ function Monogram({ hosts, className = '' }: { hosts: string[]; className?: stri
   );
 }
 
+/** Broche de diamants de tailles variées (grand au centre, de plus en plus petits sur les côtés), posée au milieu d'un bord */
+const Jewel = ({ at }: { at: 'top' | 'bottom' }) => <span className={`ry-jewel ry-jewel-${at}`} aria-hidden="true" />;
+
 /** Séparateur : deux filets dorés et un diamant au centre */
 const Divider = ({ className = '' }: { className?: string }) => (
   <span className={`ry-divider ${className}`} aria-hidden="true">
@@ -332,6 +335,8 @@ export default function RoyalPage({ event, plan, guest, preview = false, variant
         <section className="ry-sec ry-deep ry-program-sec">
           <div className="ry-inner">
             <Reveal className="ry-program-panel ry-frame ry-frame-double">
+              <Jewel at="top" />
+              <Jewel at="bottom" />
               <Monogram hosts={c.hosts} className="ry-mono-sm" />
               <h2 className="ry-title ry-gold">{t.theProgram}</h2>
               <ol className="ry-program">
@@ -368,10 +373,8 @@ export default function RoyalPage({ event, plan, guest, preview = false, variant
           </Reveal>
           <Reveal delay={150}>
             <div className="ry-map ry-frame">
-              <span className="ry-corner ry-corner-tl" aria-hidden="true" />
-              <span className="ry-corner ry-corner-tr" aria-hidden="true" />
-              <span className="ry-corner ry-corner-bl" aria-hidden="true" />
-              <span className="ry-corner ry-corner-br" aria-hidden="true" />
+              <Jewel at="top" />
+              <Jewel at="bottom" />
               <iframe title={`${t.map} : ${c.venue.name}`} src={`https://maps.google.com/maps?q=${encodeURIComponent(mapQuery)}&z=14&output=embed`} loading="eager" referrerPolicy="no-referrer-when-downgrade" />
             </div>
             <a className="ry-btn" href={mapsLink} target="_blank" rel="noreferrer">
@@ -402,10 +405,8 @@ export default function RoyalPage({ event, plan, guest, preview = false, variant
           <div className="ry-inner">
             <Reveal>
               <div className="ry-gift ry-frame">
-                <span className="ry-corner ry-corner-tl" aria-hidden="true" />
-                <span className="ry-corner ry-corner-tr" aria-hidden="true" />
-                <span className="ry-corner ry-corner-bl" aria-hidden="true" />
-                <span className="ry-corner ry-corner-br" aria-hidden="true" />
+                <Jewel at="top" />
+                <Jewel at="bottom" />
                 <h2 className="ry-title ry-gold">{t.gifts}</h2>
                 <Divider />
                 <p className="ry-intro">{c.gifts.text}</p>

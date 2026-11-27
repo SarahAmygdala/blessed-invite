@@ -2091,3 +2091,70 @@ html[data-invite-open] .tpl-royal .ry-heart {
     opacity: 0.35;
   }
 }
+
+/* ---------- Broche de diamants : grand au centre, plus petits vers les côtés, posée au milieu d'un bord ---------- */
+.tpl-royal .ry-jewel,
+.tpl-royal .family-item::after {
+  --d: url('/templates/royal/diamond-sm.webp');
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  width: 124px;
+  height: 30px;
+  translate: -50% -50%;
+  background:
+    var(--d) 50% 50% / 28px 28px no-repeat,
+    var(--d) calc(50% - 23px) 50% / 16px 16px no-repeat,
+    var(--d) calc(50% + 23px) 50% / 16px 16px no-repeat,
+    var(--d) calc(50% - 40px) 50% / 11px 11px no-repeat,
+    var(--d) calc(50% + 40px) 50% / 11px 11px no-repeat,
+    var(--d) calc(50% - 53px) 50% / 7px 7px no-repeat,
+    var(--d) calc(50% + 53px) 50% / 7px 7px no-repeat,
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(var(--c-ink), 0.95) 60%, transparent 100%);
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.55));
+  animation: ry-jewel-glint 3.6s ease-in-out infinite;
+  pointer-events: none;
+}
+.tpl-royal .ry-jewel-top {
+  top: 0;
+}
+.tpl-royal .ry-jewel-bottom {
+  bottom: 0;
+  translate: -50% 50%;
+  animation-delay: -1.8s;
+}
+@keyframes ry-jewel-glint {
+  50% {
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.9)) brightness(1.25);
+  }
+}
+/* Familles : la même broche, un peu plus petite, au sommet de chaque cadre (remplace le diamant seul) */
+.tpl-royal .family-item::after {
+  content: '';
+  top: 0;
+  width: 96px;
+  height: 24px;
+  background:
+    var(--d) 50% 50% / 22px 22px no-repeat,
+    var(--d) calc(50% - 18px) 50% / 13px 13px no-repeat,
+    var(--d) calc(50% + 18px) 50% / 13px 13px no-repeat,
+    var(--d) calc(50% - 32px) 50% / 9px 9px no-repeat,
+    var(--d) calc(50% + 32px) 50% / 9px 9px no-repeat,
+    var(--d) calc(50% - 42px) 50% / 6px 6px no-repeat,
+    var(--d) calc(50% + 42px) 50% / 6px 6px no-repeat,
+    radial-gradient(ellipse 50% 40% at 50% 50%, rgba(var(--c-ink), 0.95) 60%, transparent 100%);
+}
+/* Familles empilées (téléphone étroit) : assez d'espace entre l'esperluette et la broche du cadre suivant */
+@media (max-width: 380px) {
+  .tpl-royal .family-2 {
+    gap: 4.4rem;
+  }
+}
+
+/* Séparateur sous les titres : un seul filet doré, sans diamant */
+.tpl-royal .ry-divider {
+  gap: 0;
+}
+.tpl-royal .ry-divider img {
+  display: none;
+}
