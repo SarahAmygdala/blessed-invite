@@ -19,9 +19,12 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 // pour « Hortensia » : Alex Brush (prénoms, titres), Marcellus (capitales, dates), Cormorant Garamond (texte),
 // pour « Bohème » : Monsieur La Doulaise (prénoms, titres), Cinzel (capitales, dates), Montserrat (texte),
 // pour « Printemps » : Parisienne (prénoms, titres), Italiana (dates, chiffres), Lora (texte), Josefin Sans (capitales),
-// pour « Royal » : Cinzel Decorative (prénoms, monogramme), Great Vibes (titres), Cinzel (capitales), Cormorant Garamond (texte).
+// pour « Royal » : Cinzel Decorative (prénoms, monogramme), Great Vibes (titres), Cinzel (capitales), Cormorant Garamond (texte),
+// pour « Prestige » : Playfair Display (âge, prénom, titres), Poppins (texte, capitales),
+// pour « Amalfi » : Fraunces (prénom, titres, chiffres), Nunito (texte),
+// pour « Éclat » : DM Serif Display (prénom, titres), Manrope (texte).
 const FONTS_URL =
-  'https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Jost:wght@300..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Alex+Brush&family=Marcellus&family=Monsieur+La+Doulaise&family=Parisienne&family=Italiana&family=Lora:ital,wght@0,400..600;1,400..500&family=Josefin+Sans:wght@300..600&family=Cinzel+Decorative:wght@400;700&display=swap';
+  'https://fonts.googleapis.com/css2?family=Cinzel:wght@400..700&family=Jost:wght@300..600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Pinyon+Script&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Alex+Brush&family=Marcellus&family=Monsieur+La+Doulaise&family=Parisienne&family=Italiana&family=Lora:ital,wght@0,400..600;1,400..500&family=Josefin+Sans:wght@300..600&family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:ital,wght@0,400..900;1,400..700&family=Poppins:wght@300;400;500;600&family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..700&family=Nunito:wght@300..700&family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400..800&display=swap';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

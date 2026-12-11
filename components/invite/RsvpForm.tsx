@@ -17,6 +17,8 @@ interface Props {
   table?: string;
   /** Formulaire d'exemple (aperçu) : rien n'est envoyé, la réponse est simulée */
   preview?: boolean;
+  /** Appelé quand la réponse est enregistrée (le modèle peut fêter un « oui », mettre à jour un billet…) */
+  onAnswered?: (status: RsvpStatus, seats: number) => void;
 }
 
 /** Billet d'entrée QR, directement dans l'invitation. Le QR est généré par le serveur (signé). */
@@ -78,6 +80,7 @@ export default function RsvpForm(p: Props) {
       setStatus(attending ? 'yes' : 'no');
       setEditing(false);
       setSending(false);
+      p.onAnswered?.(attending ? 'yes' : 'no', seats);
       return;
     }
     try {
@@ -90,6 +93,7 @@ export default function RsvpForm(p: Props) {
       if (!res.ok) throw new Error(data.error || 'Erreur');
       setStatus(data.status);
       setEditing(false);
+      p.onAnswered?.(data.status, seats);
     } catch (err) {
       setError(err instanceof Error && err.message !== 'Erreur' ? err.message : R.error);
     } finally {

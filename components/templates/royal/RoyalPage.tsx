@@ -21,7 +21,7 @@ import './royal.css';
 const IMG = '/templates/royal';
 
 /** Lien « Ajouter à Google Agenda » (6 h de durée) */
-function calendarUrl(c: EventContent) {
+export function calendarUrl(c: EventContent) {
   const start = new Date(c.date);
   const end = new Date(start.getTime() + 6 * 3600 * 1000);
   const fmt = (d: Date) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
@@ -36,13 +36,13 @@ function calendarUrl(c: EventContent) {
 }
 
 /** Initiales des prénoms (deux au plus) */
-const initials = (hosts: string[]) => hosts.map((h) => h.trim().charAt(0).toUpperCase()).filter(Boolean).slice(0, 2);
+export const initials = (hosts: string[]) => hosts.map((h) => h.trim().charAt(0).toUpperCase()).filter(Boolean).slice(0, 2);
 
 /**
  * Monogramme royal : initiales en capitales décoratives dorées, la seconde décalée plus bas,
  * une esperluette en script entre les deux et un filet doré dessous.
  */
-function Monogram({ hosts, className = '' }: { hosts: string[]; className?: string }) {
+export function Monogram({ hosts, className = '' }: { hosts: string[]; className?: string }) {
   const [a, b] = initials(hosts);
   return (
     <span className={`ry-mono ${className}`} aria-hidden="true">
@@ -61,10 +61,10 @@ function Monogram({ hosts, className = '' }: { hosts: string[]; className?: stri
 }
 
 /** Broche de diamants de tailles variées (grand au centre, de plus en plus petits sur les côtés), posée au milieu d'un bord */
-const Jewel = ({ at }: { at: 'top' | 'bottom' }) => <span className={`ry-jewel ry-jewel-${at}`} aria-hidden="true" />;
+export const Jewel = ({ at }: { at: 'top' | 'bottom' }) => <span className={`ry-jewel ry-jewel-${at}`} aria-hidden="true" />;
 
 /** Séparateur : deux filets dorés et un diamant au centre */
-const Divider = ({ className = '' }: { className?: string }) => (
+export const Divider = ({ className = '' }: { className?: string }) => (
   <span className={`ry-divider ${className}`} aria-hidden="true">
     <i />
     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -74,7 +74,7 @@ const Divider = ({ className = '' }: { className?: string }) => (
 );
 
 /** Prénoms en capitales dorées, esperluette en script */
-function Names({ hosts, className = '' }: { hosts: string[]; className?: string }) {
+export function Names({ hosts, className = '' }: { hosts: string[]; className?: string }) {
   return (
     <p className={`ry-names ${className}`}>
       {hosts.map((h, i) => (
@@ -88,7 +88,7 @@ function Names({ hosts, className = '' }: { hosts: string[]; className?: string 
 }
 
 /** Compte à rebours : quatre écrins bleus à filet doré, chiffres dorés. Rendu vide côté serveur. */
-function RoyalCountdown({ date }: { date: string }) {
+export function RoyalCountdown({ date }: { date: string }) {
   const { t } = useInviteText();
   const target = new Date(date).getTime();
   const [now, setNow] = useState<number | null>(null);

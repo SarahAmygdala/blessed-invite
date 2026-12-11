@@ -6,6 +6,9 @@ import PrintempsPage from '@/components/templates/printemps/PrintempsPage';
 import RoyalPage from '@/components/templates/royal/RoyalPage';
 import ChocolatPage from '@/components/templates/chocolat/ChocolatPage';
 import OnyxPage from '@/components/templates/onyx/OnyxPage';
+import PrestigePage from '@/components/templates/prestige/PrestigePage';
+import AmalfiPage from '@/components/templates/amalfi/AmalfiPage';
+import EclatPage from '@/components/templates/eclat/EclatPage';
 import type { TemplateProps } from '@/components/templates/types';
 
 /**
@@ -22,6 +25,9 @@ const COMPONENTS: Record<string, ComponentType<TemplateProps>> = {
   royal: RoyalPage,
   chocolat: ChocolatPage,
   onyx: OnyxPage,
+  prestige: PrestigePage,
+  amalfi: AmalfiPage,
+  eclat: EclatPage,
 };
 
 export function getTemplate(id: string) {

@@ -425,6 +425,115 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     },
   };
 
+  // Démo du modèle « Prestige » (anniversaire bleu nuit et or)
+  const prestige: EventRecord = {
+    id: 'evt-demo-prestige',
+    slug: 'tahina-30-ans',
+    type: 'anniversaire',
+    template: 'prestige',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Tahina',
+    clientToken: 'ESPACEPRESTIGE',
+    createdAt: now,
+    content: {
+      hosts: ['Tahina'],
+      headline: 'fête ses 30 ans',
+      date: '2027-06-12T19:00:00+03:00',
+      city: 'Antananarivo',
+      intro: 'Trente ans, ça se fête ! Je serais heureux de vous compter parmi mes invités pour une soirée élégante et festive.',
+      quote: { text: 'Ce ne sont pas les années de votre vie qui comptent, mais la vie dans vos années.', author: 'Abraham Lincoln' },
+      story: [
+        { title: 'Trente ans', text: 'Trente années de rires, d’amitiés et de belles rencontres. Il est temps de les célébrer ensemble.' },
+      ],
+      program: [
+        { time: '19:00', title: 'Accueil des invités', icon: 'welcome' },
+        { time: '19:30', title: 'Cocktail', icon: 'cocktail' },
+        { time: '20:30', title: 'Dîner', icon: 'dinner' },
+        { time: '22:00', title: 'Gâteau & bougies', icon: 'cake' },
+        { time: '22:30', title: 'Soirée dansante', icon: 'dance' },
+      ],
+      venue: { name: 'Le Louvre Hotel & Spa', address: 'Antaninarenina, Antananarivo', mapQuery: 'Le Louvre Hotel Antananarivo' },
+      dressCode: { text: 'Chic : bleu nuit, noir ou doré', colors: ['#0A1E5E', '#111111', '#E3C27A', '#F4ECDA'] },
+      gifts: { text: 'Votre présence est mon plus beau cadeau.' },
+      rsvpDeadline: '2027-05-30T23:59:00+03:00',
+      contacts: [{ name: 'Tahina', phone: '261340000009' }],
+      closing: 'Merci de faire partie de ma vie',
+    },
+  };
+
+  // Démo du modèle « Amalfi » (anniversaire citrons, jaune et bleu)
+  const amalfi: EventRecord = {
+    id: 'evt-demo-amalfi',
+    slug: 'fanilo-anniversaire',
+    type: 'anniversaire',
+    template: 'amalfi',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Fanilo',
+    clientToken: 'ESPACEAMALFI',
+    createdAt: now,
+    content: {
+      hosts: ['Fanilo'],
+      headline: 'fête son anniversaire',
+      date: '2027-10-11T16:00:00+03:00',
+      city: 'Antananarivo',
+      intro: 'Je serais ravi de partager avec vous un après-midi ensoleillé, entre amis et en famille, autour d’un verre et de beaucoup de rires.',
+      quote: { text: 'La vie est faite de petits bonheurs.', author: 'Anonyme' },
+      program: [
+        { time: '16:00', title: 'Accueil des invités', icon: 'welcome', description: 'Un verre de citronnade fraîche pour commencer' },
+        { time: '17:00', title: 'Cocktail & jeux', icon: 'cocktail' },
+        { time: '19:00', title: 'Dîner', icon: 'dinner' },
+        { time: '21:00', title: 'Gâteau & bougies', icon: 'cake' },
+      ],
+      venue: { name: 'Le Jardin des Citronniers', address: 'Ivandry, Antananarivo', mapQuery: 'Ivandry Antananarivo' },
+      dressCode: { text: 'Tenue d’été : jaune citron, bleu ou blanc', colors: ['#F2D35A', '#3C4DB3', '#9DB0E6', '#FFFBEA', '#7FA05A'] },
+      gifts: { text: 'Votre présence est le plus beau des cadeaux. Si vous souhaitez me faire plaisir, une participation à mon voyage en Italie me comblerait.' },
+      rsvpDeadline: '2027-09-30T23:59:00+03:00',
+      contacts: [{ name: 'Fanilo', phone: '261340000010' }],
+      closing: 'Merci de faire partie de ma vie',
+    },
+  };
+
+  // Démo du modèle « Éclat » (anniversaire argent et holographique)
+  const eclat: EventRecord = {
+    id: 'evt-demo-eclat',
+    slug: 'nathan-anniversaire',
+    type: 'anniversaire',
+    template: 'eclat',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Nathan',
+    clientToken: 'ESPACEECLAT',
+    createdAt: now,
+    content: {
+      hosts: ['Nathan'],
+      headline: 'fête son anniversaire',
+      date: '2027-11-20T19:30:00+03:00',
+      city: 'Antananarivo',
+      intro: 'Une soirée qui brille, de la musique, et toutes les personnes que j’aime réunies. Je serais heureux de vous y voir.',
+      quote: { text: 'Brillez, et laissez les autres briller.', author: 'Anonyme' },
+      program: [
+        { time: '19:30', title: 'Accueil & cocktail', icon: 'cocktail' },
+        { time: '20:30', title: 'Dîner', icon: 'dinner' },
+        { time: '22:00', title: 'Gâteau & bougies', icon: 'cake' },
+        { time: '22:30', title: 'Piste de danse', icon: 'dance' },
+      ],
+      venue: { name: 'Le Rooftop', address: 'Ankorondrano, Antananarivo', mapQuery: 'Ankorondrano Antananarivo' },
+      dressCode: { text: 'Argent, blanc ou noir, une touche de paillettes bienvenue', colors: ['#C4C8D0', '#FFFFFF', '#17181C', '#DCCDFF'] },
+      gifts: { text: 'Votre présence est le plus beau des cadeaux.' },
+      rsvpDeadline: '2027-11-05T23:59:00+03:00',
+      contacts: [{ name: 'Nathan', phone: '261340000011' }],
+      closing: 'Merci de faire partie de ma vie',
+    },
+  };
+
   const g = (id: string, token: string, name: string, maxSeats: number, extra: Partial<Guest> = {}): Guest => ({
     id,
     eventId: wedding.id,
@@ -466,6 +575,12 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
   guests.push({ ...g('gst-11', 'CHOCO2027', 'Famille Rasolofo', 3), eventId: choco.id });
   // Invité de démo du modèle « Onyx »
   guests.push({ ...g('gst-12', 'ONYX2027', 'Famille Randria', 2), eventId: onyx.id });
+  // Invité de démo du modèle « Prestige »
+  guests.push({ ...g('gst-13', 'PRESTIGE30', 'Famille Rakoto', 2), eventId: prestige.id });
+  // Invité de démo du modèle « Amalfi »
+  guests.push({ ...g('gst-14', 'AMALFI2027', 'Famille Rabe', 2), eventId: amalfi.id });
+  // Invité de démo du modèle « Éclat »
+  guests.push({ ...g('gst-15', 'ECLAT2027', 'Famille Andria', 2), eventId: eclat.id });
 
   const sampleOrder: Order = {
     id: 'ord-demo-1',
@@ -492,5 +607,5 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     notes: 'Nous voudrions notre photo de fiançailles dans l’invitation.',
   };
 
-  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx], guests, orders: [sampleOrder] };
+  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx, prestige, amalfi, eclat], guests, orders: [sampleOrder] };
 }

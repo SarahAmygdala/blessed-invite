@@ -28,4 +28,16 @@ export const TEMPLATE_META: Record<string, { name: string; description: string }
     name: 'Onyx',
     description: 'Noir profond et gris anthracite, feuille d’or et diamants. Mariage, fiançailles, soirée de gala.',
   },
+  prestige: {
+    name: 'Prestige',
+    description: 'Bleu nuit et or, ballons, gâteau doré et portrait couronné. Anniversaire, soirée chic.',
+  },
+  eclat: {
+    name: 'Éclat',
+    description: 'Argent et holographique : mur de paillettes, pastille argentée, ballons chromés. Anniversaire, soirée.',
+  },
+  amalfi: {
+    name: 'Amalfi',
+    description: 'L’été italien : citrons à l’aquarelle, rayures jaunes et bleues, bleu outremer. Anniversaire, garden-party.',
+  },
 };

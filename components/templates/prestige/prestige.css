@@ -1,0 +1,2829 @@
+/* =====================================================================
+   Modèle « Prestige » (anniversaire) : soirée chic et festive, bleu nuit et or.
+   Typographie de magazine (Playfair Display) pour l'âge et le prénom, Poppins pour le texte.
+   Âge en chiffres géants, gâteau aux bougies allumées, tableau d'affichage, tickets de soirée,
+   bande de photomaton, confettis et ballons.
+   ===================================================================== */
+.tpl-prestige {
+  --night: #050b26;
+  --navy: #0a1a4f;
+  --navy-2: #12287a;
+  --gold: #e6c372;
+  --gold-deep: #b98b2e;
+  --gold-line: rgba(230, 195, 114, 0.45);
+  --ivory: #f7f1e3;
+  --ivory-soft: rgba(247, 241, 227, 0.75);
+  --gold-img: url('/templates/royal/gold.jpg');
+  /* Noms attendus par les composants partagés */
+  --accent: var(--gold);
+  --accent-deep: var(--gold);
+  --line: rgba(230, 195, 114, 0.35);
+  --bg: var(--night);
+  --bg-tint: var(--navy);
+  --sec-bg: var(--navy);
+  --sec-ink: var(--ivory);
+  --sec-soft: var(--ivory-soft);
+  --sec-accent: var(--gold);
+  --sec-line: rgba(230, 195, 114, 0.35);
+  --font-display: 'Playfair Display';
+  --font-sans: 'Poppins';
+  --font-serif: 'Poppins';
+  --font-script: 'Playfair Display';
+
+  background: var(--night);
+  color: var(--ivory);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.7;
+  text-align: center;
+  overflow-x: hidden;
+}
+.tpl-prestige .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* Texte à la feuille d'or, reflet qui glisse */
+.tpl-prestige .pz-gold {
+  background: var(--gold-img) 0 50% / 320px auto repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: pz-gold-shift 12s linear infinite alternate;
+}
+@keyframes pz-gold-shift {
+  to {
+    background-position: 320px 50%;
+  }
+}
+
+/* ---------- Sections ---------- */
+.tpl-prestige .pz-sec {
+  position: relative;
+  padding: 4.6rem 1.3rem;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 0%, rgba(50, 90, 220, 0.38), transparent 70%),
+    linear-gradient(180deg, var(--navy), var(--night));
+  overflow: hidden;
+}
+.tpl-prestige .pz-dark {
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(230, 195, 114, 0.12), transparent 70%),
+    var(--night);
+}
+.tpl-prestige .pz-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin: 0 auto;
+}
+.tpl-prestige .pz-kicker {
+  margin: 0 0 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .pz-title {
+  margin: 0 0 1.6rem;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(2.3rem, 10vw, 3.1rem);
+  line-height: 1.1;
+  color: var(--ivory);
+}
+/* Petit trait doré sous les titres */
+.tpl-prestige .pz-title::after {
+  content: '';
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin: 0.9rem auto 0;
+  border-radius: 3px;
+  background: var(--gold-img) center / 200px auto;
+}
+.tpl-prestige .pz-muted {
+  margin: 0.1rem 0;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .pz-intro {
+  margin: 1.2rem auto 0;
+  max-width: 30rem;
+  font-size: 1rem;
+  color: var(--ivory);
+}
+.tpl-prestige h3 {
+  margin: 0 0 0.3rem;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--gold);
+}
+
+/* ---------- Boutons : pilule dorée pleine ---------- */
+.tpl-prestige .pz-btn,
+.tpl-prestige .btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.8rem;
+  padding: 0.95rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gold-img) center / 260px auto;
+  color: var(--night) !important;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0 12px 26px -12px rgba(230, 195, 114, 0.6);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.tpl-prestige .pz-btn::after,
+.tpl-prestige .btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%) -130% 0 / 230% 100% no-repeat;
+  animation: pz-btn-shine 3.6s ease-in-out 1s infinite;
+}
+@keyframes pz-btn-shine {
+  0% {
+    background-position: -130% 0;
+  }
+  45%,
+  100% {
+    background-position: 130% 0;
+  }
+}
+.tpl-prestige .pz-btn:hover,
+.tpl-prestige .btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 18px 30px -12px rgba(230, 195, 114, 0.75);
+}
+.tpl-prestige .btn-outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--gold);
+  color: var(--gold) !important;
+}
+.tpl-prestige .btn-link {
+  background: none;
+  box-shadow: none;
+  color: var(--ivory-soft) !important;
+  text-decoration: underline;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+}
+.tpl-prestige .btn-link::after {
+  content: none;
+}
+.tpl-prestige .btn:disabled {
+  opacity: 0.6;
+}
+.tpl-prestige .contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+/* =====================================================================
+   Enveloppe : la photo de l'enveloppe ornementée ; le cachet violet se brise, les confettis jaillissent
+   ===================================================================== */
+.tpl-prestige .envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background: #0b0a14;
+}
+.tpl-prestige .envelope-screen.is-opening {
+  animation: pz-screen-out 0.7s ease 1.45s forwards;
+}
+.tpl-prestige .envelope-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.tpl-prestige .envelope {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: block;
+  width: max(100vw, calc(100dvh * 1000 / 1500));
+  aspect-ratio: 1000 / 1500;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  transform-origin: 50% 49%;
+}
+.tpl-prestige .envelope-art {
+  position: absolute;
+  inset: 0;
+  background: url('/templates/prestige/envelope.jpg') center / 100% 100% no-repeat;
+}
+.tpl-prestige .envelope-flap {
+  display: none;
+}
+.tpl-prestige .envelope-seal {
+  position: absolute;
+  left: 32.2%;
+  top: 37.6%;
+  width: 35.6%;
+  aspect-ratio: 1;
+  background: url('/templates/prestige/seal.webp') center / 100% 100% no-repeat;
+  animation: pz-seal-breathe 3s ease-in-out infinite;
+}
+@keyframes pz-seal-breathe {
+  50% {
+    transform: scale(1.025);
+    filter: brightness(1.12) drop-shadow(0 0 16px rgba(170, 130, 230, 0.45));
+  }
+}
+.tpl-prestige .envelope-text {
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 62%;
+  padding: 0.9rem 1.4rem 1rem;
+  transform: translateX(-50%);
+  border-radius: 14px;
+  background: rgba(6, 10, 34, 0.8);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px var(--gold-line), 0 18px 40px -20px rgba(0, 0, 0, 0.8);
+}
+.tpl-prestige .envelope-kicker {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .envelope-recipient {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.7rem, 7.5vw, 2.3rem);
+  line-height: 1.15;
+  background: var(--gold-img) center / 280px auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+.tpl-prestige .envelope-hint {
+  position: absolute;
+  left: 50%;
+  bottom: max(5%, 1.4rem);
+  transform: translateX(-50%);
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: rgba(6, 10, 34, 0.8);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  animation: pz-pulse 2.4s ease-in-out infinite;
+}
+@keyframes pz-pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+/* Ouverture */
+.tpl-prestige .is-opening .envelope {
+  cursor: default;
+  animation: pz-env-zoom 1.6s cubic-bezier(0.55, 0, 0.3, 1) 0.55s forwards;
+}
+.tpl-prestige .is-opening .envelope-text,
+.tpl-prestige .is-opening .envelope-hint {
+  opacity: 0;
+  transition: opacity 0.35s;
+  animation: none;
+}
+.tpl-prestige .is-opening .envelope-seal {
+  background-image: none;
+  animation: none;
+}
+.tpl-prestige .is-opening .envelope-seal::before,
+.tpl-prestige .is-opening .envelope-seal::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/templates/prestige/seal.webp') center / 100% 100% no-repeat;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.5));
+}
+.tpl-prestige .is-opening .envelope-seal::before {
+  clip-path: polygon(0 0, 53% 0, 46% 28%, 55% 50%, 45% 73%, 52% 100%, 0 100%);
+  animation: pz-half-l 1.1s cubic-bezier(0.5, 0, 0.6, 1) 0.25s both;
+}
+.tpl-prestige .is-opening .envelope-seal::after {
+  clip-path: polygon(53% 0, 100% 0, 100% 100%, 52% 100%, 45% 73%, 55% 50%, 46% 28%);
+  animation: pz-half-r 1.1s cubic-bezier(0.5, 0, 0.6, 1) 0.25s both;
+}
+@keyframes pz-half-l {
+  0% {
+    transform: none;
+    filter: brightness(1.4) drop-shadow(0 0 18px rgba(190, 150, 255, 0.9));
+  }
+  100% {
+    transform: translate(-60%, 55%) rotate(-36deg);
+    opacity: 0;
+  }
+}
+@keyframes pz-half-r {
+  0% {
+    transform: none;
+    filter: brightness(1.4) drop-shadow(0 0 18px rgba(190, 150, 255, 0.9));
+  }
+  100% {
+    transform: translate(60%, 62%) rotate(32deg);
+    opacity: 0;
+  }
+}
+@keyframes pz-env-zoom {
+  to {
+    scale: 2.2;
+    opacity: 0;
+    filter: blur(5px);
+  }
+}
+@keyframes pz-screen-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@media (min-aspect-ratio: 3 / 4) {
+  .tpl-prestige .envelope-screen::before {
+    content: '';
+    position: absolute;
+    inset: -40px;
+    background: url('/templates/prestige/envelope.jpg') center / cover no-repeat;
+    filter: blur(28px) brightness(0.7);
+  }
+  .tpl-prestige .envelope {
+    width: auto;
+    height: 94dvh;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 40px 80px -40px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* ---------- Confettis : jaillissent du cachet à l'ouverture ---------- */
+.tpl-prestige .pz-confetti {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 0;
+  height: 0;
+}
+.tpl-prestige .pz-confetti i {
+  position: absolute;
+  width: var(--w);
+  height: calc(var(--w) * 1.6);
+  border-radius: 2px;
+  opacity: 0;
+}
+.tpl-prestige .pz-confetti i.is-gold {
+  background: var(--gold-img) center / 80px auto;
+}
+.tpl-prestige .pz-confetti i.is-blue {
+  background: #3a63d8;
+}
+.tpl-prestige .pz-confetti i.is-light {
+  background: #f7f1e3;
+  border-radius: 50%;
+  height: var(--w);
+}
+.tpl-prestige .envelope-screen.is-opening .pz-confetti i {
+  animation: pz-burst var(--dur) cubic-bezier(0.15, 0.7, 0.35, 1) var(--delay) forwards;
+}
+@keyframes pz-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  45% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * 0.75), var(--y)) rotate(calc(var(--r) * 0.6));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 70vh)) rotate(var(--r));
+  }
+}
+
+/* ---------- Paillettes ---------- */
+.tpl-prestige .pz-glitter {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tpl-prestige .pz-glitter i {
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3c4 0%, #e6c372 45%, transparent 70%);
+  animation: pz-twinkle var(--d) ease-in-out var(--delay) infinite;
+}
+@keyframes pz-twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.6);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+/* =====================================================================
+   Accueil : anneau doré couronné, portrait, ballons
+   ===================================================================== */
+.tpl-prestige .pz-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 3.6rem 1rem 2rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(50, 90, 220, 0.55), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.5)),
+    linear-gradient(170deg, var(--navy-2), var(--night));
+}
+.tpl-prestige .pz-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+}
+.tpl-prestige .pz-balloons {
+  position: absolute;
+  z-index: 1;
+  width: min(36vw, 230px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.45));
+}
+.tpl-prestige .pz-balloons-l {
+  left: -7vw;
+  top: 6%;
+  transform: scaleX(-1);
+  animation: pz-bob-l 6.5s ease-in-out infinite alternate;
+}
+.tpl-prestige .pz-balloons-r {
+  right: -7vw;
+  top: 2%;
+  animation: pz-bob 5.5s ease-in-out infinite alternate;
+}
+@keyframes pz-bob {
+  to {
+    transform: translateY(-16px) rotate(2deg);
+  }
+}
+@keyframes pz-bob-l {
+  to {
+    transform: scaleX(-1) translateY(-16px) rotate(2deg);
+  }
+}
+.tpl-prestige .pz-hero .pz-kicker {
+  margin-bottom: 0.8rem;
+}
+.tpl-prestige .pz-ring {
+  position: relative;
+  width: min(72vw, 310px);
+  aspect-ratio: 1;
+}
+.tpl-prestige .pz-ring::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #183ea4, #061443 75%);
+}
+.tpl-prestige .pz-ring-photo {
+  position: absolute;
+  inset: 7.5%;
+  width: 85%;
+  height: 85%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.tpl-prestige .pz-ring-age {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 8%;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: clamp(5rem, 26vw, 7.5rem);
+  line-height: 1;
+}
+.tpl-prestige .pz-ring-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 14px rgba(230, 195, 114, 0.45));
+}
+html[data-invite-open] .tpl-prestige .pz-ring-frame {
+  animation: pz-ring-glow 3.2s ease-in-out 1.5s infinite;
+}
+@keyframes pz-ring-glow {
+  50% {
+    filter: drop-shadow(0 0 26px rgba(230, 195, 114, 0.85));
+  }
+}
+.tpl-prestige .pz-hero-name {
+  margin: 1rem 0 0;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: clamp(2.8rem, 14vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.tpl-prestige .pz-hero-date {
+  margin: 0.6rem 0 0;
+  font-size: 0.74rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-scroll {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  margin-top: 1.4rem;
+  font-size: 0.58rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--gold);
+}
+.tpl-prestige .pz-scroll i {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(var(--gold), transparent);
+  transform-origin: 50% 0;
+  animation: pz-scroll-line 2.2s ease-in-out infinite;
+}
+@keyframes pz-scroll-line {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+  60% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+html:not([data-invite-open]) .tpl-prestige .pz-in {
+  opacity: 0;
+}
+html[data-invite-open] .tpl-prestige .pz-in {
+  animation: pz-pop 1.1s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  animation-delay: calc(0.25s + var(--i, 0) * 0.2s);
+}
+@keyframes pz-pop {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.92);
+  }
+}
+@media (min-width: 900px) {
+  .tpl-prestige .pz-balloons {
+    width: 260px;
+  }
+  .tpl-prestige .pz-balloons-l {
+    left: 8vw;
+  }
+  .tpl-prestige .pz-balloons-r {
+    right: 8vw;
+  }
+}
+
+/* =====================================================================
+   Le grand jour : l'âge en chiffres géants, le gâteau aux bougies allumées
+   ===================================================================== */
+.tpl-prestige .pz-day {
+  padding-top: 3.6rem;
+}
+.tpl-prestige .pz-age-block {
+  position: relative;
+}
+.tpl-prestige .pz-age-before {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 6vw, 1.8rem);
+  color: var(--ivory);
+}
+.tpl-prestige .pz-age {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.4rem;
+  margin-top: -0.4rem;
+}
+.tpl-prestige .pz-age-num {
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: clamp(9rem, 48vw, 13rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5));
+}
+.tpl-prestige .pz-age-name {
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: clamp(3rem, 14vw, 4.5rem);
+  line-height: 1;
+}
+.tpl-prestige .pz-age-after {
+  margin-bottom: 1.1rem;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  color: var(--gold);
+}
+.tpl-prestige .pz-cake {
+  position: relative;
+  width: min(62vw, 270px);
+  margin: -2.2rem auto 0;
+}
+.tpl-prestige .pz-cake img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55));
+}
+/* Flammes des bougies : s'allument quand la section apparaît, puis vacillent */
+.tpl-prestige .pz-flame {
+  position: absolute;
+  top: -6%;
+  width: 7%;
+  aspect-ratio: 0.55;
+  border-radius: 50% 50% 45% 45% / 62% 62% 38% 38%;
+  background: radial-gradient(ellipse at 50% 70%, #fff 0%, #ffe9a8 30%, #ffb43b 60%, rgba(255, 120, 30, 0) 75%);
+  filter: blur(0.6px) drop-shadow(0 0 10px rgba(255, 190, 80, 0.95));
+  transform-origin: 50% 90%;
+  opacity: 0;
+  scale: 0.2;
+  mix-blend-mode: screen;
+}
+.tpl-prestige .pz-flame-1 {
+  left: 37.5%;
+}
+.tpl-prestige .pz-flame-2 {
+  left: 48.6%;
+}
+.tpl-prestige .pz-flame-3 {
+  left: 62%;
+}
+.tpl-prestige .reveal.is-visible .pz-flame {
+  opacity: 1;
+  scale: 1;
+  transition: opacity 0.5s ease, scale 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.4);
+  animation: pz-flicker 1.4s ease-in-out infinite alternate;
+}
+.tpl-prestige .reveal.is-visible .pz-flame-1 {
+  transition-delay: 0.8s;
+}
+.tpl-prestige .reveal.is-visible .pz-flame-2 {
+  transition-delay: 1.1s;
+  animation-delay: -0.5s;
+}
+.tpl-prestige .reveal.is-visible .pz-flame-3 {
+  transition-delay: 1.4s;
+  animation-delay: -0.9s;
+}
+@keyframes pz-flicker {
+  0% {
+    transform: rotate(-4deg) scaleY(1);
+  }
+  50% {
+    transform: rotate(3deg) scaleY(1.12);
+  }
+  100% {
+    transform: rotate(-2deg) scaleY(0.94);
+  }
+}
+/* Le chiffre géant arrive en grandissant */
+.tpl-prestige .reveal .pz-age-num,
+.tpl-prestige .reveal .pz-age-name {
+  display: inline-block;
+  transform: scale(0.6);
+  opacity: 0;
+  transition: transform 1.2s cubic-bezier(0.2, 0.9, 0.3, 1.25), opacity 0.8s ease;
+}
+.tpl-prestige .reveal.is-visible .pz-age-num,
+.tpl-prestige .reveal.is-visible .pz-age-name {
+  transform: none;
+  opacity: 1;
+}
+/* Infos de la soirée */
+.tpl-prestige .pz-details {
+  margin-top: 2rem;
+}
+.tpl-prestige .pz-fullnames {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .pz-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 420px;
+  margin: 0 auto;
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+}
+.tpl-prestige .pz-facts > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 1rem 0.5rem;
+}
+.tpl-prestige .pz-facts > div + div {
+  border-left: 1px solid var(--gold-line);
+}
+.tpl-prestige .pz-fact-label {
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .pz-fact-value {
+  font-family: var(--font-display), serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-venue {
+  margin: 1.4rem 0 0;
+  font-family: var(--font-display), serif;
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-venue-lg {
+  margin-top: 0;
+  font-size: 1.6rem;
+}
+.tpl-prestige .pz-address {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-color: var(--gold-line);
+  text-underline-offset: 3px;
+}
+.tpl-prestige .pz-quote {
+  margin-top: 1.6rem;
+}
+.tpl-prestige .quote {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+.tpl-prestige .quote-mark {
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 3.6rem;
+  line-height: 0.6;
+  height: 1.6rem;
+  color: var(--gold);
+}
+.tpl-prestige .quote blockquote {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+.tpl-prestige .quote figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+/* =====================================================================
+   Compte à rebours : tableau d'affichage à volets
+   ===================================================================== */
+.tpl-prestige .pz-board {
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: center;
+  gap: 0.8rem;
+}
+.tpl-prestige .pz-board-group {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+.tpl-prestige .pz-board-digits {
+  display: flex;
+  gap: 3px;
+}
+.tpl-prestige .pz-flap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(28px, 8.4vw, 42px);
+  height: clamp(42px, 12.4vw, 60px);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #1b2347 0%, #121935 49%, #0b1128 51%, #10172f 100%);
+  box-shadow: 0 8px 14px -8px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  perspective: 200px;
+  overflow: hidden;
+}
+/* Ligne de pliure au milieu de la palette */
+.tpl-prestige .pz-flap::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.tpl-prestige .pz-flap span {
+  font-family: var(--font-display), serif;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 6vw, 2.2rem);
+  line-height: 1;
+  background: var(--gold-img) center / 120px auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: pz-flip 0.55s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+@keyframes pz-flip {
+  from {
+    transform: rotateX(-90deg);
+    opacity: 0.3;
+  }
+}
+.tpl-prestige .pz-board-label {
+  font-size: 0.56rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .pz-done {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 2.4rem;
+  color: var(--gold);
+}
+@media (max-width: 380px) {
+  .tpl-prestige .pz-board {
+    gap: 0.45rem;
+  }
+}
+
+/* =====================================================================
+   Photos : bande de photomaton
+   ===================================================================== */
+.tpl-prestige .gallery {
+  display: grid;
+  gap: 10px;
+  width: min(74vw, 330px);
+  margin: 0.4rem auto 0;
+  padding: 12px 12px 54px;
+  background: #0a0a0c;
+  border-radius: 4px;
+  box-shadow: 0 30px 50px -24px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(230, 195, 114, 0.25);
+  rotate: -2.5deg;
+  position: relative;
+}
+/* Légende de la bande : le prénom et l'âge, en doré */
+.tpl-prestige .gallery::after {
+  content: var(--pz-caption, '');
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  color: var(--gold);
+}
+.tpl-prestige .gallery-cell {
+  position: relative;
+}
+.tpl-prestige .gallery-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.tpl-prestige .gallery-btn img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3.2;
+  object-fit: cover;
+  object-position: 50% 28%;
+  filter: contrast(1.04) saturate(1.05);
+  transition: filter 0.4s;
+}
+.tpl-prestige .gallery-btn:hover img {
+  filter: contrast(1.08) saturate(1.15) brightness(1.05);
+}
+/* Chaque photo apparaît comme un flash */
+.tpl-prestige .gallery-cell.reveal {
+  transform: none;
+}
+.tpl-prestige .gallery-cell.reveal.is-visible .gallery-btn img {
+  animation: pz-flash 0.9s ease-out both;
+}
+@keyframes pz-flash {
+  0% {
+    filter: brightness(3) contrast(0.6);
+  }
+  100% {
+    filter: none;
+  }
+}
+/* Grand écran : la bande de photomaton devient horizontale */
+@media (min-width: 900px) {
+  .tpl-prestige .section-photos .pz-inner {
+    max-width: 1000px;
+  }
+  .tpl-prestige .gallery {
+    width: auto;
+    max-width: 960px;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    rotate: -1.2deg;
+  }
+  .tpl-prestige .gallery-btn img {
+    aspect-ratio: 3 / 4;
+  }
+}
+.tpl-prestige .lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 6, 20, 0.95);
+}
+.tpl-prestige .lightbox img {
+  max-width: 92vw;
+  max-height: 84vh;
+  object-fit: contain;
+}
+.tpl-prestige .lightbox-nav,
+.tpl-prestige .lightbox-close {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1px solid var(--gold-line);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gold);
+  font-size: 1.8rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.tpl-prestige .lightbox-prev {
+  left: 0.8rem;
+}
+.tpl-prestige .lightbox-next {
+  right: 0.8rem;
+}
+.tpl-prestige .lightbox-close {
+  top: 1rem;
+  right: 1rem;
+}
+.tpl-prestige .lightbox-count {
+  position: absolute;
+  bottom: 1.2rem;
+  color: var(--ivory-soft);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+}
+
+/* ---------- Famille ---------- */
+.tpl-prestige .family {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.tpl-prestige .family-1 {
+  grid-template-columns: minmax(0, 300px);
+  justify-content: center;
+}
+.tpl-prestige .family-item {
+  padding: 1.3rem 0.9rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+.tpl-prestige .family-role {
+  margin: 0 0 0.4rem;
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .family-names {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.1rem;
+}
+@media (max-width: 380px) {
+  .tpl-prestige .family {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Histoire ---------- */
+.tpl-prestige .story {
+  text-align: left;
+  border-left: 2px solid var(--gold-line);
+  padding-left: 1.2rem;
+}
+.tpl-prestige .story-item {
+  position: relative;
+  padding: 0 0 1.2rem;
+}
+.tpl-prestige .story-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.2rem - 6px);
+  top: 0.45rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-img) center / 60px auto;
+}
+.tpl-prestige .story-item p {
+  margin: 0;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .see-more-body {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tpl-prestige .see-more .reveal {
+  opacity: 1;
+  transform: none;
+}
+.tpl-prestige .see-more.is-collapsed .see-more-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--night) 88%);
+}
+.tpl-prestige .see-more-btn {
+  margin-top: 0.6rem;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold);
+  font: inherit;
+  font-size: 0.66rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   Programme : tickets de soirée
+   ===================================================================== */
+.tpl-prestige .pz-tickets {
+  display: grid;
+  gap: 1rem;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.tpl-prestige .pz-ticket {
+  --notch: 11px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  min-height: 84px;
+  text-align: left;
+  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.5));
+}
+/* Ticket : bleu nuit avec encoches rondes de part et d'autre de la perforation */
+.tpl-prestige .pz-ticket-stub,
+.tpl-prestige .pz-ticket-body {
+  background: linear-gradient(160deg, #15297a, #0b1748);
+}
+.tpl-prestige .pz-ticket-stub {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.3rem;
+  padding: 0.8rem 0.4rem;
+  border-radius: 12px 0 0 12px;
+  -webkit-mask: radial-gradient(circle var(--notch) at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--notch) at 100% 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 100% 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+.tpl-prestige .pz-ticket-body {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.15rem;
+  padding: 0.9rem 1.1rem 0.9rem 1.3rem;
+  border-radius: 0 12px 12px 0;
+  -webkit-mask: radial-gradient(circle var(--notch) at 0 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+  mask: radial-gradient(circle var(--notch) at 0 0, transparent 98%, #000) top / 100% 51% no-repeat, radial-gradient(circle var(--notch) at 0 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+/* Perforation dorée en pointillés */
+.tpl-prestige .pz-ticket-body::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: var(--notch);
+  bottom: var(--notch);
+  border-left: 2px dashed var(--gold-line);
+}
+/* Liseré doré sur le bord droit */
+.tpl-prestige .pz-ticket-body::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  bottom: 12px;
+  width: 3px;
+  border-radius: 3px;
+  background: var(--gold-img) center / 80px auto;
+  opacity: 0.8;
+}
+.tpl-prestige .pz-ticket-time {
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+.tpl-prestige .pz-ticket-icon {
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  opacity: 0.9;
+}
+.tpl-prestige .pz-ticket-title {
+  padding-right: 1rem;
+  font-family: var(--font-display), serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-ticket-place,
+.tpl-prestige .pz-ticket-desc {
+  padding-right: 1rem;
+  font-size: 0.86rem;
+  color: var(--ivory-soft);
+}
+/* Les tickets arrivent en glissant, légèrement de travers, puis se redressent */
+.tpl-prestige .pz-ticket.reveal {
+  transform: translateX(-30px) rotate(-3deg);
+  transition: opacity 0.7s ease, transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.tpl-prestige .pz-ticket.reveal:nth-child(even) {
+  transform: translateX(30px) rotate(3deg);
+}
+.tpl-prestige .pz-ticket.reveal.is-visible {
+  transform: rotate(-0.6deg);
+}
+.tpl-prestige .pz-ticket.reveal.is-visible:nth-child(even) {
+  transform: rotate(0.6deg);
+}
+.tpl-prestige .pz-ticket:hover {
+  filter: drop-shadow(0 18px 22px rgba(0, 0, 0, 0.55)) brightness(1.08);
+}
+
+/* ---------- Lieu ---------- */
+.tpl-prestige .pz-map {
+  margin: 1.6rem 0 0;
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--gold-line), 0 26px 40px -26px rgba(0, 0, 0, 0.8);
+}
+.tpl-prestige .pz-map iframe {
+  display: block;
+  width: 100%;
+  height: 270px;
+  border: 0;
+  filter: saturate(0.8);
+}
+
+/* ---------- Tenue : la palette en ballons ---------- */
+.tpl-prestige .section-dress .dresscode .intro {
+  margin: 0 auto;
+  max-width: 28rem;
+}
+.tpl-prestige .dresscode-label {
+  margin: 1.4rem 0 0.8rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .swatches {
+  display: flex;
+  justify-content: center;
+  gap: 0.7rem;
+  padding-bottom: 2.2rem;
+}
+.tpl-prestige .swatch {
+  position: relative;
+  width: 46px;
+  height: 56px;
+  border-radius: 50% 50% 48% 52% / 58% 58% 42% 42%;
+  box-shadow: inset -6px -8px 12px rgba(0, 0, 0, 0.35), inset 6px 6px 10px rgba(255, 255, 255, 0.25), 0 10px 16px -8px rgba(0, 0, 0, 0.6);
+  animation: pz-swatch-float 4s ease-in-out infinite alternate;
+}
+.tpl-prestige .swatch:nth-child(even) {
+  animation-delay: -2s;
+}
+/* Nœud et ficelle du ballon */
+.tpl-prestige .swatch::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 1px;
+  height: 30px;
+  background: linear-gradient(var(--gold), transparent);
+}
+@keyframes pz-swatch-float {
+  to {
+    transform: translateY(-8px) rotate(3deg);
+  }
+}
+.tpl-prestige .dresscode-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+.tpl-prestige .dresscode-photos-1 {
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
+}
+.tpl-prestige .dresscode-photo {
+  overflow: hidden;
+  border-radius: 16px;
+  box-shadow: 0 0 0 1px var(--gold-line);
+}
+.tpl-prestige .dresscode-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- Cadeaux ---------- */
+.tpl-prestige .pz-gift {
+  padding: 2.2rem 1.4rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+.tpl-prestige .gift-details {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 1px dashed var(--gold-line);
+  font-size: 0.9rem;
+  color: var(--gold);
+}
+
+/* ---------- Réponse ---------- */
+.tpl-prestige .pz-rsvp-sec .pz-inner {
+  max-width: 480px;
+}
+.tpl-prestige .rsvp-preview-note {
+  margin: 0 auto 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .rsvp-form,
+.tpl-prestige .rsvp-done {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-top: 1.2rem;
+  padding: 2rem 1.4rem;
+  text-align: left;
+  border-radius: 22px;
+  background: linear-gradient(160deg, rgba(21, 41, 122, 0.7), rgba(8, 16, 52, 0.85));
+  box-shadow: inset 0 0 0 1px var(--gold-line), 0 30px 50px -30px rgba(0, 0, 0, 0.85);
+}
+.tpl-prestige .rsvp-done {
+  text-align: center;
+  align-items: center;
+}
+.tpl-prestige .rsvp-done p {
+  margin: 0;
+}
+.tpl-prestige .rsvp-done-title {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 2rem;
+  line-height: 1.2;
+  color: var(--gold);
+}
+.tpl-prestige .rsvp-for {
+  margin: 0;
+  text-align: center;
+}
+.tpl-prestige .rsvp-choice {
+  display: grid;
+  gap: 0.6rem;
+}
+.tpl-prestige .choice {
+  padding: 0.9rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.tpl-prestige .choice:hover {
+  border-color: var(--gold);
+  background: rgba(230, 195, 114, 0.08);
+}
+.tpl-prestige .choice.is-active {
+  border-color: transparent;
+  background: var(--gold-img) center / 280px auto;
+  color: var(--night);
+  font-weight: 600;
+  box-shadow: 0 0 22px rgba(230, 195, 114, 0.35);
+}
+.tpl-prestige .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .field select,
+.tpl-prestige .field textarea {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--gold-line);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  font: inherit;
+  font-size: 0.95rem;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tpl-prestige .field select option {
+  color: #111;
+}
+.tpl-prestige .field select:focus,
+.tpl-prestige .field textarea:focus {
+  outline: none;
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(230, 195, 114, 0.18);
+}
+.tpl-prestige .rsvp-form .btn {
+  margin-top: 0;
+}
+.tpl-prestige .form-error {
+  margin: 0;
+  color: #ffb4a8;
+}
+.tpl-prestige .rsvp-deadline,
+.tpl-prestige .rsvp-closed {
+  margin: 0;
+  text-align: center;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .ticket-inline {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 1.5rem 1.1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.3rem;
+  overflow-wrap: anywhere;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px dashed var(--gold-line);
+}
+.tpl-prestige .ticket-inline > * {
+  max-width: 100%;
+}
+.tpl-prestige .ticket-inline .btn {
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.45;
+  overflow-wrap: normal;
+}
+.tpl-prestige .ticket-inline-kicker {
+  margin: 0;
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .ticket-inline-qr {
+  width: 180px;
+  height: 180px;
+  margin: 0.5rem 0 0.2rem;
+  padding: 8px;
+  border-radius: 12px;
+  background: #fff;
+}
+.tpl-prestige .ticket-inline-code {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .ticket-inline-name {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.7rem;
+  line-height: 1.2;
+  color: var(--gold);
+}
+.tpl-prestige .ticket-inline-seats {
+  margin: 0;
+}
+.tpl-prestige .ticket-inline-table {
+  display: grid;
+  gap: 0.1rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 1.1rem;
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+  font-weight: 600;
+  color: var(--gold);
+}
+.tpl-prestige .ticket-inline-table span {
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .ticket-inline-note {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ivory-soft);
+}
+
+/* ---------- Fin : médaillon aux ballons ---------- */
+.tpl-prestige .pz-closing {
+  padding-bottom: 0;
+}
+.tpl-prestige .pz-closing .pz-inner {
+  padding-bottom: 3.6rem;
+}
+.tpl-prestige .pz-medallion {
+  position: relative;
+  display: grid;
+  align-items: center;
+  width: min(90vw, 420px);
+  aspect-ratio: 1;
+  margin: 0 auto;
+  background: none;
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, 0.55));
+}
+.tpl-prestige .pz-medallion::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  padding: 2px;
+  background: var(--gold-img) center / 320px auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.tpl-prestige .pz-medallion-text {
+  width: 66%;
+  margin-left: 5%;
+  text-align: center;
+  text-wrap: balance;
+}
+.tpl-prestige .pz-closing-text {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 5vw, 1.5rem);
+  line-height: 1.3;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-closing-name {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: clamp(1.9rem, 9vw, 2.6rem);
+  line-height: 1;
+}
+.tpl-prestige .pz-closing-date {
+  margin: 0.5rem 0 0;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.28em;
+  color: var(--gold);
+}
+.tpl-prestige .pz-balloons-rise {
+  left: 2%;
+  bottom: 8%;
+  width: min(28vw, 170px);
+  opacity: 0.9;
+  animation: pz-rise 8s ease-in-out infinite;
+}
+@keyframes pz-rise {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-40px) rotate(3deg);
+  }
+}
+@media (max-width: 600px) {
+  .tpl-prestige .pz-balloons-rise {
+    display: none;
+  }
+}
+.tpl-prestige .pz-made-with {
+  position: relative;
+  z-index: 2;
+  margin: 0 -1.3rem;
+  padding: 1rem;
+  background: #03071a;
+  color: var(--ivory-soft);
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.tpl-prestige .pz-made-with strong {
+  color: var(--gold);
+}
+
+/* ---------- Musique ---------- */
+.tpl-prestige .music-btn {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--gold-img) center / 140px auto;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.tpl-prestige .music-btn span {
+  width: 3px;
+  height: 6px;
+  background: var(--night);
+}
+.tpl-prestige .music-btn.is-playing span {
+  animation: pz-eq 0.9s ease-in-out infinite;
+}
+.tpl-prestige .music-btn.is-playing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.tpl-prestige .music-btn.is-playing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes pz-eq {
+  50% {
+    height: 18px;
+  }
+}
+
+/* ---------- Apparitions ---------- */
+.tpl-prestige .reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tpl-prestige .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 420px) {
+  .tpl-prestige .pz-sec {
+    padding: 4.2rem 1.05rem;
+  }
+  .tpl-prestige .pz-closing {
+    padding-bottom: 0;
+  }
+  .tpl-prestige .pz-made-with {
+    margin: 0 -1.05rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-prestige *,
+  .tpl-prestige *::before,
+  .tpl-prestige *::after {
+    animation: none !important;
+    transition-duration: 0.01s !important;
+  }
+  .tpl-prestige .pz-flame {
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+/* ---------- L'âge en chiffres romains dans l'anneau (taille selon la longueur : XXX, XXXVIII…) ---------- */
+.tpl-prestige .pz-ring-roman {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 9%;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: min(26vw, 6.4rem, calc(19rem / var(--len, 3)));
+  line-height: 1;
+  letter-spacing: 0.02em;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.45));
+}
+html[data-invite-open] .tpl-prestige .pz-ring-roman {
+  animation: pz-roman-in 1.4s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.5s both;
+}
+@keyframes pz-roman-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+    filter: blur(6px);
+  }
+}
+
+/* ---------- Plus de ballons : la palette de la tenue en pastilles rondes ---------- */
+.tpl-prestige .swatches {
+  gap: 0;
+  padding-bottom: 0;
+}
+.tpl-prestige .swatch {
+  width: 50px;
+  height: 50px;
+  margin: 0 -5px;
+  border-radius: 50%;
+  border: 3px solid var(--night);
+  box-shadow: 0 0 0 1.5px var(--gold), 0 8px 14px -6px rgba(0, 0, 0, 0.6);
+  animation: none;
+}
+.tpl-prestige .swatch::after {
+  content: none;
+}
+
+/* ---------- Fin : l'anneau doré couronné, le mot de la fin dedans ---------- */
+.tpl-prestige .pz-medallion {
+  width: min(86vw, 380px);
+  background: none;
+  filter: drop-shadow(0 26px 36px rgba(0, 0, 0, 0.55));
+}
+.tpl-prestige .pz-medallion::before {
+  content: '';
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 35%, #183ea4, #061443 75%);
+}
+.tpl-prestige .pz-medallion::after {
+  content: none;
+}
+.tpl-prestige .pz-medallion-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.tpl-prestige .pz-medallion-text {
+  position: relative;
+  width: 66%;
+  margin: 0 auto;
+  padding-top: 8%;
+}
+
+/* ---------- Le grand jour (v2) : gâteau dans un halo doré, bloc date de carton d'invitation, lieu ---------- */
+.tpl-prestige .pz-cake-stage {
+  position: relative;
+  padding-top: 1rem;
+}
+/* Halo de lumière dorée derrière le gâteau, qui respire doucement */
+.tpl-prestige .pz-halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: min(92vw, 420px);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, rgba(255, 214, 130, 0.28) 0%, rgba(230, 195, 114, 0.12) 35%, transparent 65%),
+    repeating-conic-gradient(from 0deg, rgba(230, 195, 114, 0.1) 0 3deg, transparent 3deg 15deg);
+  -webkit-mask: radial-gradient(circle, #000 25%, transparent 68%);
+  mask: radial-gradient(circle, #000 25%, transparent 68%);
+  animation: pz-halo-turn 60s linear infinite, pz-halo-breathe 5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pz-halo-turn {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes pz-halo-breathe {
+  50% {
+    scale: 1.08;
+  }
+}
+.tpl-prestige .pz-cake-stage .pz-cake {
+  position: relative;
+  width: min(66vw, 290px);
+  margin: 0 auto;
+}
+/* Socle : un reflet doré sous le gâteau */
+.tpl-prestige .pz-cake-stage .pz-cake::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: -14px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(230, 195, 114, 0.35), transparent 70%);
+  filter: blur(4px);
+}
+.tpl-prestige .reveal.pz-cake-stage .pz-cake {
+  transform: translateY(26px) scale(0.9);
+  transition: transform 1.3s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+.tpl-prestige .reveal.is-visible.pz-cake-stage .pz-cake {
+  transform: none;
+}
+.tpl-prestige .pz-details {
+  margin-top: 2.4rem;
+}
+.tpl-prestige .pz-details .pz-kicker {
+  margin-bottom: 1.1rem;
+}
+/* Bloc date : jour | quantième en grand + mois | heure, entre deux filets dorés */
+.tpl-prestige .pz-dateblock {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 440px;
+  margin: 0 auto;
+}
+.tpl-prestige .pz-dateblock-side {
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--gold-line);
+  border-bottom: 1px solid var(--gold-line);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-dateblock-main {
+  display: grid;
+  justify-items: center;
+  gap: 0.2rem;
+}
+.tpl-prestige .pz-dateblock-day {
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: clamp(4rem, 19vw, 5.4rem);
+  line-height: 0.9;
+}
+.tpl-prestige .pz-dateblock-month {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--gold);
+  white-space: nowrap;
+}
+/* Lieu : encart en verre sombre, épingle dorée */
+.tpl-prestige .pz-place {
+  position: relative;
+  max-width: 420px;
+  margin: 2rem auto 0;
+  padding: 1.6rem 1.2rem 1.3rem;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: inset 0 0 0 1px var(--gold-line), 0 24px 40px -30px rgba(0, 0, 0, 0.8);
+}
+.tpl-prestige .pz-place-pin {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: var(--gold-img) center / 140px auto;
+  color: var(--night);
+  box-shadow: 0 8px 16px -6px rgba(0, 0, 0, 0.6);
+}
+.tpl-prestige .pz-place .pz-venue {
+  margin-top: 0.4rem;
+}
+.tpl-prestige .pz-day .pz-intro {
+  margin-top: 1.8rem;
+}
+@media (max-width: 380px) {
+  .tpl-prestige .pz-dateblock {
+    gap: 0.5rem;
+  }
+  .tpl-prestige .pz-dateblock-side {
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+  }
+}
+
+/* =====================================================================
+   Accueil (v3) : couverture de magazine de soirée
+   ===================================================================== */
+.tpl-prestige .pz-cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--night);
+}
+.tpl-prestige .pz-cover-blur {
+  display: none;
+}
+/* La « page » de la couverture : plein écran sur téléphone, magazine posé au centre sur grand écran */
+.tpl-prestige .pz-cover-page {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  container-type: inline-size;
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 45%, rgba(50, 90, 220, 0.5), transparent 70%),
+    linear-gradient(170deg, var(--navy-2), var(--night));
+}
+.tpl-prestige .pz-cover-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+html[data-invite-open] .tpl-prestige .pz-cover-img {
+  animation: pz-cover-zoom 10s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+}
+@keyframes pz-cover-zoom {
+  from {
+    transform: scale(1.14);
+  }
+}
+/* Voile : sombre en haut (titre), bleu nuit en bas (grands titres) */
+.tpl-prestige .pz-cover-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(5, 11, 38, 0.82) 0%, rgba(5, 11, 38, 0.35) 22%, transparent 38%),
+    linear-gradient(0deg, rgba(5, 11, 38, 0.95) 0%, rgba(5, 11, 38, 0.75) 22%, transparent 50%);
+  pointer-events: none;
+}
+.tpl-prestige .pz-cover-top {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  top: 0;
+  padding: 3.6rem 5cqw 0;
+}
+.tpl-prestige .pz-cover-meta {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--gold-line);
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+/* Titre du magazine : le prénom en capitales géantes, la taille suit sa longueur */
+.tpl-prestige .pz-cover-mast {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: min(calc(150cqw / var(--len, 6)), 27cqw);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.55));
+}
+.tpl-prestige .pz-cover-mast span {
+  display: inline-block;
+}
+html:not([data-invite-open]) .tpl-prestige .pz-cover-mast span {
+  opacity: 0;
+}
+html[data-invite-open] .tpl-prestige .pz-cover-mast span {
+  animation: pz-letter-up 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+  animation-delay: calc(0.25s + var(--k) * 0.07s);
+}
+@keyframes pz-letter-up {
+  from {
+    opacity: 0;
+    transform: translateY(45%) scaleY(1.2);
+    filter: blur(4px);
+  }
+}
+.tpl-prestige .pz-cover-rule {
+  display: block;
+  height: 1px;
+  margin-top: 0.5rem;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+/* Bas de couverture : l'âge en chiffres romains géants, les grands titres, le code-barres */
+.tpl-prestige .pz-cover-bottom {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: end;
+  column-gap: 4cqw;
+  row-gap: 0.6rem;
+  padding: 0 5cqw 5.4rem;
+  text-align: left;
+}
+.tpl-prestige .pz-cover-roman {
+  grid-row: 1 / span 2;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: min(calc(70cqw / max(var(--rlen, 3), 2)), 30cqw);
+  line-height: 0.78;
+  letter-spacing: -0.03em;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
+}
+.tpl-prestige .pz-cover-lines {
+  display: grid;
+  gap: 0.15rem;
+  padding-left: 4cqw;
+  border-left: 1px solid var(--gold-line);
+}
+.tpl-prestige .pz-cover-headline {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: clamp(1.3rem, 6cqw, 2rem);
+  line-height: 1.1;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-cover-line {
+  margin: 0;
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .pz-barcode {
+  justify-self: end;
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+}
+.tpl-prestige .pz-barcode i {
+  display: block;
+  width: 86px;
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--ivory) 0 2px,
+    transparent 2px 4px,
+    var(--ivory) 4px 5px,
+    transparent 5px 8px,
+    var(--ivory) 8px 11px,
+    transparent 11px 12px,
+    var(--ivory) 12px 13px,
+    transparent 13px 16px
+  );
+  opacity: 0.9;
+}
+.tpl-prestige .pz-barcode small {
+  font-size: 0.5rem;
+  letter-spacing: 0.32em;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .pz-cover-scroll {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: 0.9rem;
+  margin: 0;
+  translate: -50% 0;
+}
+.tpl-prestige .pz-cover-scroll i {
+  height: 22px;
+}
+/* Sans photo : la couverture reste en bleu nuit, paillettes et grands chiffres dorés */
+.tpl-prestige .pz-cover:not(.has-photo) .pz-cover-veil {
+  background: radial-gradient(ellipse 120% 80% at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.45));
+}
+/* Grand écran : le magazine posé au centre, la même photo floutée autour */
+@media (min-aspect-ratio: 4 / 5) {
+  .tpl-prestige .pz-cover-blur {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    object-fit: cover;
+    filter: blur(30px) brightness(0.45);
+  }
+  .tpl-prestige .pz-cover-page {
+    width: min(calc(92svh * 0.74), 92vw);
+    height: 92svh;
+    min-height: 0;
+    border-radius: 6px;
+    box-shadow: 0 0 0 1px var(--gold-line), 0 50px 90px -40px rgba(0, 0, 0, 0.9);
+  }
+  .tpl-prestige .pz-cover-scroll {
+    bottom: 0.4rem;
+  }
+}
+/* Ajustements : le titre tient dans la largeur ; les grands titres sur toute la largeur, l'âge et le code-barres dessous */
+.tpl-prestige .pz-cover-mast {
+  font-size: min(calc(124cqw / var(--len, 6)), 24cqw);
+}
+.tpl-prestige .pz-cover-bottom {
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'lines lines'
+    'roman barcode';
+  row-gap: 1rem;
+}
+.tpl-prestige .pz-cover-lines {
+  grid-area: lines;
+}
+.tpl-prestige .pz-cover-roman {
+  grid-area: roman;
+  grid-row: auto;
+}
+.tpl-prestige .pz-barcode {
+  grid-area: barcode;
+  align-self: end;
+}
+/* L'âge en chiffres, en grand, avec « ans » à côté */
+.tpl-prestige .pz-cover-age {
+  grid-area: roman;
+  display: flex;
+  align-items: flex-end;
+  gap: 2cqw;
+}
+.tpl-prestige .pz-cover-age-num {
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: 30cqw;
+  line-height: 0.78;
+  letter-spacing: -0.04em;
+  filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.6));
+}
+.tpl-prestige .pz-cover-age-unit {
+  margin-bottom: 0.4cqw;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 8cqw;
+  line-height: 1;
+  color: var(--gold);
+}
+
+/* =====================================================================
+   Accueil (v4) : pass VIP suspendu à un cordon doré, sous les projecteurs
+   ===================================================================== */
+.tpl-prestige .pz-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100svh;
+  padding: 0 1rem 5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 55%, rgba(50, 90, 220, 0.45), transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, transparent 50%, rgba(0, 0, 0, 0.55)),
+    linear-gradient(180deg, #071338, var(--night));
+}
+/* Faisceaux de projecteurs qui balaient la scène */
+.tpl-prestige .pz-beam {
+  position: absolute;
+  z-index: 0;
+  top: -12%;
+  width: max(46vw, 260px);
+  height: 130%;
+  background: linear-gradient(180deg, rgba(255, 232, 175, 0.16), rgba(255, 232, 175, 0.035) 55%, transparent 80%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  filter: blur(7px);
+  mix-blend-mode: screen;
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+.tpl-prestige .pz-beam-1 {
+  left: -14%;
+  animation: pz-sweep 9s ease-in-out infinite alternate;
+}
+.tpl-prestige .pz-beam-2 {
+  left: 50%;
+  margin-left: calc(max(46vw, 260px) / -2);
+  opacity: 0.7;
+  animation: pz-sweep 11s ease-in-out -4s infinite alternate;
+}
+.tpl-prestige .pz-beam-3 {
+  right: -14%;
+  animation: pz-sweep 10s ease-in-out -7s infinite alternate-reverse;
+}
+@keyframes pz-sweep {
+  from {
+    rotate: -16deg;
+  }
+  to {
+    rotate: 16deg;
+  }
+}
+/* Le pass et son cordon : il tombe d'en haut à l'ouverture, puis se balance doucement */
+.tpl-prestige .pz-pass-wrap {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+}
+html:not([data-invite-open]) .tpl-prestige .pz-pass-wrap {
+  translate: 0 -110%;
+}
+html[data-invite-open] .tpl-prestige .pz-pass-wrap {
+  animation:
+    pz-drop 1.3s cubic-bezier(0.2, 0.9, 0.3, 1.15) 0.2s both,
+    pz-swing 5s ease-in-out 1.5s infinite alternate;
+}
+@keyframes pz-drop {
+  from {
+    translate: 0 -110%;
+  }
+}
+@keyframes pz-swing {
+  from {
+    rotate: -2.5deg;
+  }
+  to {
+    rotate: 2.5deg;
+  }
+}
+.tpl-prestige .pz-lanyard {
+  position: relative;
+  width: 24px;
+  height: clamp(70px, 15svh, 150px);
+  background:
+    repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0 2px, transparent 2px 7px),
+    var(--gold-img) center / 120px auto;
+  box-shadow: inset 3px 0 0 rgba(255, 255, 255, 0.18), inset -3px 0 0 rgba(0, 0, 0, 0.25);
+}
+/* Attache métallique en bas du cordon */
+.tpl-prestige .pz-lanyard::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -14px;
+  width: 30px;
+  height: 22px;
+  translate: -50% 0;
+  border-radius: 6px 6px 10px 10px;
+  background: linear-gradient(180deg, #f4e3b0, #b98b2e);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.45);
+}
+.tpl-prestige .pz-pass {
+  position: relative;
+  width: min(78vw, 320px);
+  margin-top: 4px;
+  padding: 2.1rem 1.2rem 1.3rem;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse 90% 50% at 50% 0%, rgba(70, 110, 230, 0.35), transparent 70%),
+    linear-gradient(165deg, #14296f, #070f33);
+  box-shadow: 0 50px 70px -36px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+}
+/* Liseré doré du pass */
+.tpl-prestige .pz-pass::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  padding: 2px;
+  border-radius: inherit;
+  background: var(--gold-img) center / 300px auto;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.tpl-prestige .pz-pass-slot {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: 46px;
+  height: 9px;
+  translate: -50% 0;
+  border-radius: 9px;
+  background: #030716;
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.tpl-prestige .pz-pass-vip {
+  position: absolute;
+  right: 14px;
+  top: 10px;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--gold-img) center / 140px auto;
+  color: var(--night);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+}
+.tpl-prestige .pz-pass-photo {
+  position: relative;
+  aspect-ratio: 1 / 1.04;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 35%, #183ea4, #061443 75%);
+  box-shadow: 0 0 0 1px var(--gold-line);
+}
+.tpl-prestige .pz-pass-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tpl-prestige .pz-pass-initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: 7rem;
+  line-height: 1;
+}
+.tpl-prestige .pz-pass-name {
+  margin: 1rem 0 0;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: clamp(2rem, 10vw, 2.6rem);
+  line-height: 1.05;
+  overflow-wrap: anywhere;
+}
+.tpl-prestige .pz-pass-headline {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .pz-pass-info {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2rem 0.9rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px dashed var(--gold-line);
+  font-size: 0.64rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .pz-pass-info span + span::before {
+  content: '·';
+  margin-right: 0.9rem;
+  color: var(--gold-line);
+}
+/* Reflet holographique qui traverse le pass */
+.tpl-prestige .pz-pass-foil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgba(255, 240, 200, 0.2) 47%, rgba(170, 195, 255, 0.16) 53%, transparent 62%) -150% 0 / 260% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: pz-foil 5s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+@keyframes pz-foil {
+  0% {
+    background-position: -150% 0;
+  }
+  55%,
+  100% {
+    background-position: 250% 0;
+  }
+}
+.tpl-prestige .pz-stage-scroll {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 1.1rem;
+  margin: 0;
+  translate: -50% 0;
+}
+@media (min-width: 900px) {
+  .tpl-prestige .pz-pass {
+    width: 340px;
+  }
+  .tpl-prestige .pz-lanyard {
+    height: 18svh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-prestige .pz-pass-wrap {
+    translate: none !important;
+  }
+}
+
+/* =====================================================================
+   Photos (v2) : diaporama plein écran qui défile comme une vidéo
+   ===================================================================== */
+.tpl-prestige .pz-reel {
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  overflow: hidden;
+  background: #000;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-reel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.tpl-prestige .pz-reel-slide.is-on {
+  opacity: 1;
+  z-index: 1;
+}
+.tpl-prestige .pz-reel-blur {
+  display: none;
+}
+.tpl-prestige .pz-reel-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Mouvement de caméra : zoom arrière lent avec un léger travelling, sens alterné d'une photo à l'autre */
+.tpl-prestige .pz-reel.is-running .pz-reel-slide.is-on .pz-reel-img {
+  animation: pz-cam calc(var(--step) + 1.4s) linear both;
+}
+.tpl-prestige .pz-reel.is-running .pz-reel-slide.is-on.is-alt .pz-reel-img {
+  animation-name: pz-cam-alt;
+}
+@keyframes pz-cam {
+  from {
+    transform: scale(1.16) translate(-2%, 1.5%);
+  }
+  to {
+    transform: scale(1.02) translate(1.5%, -1%);
+  }
+}
+@keyframes pz-cam-alt {
+  from {
+    transform: scale(1.02) translate(1.5%, 0);
+  }
+  to {
+    transform: scale(1.15) translate(-1.5%, -2%);
+  }
+}
+/* Voile : lisibilité des barres en haut et de la légende en bas, liseré doré */
+.tpl-prestige .pz-reel-veil {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(3, 6, 20, 0.7) 0%, transparent 22%),
+    linear-gradient(0deg, rgba(3, 6, 20, 0.85) 0%, transparent 32%);
+  box-shadow: inset 0 0 0 1px rgba(230, 195, 114, 0.25);
+  pointer-events: none;
+}
+/* Barres de progression (une par photo) */
+.tpl-prestige .pz-reel-bars {
+  position: absolute;
+  z-index: 3;
+  left: 1rem;
+  right: 1rem;
+  top: 3.6rem;
+  display: flex;
+  gap: 5px;
+}
+.tpl-prestige .pz-reel-bars span {
+  flex: 1;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.25);
+}
+.tpl-prestige .pz-reel-bars i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--gold-img) center / 200px auto;
+}
+.tpl-prestige .pz-reel-bars span.is-done i {
+  width: 100%;
+}
+.tpl-prestige .pz-reel.is-running .pz-reel-bars span.is-on i {
+  animation: pz-bar var(--step) linear both;
+}
+@keyframes pz-bar {
+  to {
+    width: 100%;
+  }
+}
+.tpl-prestige .pz-reel-title {
+  position: absolute;
+  z-index: 3;
+  left: 1rem;
+  top: 4.4rem;
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-reel-caption {
+  position: absolute;
+  z-index: 3;
+  left: 1rem;
+  bottom: 2.6rem;
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: clamp(2.4rem, 12vw, 4rem);
+  line-height: 1;
+}
+.tpl-prestige .pz-reel-count {
+  position: absolute;
+  z-index: 3;
+  right: 1rem;
+  bottom: 2.9rem;
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--gold);
+}
+/* Zones invisibles pour avancer / reculer */
+.tpl-prestige .pz-reel-nav {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.tpl-prestige .pz-reel-prev {
+  left: 0;
+  cursor: w-resize;
+}
+.tpl-prestige .pz-reel-next {
+  right: 0;
+  cursor: e-resize;
+}
+/* Grand écran : la photo entière au centre, la même photo floutée autour */
+@media (min-aspect-ratio: 1 / 1) {
+  .tpl-prestige .pz-reel-blur {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    object-fit: cover;
+    filter: blur(30px) brightness(0.5);
+  }
+  .tpl-prestige .pz-reel-img {
+    object-fit: contain;
+  }
+  .tpl-prestige .pz-reel-bars {
+    left: 50%;
+    right: auto;
+    width: min(520px, 60vw);
+    translate: -50% 0;
+  }
+  .tpl-prestige .pz-reel-title {
+    left: 3rem;
+  }
+  .tpl-prestige .pz-reel-caption {
+    left: 3rem;
+    bottom: 3rem;
+  }
+  .tpl-prestige .pz-reel-count {
+    right: 3rem;
+    bottom: 3.4rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-prestige .pz-reel-img {
+    animation: none !important;
+  }
+}
+
+/* ---------- Pass VIP recto / verso : on le retourne au toucher ---------- */
+.tpl-prestige .pz-pass-wrap {
+  perspective: 1400px;
+}
+.tpl-prestige .pz-pass-card {
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+.tpl-prestige .pz-pass-card.can-flip {
+  cursor: pointer;
+}
+.tpl-prestige .pz-pass-card.is-flipped {
+  transform: rotateY(180deg);
+}
+.tpl-prestige .pz-pass-card > .pz-pass {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.tpl-prestige .pz-pass-back {
+  transform: rotateY(180deg);
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.45rem;
+  text-align: center;
+}
+.tpl-prestige .pz-pass-guest {
+  display: grid;
+  gap: 0.1rem;
+  margin-top: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+.tpl-prestige .pz-pass-guest span {
+  font-size: 0.56rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .pz-pass-guest strong {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 700;
+  font-size: 1.2rem;
+  line-height: 1.2;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-pass-hint {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.55rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+  animation: pz-pulse 2.6s ease-in-out infinite;
+}
+.tpl-prestige .pz-pass-kicker {
+  margin: 0.6rem 0 0.3rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.tpl-prestige .pz-pass-qr {
+  width: min(56vw, 200px);
+  height: auto;
+  aspect-ratio: 1;
+  padding: 10px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--gold-line);
+}
+.tpl-prestige .pz-pass-guestname {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display), serif;
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1.1;
+}
+.tpl-prestige .pz-pass-seats,
+.tpl-prestige .pz-pass-table {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ivory);
+}
+.tpl-prestige .pz-pass-table {
+  color: var(--gold);
+  font-weight: 600;
+}
+.tpl-prestige .pz-pass-lock {
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  color: var(--gold);
+  box-shadow: inset 0 0 0 1px var(--gold-line);
+}
+.tpl-prestige .pz-pass-confirm {
+  max-width: 15rem;
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--ivory-soft);
+}
+.tpl-prestige .pz-pass-back .pz-btn {
+  margin-top: 0.6rem;
+}
+
+/* ---------- Confettis quand l'invité répond « oui » ---------- */
+.tpl-prestige .pz-celebrate {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tpl-prestige .pz-confetti.is-fire {
+  top: 42%;
+}
+.tpl-prestige .pz-confetti.is-fire i {
+  animation: pz-burst var(--dur) cubic-bezier(0.15, 0.7, 0.35, 1) var(--delay) forwards;
+}
+
+/* ---------- Jour J : gâteau aux bougies allumées, « C'est aujourd'hui », confettis en boucle ---------- */
+.tpl-prestige .pz-today {
+  position: relative;
+  padding-top: 0.5rem;
+}
+.tpl-prestige .pz-today-cake {
+  width: min(48vw, 200px);
+  margin: 0 auto;
+}
+.tpl-prestige .pz-today .pz-done {
+  margin: 0.8rem 0 0;
+  font-size: clamp(2.4rem, 11vw, 3.2rem);
+  font-weight: 900;
+  font-style: normal;
+}
+.tpl-prestige .pz-confetti.is-rain {
+  top: 20%;
+}
+.tpl-prestige .pz-confetti.is-rain i {
+  animation: pz-burst var(--dur) cubic-bezier(0.15, 0.7, 0.35, 1) var(--delay) infinite;
+}
+
+/* ---------- Sections claires (tenue, cadeaux) : ivoire, texte bleu nuit, or plus profond ---------- */
+.tpl-prestige .pz-light {
+  --gold-ink: #8f6b22;
+  color: var(--night);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255, 255, 255, 0.75), transparent 70%),
+    linear-gradient(180deg, #f8f2e4, #efe4cc);
+}
+.tpl-prestige .pz-light .pz-title {
+  color: var(--night);
+}
+.tpl-prestige .pz-light .pz-kicker,
+.tpl-prestige .pz-light .dresscode-label {
+  color: var(--gold-ink);
+}
+.tpl-prestige .pz-light .pz-intro,
+.tpl-prestige .pz-light .pz-muted,
+.tpl-prestige .pz-light .dresscode .intro {
+  color: var(--night);
+}
+.tpl-prestige .pz-light .swatch {
+  border-color: #f8f2e4;
+  box-shadow: 0 0 0 1.5px var(--gold-ink), 0 8px 14px -6px rgba(10, 20, 60, 0.35);
+}
+.tpl-prestige .pz-light .pz-gift {
+  background: rgba(10, 26, 79, 0.04);
+  box-shadow: inset 0 0 0 1px rgba(143, 107, 34, 0.45), 0 24px 40px -30px rgba(10, 20, 60, 0.4);
+}
+.tpl-prestige .pz-light .gift-details {
+  border-color: rgba(143, 107, 34, 0.5);
+  color: var(--gold-ink);
+}
+.tpl-prestige .pz-light .dresscode-photo {
+  box-shadow: 0 0 0 1px rgba(143, 107, 34, 0.45);
+}
+
+/* ---------- Le grand jour : le mot d'invitation un peu plus présent ---------- */
+.tpl-prestige .pz-intro-lead {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.55;
+}

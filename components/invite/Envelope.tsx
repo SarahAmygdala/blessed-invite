@@ -13,6 +13,8 @@ interface Props {
   onOpen: () => void;
   /** Décor autour de l'enveloppe (grand écran), propre à chaque modèle. Par défaut : roses et pétales (« Pétales ») */
   decoration?: React.ReactNode;
+  /** Consigne propre au modèle (ex. « Touchez la pastille… »). Par défaut : celle de l'enveloppe */
+  hint?: string;
 }
 
 /**
@@ -20,7 +22,7 @@ interface Props {
  * puis les quatre rabats s'ouvrent en 3D l'un après l'autre et l'invitation apparaît derrière.
  * Ce clic sert aussi à lancer la musique (les navigateurs bloquent le son avant un geste de l'utilisateur).
  */
-export default function Envelope({ recipient, onOpen, decoration }: Props) {
+export default function Envelope({ recipient, onOpen, decoration, hint }: Props) {
   const { t } = useInviteText();
   const [phase, setPhase] = useState<'closed' | 'opening' | 'gone'>('closed');
 
@@ -84,7 +86,7 @@ export default function Envelope({ recipient, onOpen, decoration }: Props) {
             <span className="envelope-kicker">{t.youreInvited}</span>
           )}
         </span>
-        <span className="envelope-hint">{t.envelopeHint}</span>
+        <span className="envelope-hint">{hint ?? t.envelopeHint}</span>
       </button>
     </div>
   );

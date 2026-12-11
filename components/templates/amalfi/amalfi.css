@@ -1,0 +1,1607 @@
+/* =====================================================================
+   Modèle « Amalfi » (anniversaire) : l'été italien, citrons à l'aquarelle, rayures jaunes et bleues,
+   bleu outremer et crème. Fraunces pour le prénom et les titres, Nunito pour le texte.
+   ===================================================================== */
+.tpl-amalfi {
+  --blue: #3c4db3;
+  --blue-deep: #2b3a92;
+  --blue-soft: rgba(60, 77, 179, 0.7);
+  --lemon: #f2d35a;
+  --lemon-deep: #e2b928;
+  --lemon-soft: #fbefb3;
+  --cream: #fffbea;
+  --cream-2: #fdf5d6;
+  --leaf: #5f8a37;
+  /* Noms attendus par les composants partagés */
+  --accent: var(--blue);
+  --accent-deep: var(--blue-deep);
+  --line: rgba(60, 77, 179, 0.28);
+  --bg: var(--cream);
+  --bg-tint: var(--cream-2);
+  --sec-bg: var(--cream);
+  --sec-ink: var(--blue-deep);
+  --sec-soft: var(--blue-soft);
+  --sec-accent: var(--blue);
+  --sec-line: rgba(60, 77, 179, 0.28);
+  --font-display: 'Fraunces';
+  --font-sans: 'Nunito';
+  --font-serif: 'Nunito';
+  --font-script: 'Fraunces';
+  --wavy: 38px 26px 34px 24px / 26px 36px 24px 34px;
+
+  background: var(--cream);
+  color: var(--blue-deep);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center;
+  overflow-x: hidden;
+}
+.tpl-amalfi .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tpl-amalfi .am-inner {
+  position: relative;
+  z-index: 1;
+  width: min(100% - 2.6rem, 560px);
+  margin: 0 auto;
+}
+.tpl-amalfi .am-inner-wide {
+  width: min(100% - 2.6rem, 1100px);
+}
+.tpl-amalfi .am-sec {
+  position: relative;
+  padding: 4.5rem 0;
+  background: var(--cream);
+}
+.tpl-amalfi .am-cream {
+  background: var(--cream-2);
+}
+.tpl-amalfi .am-yellow {
+  background: #fff url('/templates/amalfi/stripes-yellow.webp') center top / 600px auto repeat;
+}
+.tpl-amalfi .am-stripes-blue {
+  background: #fff url('/templates/amalfi/stripes-blue.webp') center / 520px auto repeat;
+}
+
+/* ---------- Titres ---------- */
+.tpl-amalfi .am-title {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(2.1rem, 9vw, 2.8rem);
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+  color: var(--blue);
+}
+.tpl-amalfi .am-title-light {
+  color: var(--cream);
+}
+.tpl-amalfi .am-kicker {
+  margin: 0 0 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lemon-deep);
+}
+.tpl-amalfi .am-squiggle {
+  display: block;
+  width: 96px;
+  height: 14px;
+  margin: 0.7rem auto 1.4rem;
+  overflow: visible;
+}
+.tpl-amalfi .am-squiggle path {
+  fill: none;
+  stroke: var(--lemon-deep);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 160;
+  stroke-dashoffset: 160;
+  transition: stroke-dashoffset 1.4s ease 0.2s;
+}
+.tpl-amalfi .is-visible .am-squiggle path,
+.tpl-amalfi .am-squiggle.is-drawn path {
+  stroke-dashoffset: 0;
+}
+.tpl-amalfi .am-intro {
+  margin: 0 auto 1rem;
+  max-width: 30rem;
+  font-size: 1.02rem;
+}
+.tpl-amalfi .am-muted {
+  margin: 0.2rem 0;
+  color: var(--blue-soft);
+}
+.tpl-amalfi .am-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.4rem;
+  padding: 0.85rem 1.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--cream);
+  font: 700 0.78rem/1 var(--font-sans), sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -12px rgba(43, 58, 146, 0.7);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.tpl-amalfi .am-btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.tpl-amalfi .am-btn-lemon {
+  background: var(--lemon);
+  color: var(--blue-deep);
+  box-shadow: 0 10px 22px -12px rgba(180, 140, 20, 0.8);
+}
+
+/* =====================================================================
+   Enveloppe : deux portes du faire-part (le cadre ondulé) qui s'ouvrent ; les citrons comme cachet
+   ===================================================================== */
+.tpl-amalfi .envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #fff url('/templates/amalfi/stripes-yellow.webp') center / 600px auto repeat;
+  perspective: 1600px;
+}
+.tpl-amalfi .envelope-screen.is-opening {
+  animation: am-fade-out 0.6s ease 1.5s forwards;
+}
+.tpl-amalfi .envelope-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+.tpl-amalfi .am-env-lemon {
+  position: absolute;
+  width: min(34vw, 190px);
+  filter: drop-shadow(0 10px 12px rgba(120, 90, 0, 0.25));
+}
+.tpl-amalfi .am-env-lemon-1 {
+  top: -2%;
+  right: -6%;
+  transform: rotate(-20deg);
+  animation: am-sway 5s ease-in-out infinite;
+}
+.tpl-amalfi .am-env-lemon-2 {
+  bottom: -3%;
+  left: -7%;
+  transform: rotate(160deg);
+  animation: am-sway 6s ease-in-out -2s infinite;
+}
+.tpl-amalfi .is-opening .am-env-lemon {
+  transition: transform 1s ease, opacity 0.8s ease;
+  opacity: 0;
+}
+.tpl-amalfi .is-opening .am-env-lemon-1 {
+  transform: translate(40%, -40%) rotate(10deg);
+}
+.tpl-amalfi .is-opening .am-env-lemon-2 {
+  transform: translate(-40%, 40%) rotate(190deg);
+}
+.tpl-amalfi .envelope {
+  position: relative;
+  display: block;
+  width: min(90vw, calc(92dvh * 564 / 1002));
+  aspect-ratio: 564 / 1002;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  filter: drop-shadow(0 30px 40px rgba(110, 85, 0, 0.3));
+  animation: am-env-in 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+@keyframes am-env-in {
+  from {
+    transform: translateY(30px) rotate(-3deg) scale(0.94);
+    opacity: 0;
+  }
+}
+.tpl-amalfi .envelope-art {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+}
+.tpl-amalfi .envelope-flap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: url('/templates/amalfi/frame.webp') 0 0 / 200% 100% no-repeat;
+  transition: transform 1.2s cubic-bezier(0.6, 0, 0.3, 1) 0.35s;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.tpl-amalfi .flap-top,
+.tpl-amalfi .flap-bottom {
+  display: none;
+}
+.tpl-amalfi .flap-left {
+  left: 0;
+  transform-origin: 0 50%;
+  border-radius: 6px 0 0 6px;
+}
+.tpl-amalfi .flap-right {
+  right: 0;
+  background-position: 100% 0;
+  transform-origin: 100% 50%;
+  border-radius: 0 6px 6px 0;
+}
+.tpl-amalfi .is-opening .flap-left {
+  transform: rotateY(-105deg);
+}
+.tpl-amalfi .is-opening .flap-right {
+  transform: rotateY(105deg);
+}
+/* Le cachet : une tranche de citron sur la jointure */
+.tpl-amalfi .envelope-seal {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  z-index: 2;
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background:
+    repeating-conic-gradient(from 0deg, transparent 0 11deg, rgba(255, 255, 255, 0.85) 11deg 13deg, transparent 13deg 30deg),
+    radial-gradient(circle, #fff6c2 0 18%, #f6d851 19% 66%, #fff8d6 67% 74%, #efc430 75% 100%);
+  box-shadow: 0 8px 18px -6px rgba(130, 95, 0, 0.55), inset 0 0 0 3px #f3cf3f;
+  animation: am-seal 3s ease-in-out infinite;
+}
+@keyframes am-seal {
+  50% {
+    transform: translate(-50%, -50%) rotate(14deg) scale(1.05);
+  }
+}
+.tpl-amalfi .is-opening .envelope-seal {
+  animation: am-seal-out 0.7s cubic-bezier(0.5, 0, 0.7, 0.4) forwards;
+}
+@keyframes am-seal-out {
+  to {
+    transform: translate(-50%, 120%) rotate(200deg) scale(0.6);
+    opacity: 0;
+  }
+}
+.tpl-amalfi .envelope-text {
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  top: 30%;
+  z-index: 2;
+  display: grid;
+  gap: 0.3rem;
+}
+.tpl-amalfi .envelope-kicker {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lemon-deep);
+}
+.tpl-amalfi .envelope-recipient {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: clamp(1.8rem, 8vw, 2.4rem);
+  line-height: 1.12;
+  color: var(--blue);
+}
+.tpl-amalfi .envelope-hint {
+  position: absolute;
+  left: 50%;
+  top: 77%;
+  z-index: 2;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--blue-soft);
+  animation: am-pulse 2.4s ease-in-out infinite;
+}
+.tpl-amalfi .is-opening .envelope-text,
+.tpl-amalfi .is-opening .envelope-hint {
+  opacity: 0;
+  transition: opacity 0.3s;
+  animation: none;
+}
+.tpl-amalfi .is-opening .envelope {
+  cursor: default;
+}
+@keyframes am-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+@keyframes am-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+@keyframes am-sway {
+  50% {
+    translate: 0 8px;
+    rotate: 5deg;
+  }
+}
+
+/* =====================================================================
+   Accueil façon magazine de la Riviera : photo au double filet bleu, prénom en grande serif,
+   date entre deux filets. Sobre et lumineux.
+   ===================================================================== */
+.tpl-amalfi .am-hero {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 2rem;
+  min-height: 100svh;
+  padding: 4.4rem 1.4rem 1.8rem;
+  overflow: hidden;
+  background: radial-gradient(ellipse 80% 60% at 50% 30%, #fffdf3, var(--cream) 70%);
+}
+:root:not([data-invite-open]) .tpl-amalfi .am-frame-wrap,
+:root:not([data-invite-open]) .tpl-amalfi .am-frame img {
+  animation-play-state: paused;
+}
+.tpl-amalfi .am-frame-wrap {
+  position: relative;
+  width: min(72vw, 320px, calc((100svh - 22rem) * 0.8));
+  min-width: 200px;
+  animation: am-frame-in 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both;
+}
+@keyframes am-frame-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.tpl-amalfi .am-frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--cream-2);
+  box-shadow:
+    0 0 0 9px var(--cream),
+    0 0 0 10px var(--blue),
+    0 0 0 14px var(--cream),
+    0 0 0 15px rgba(60, 77, 179, 0.45),
+    0 40px 50px -34px rgba(43, 58, 146, 0.45);
+}
+.tpl-amalfi .am-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: am-zoom-out 3s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+@keyframes am-zoom-out {
+  from {
+    transform: scale(1.12);
+  }
+}
+.tpl-amalfi .am-frame-empty {
+  display: block;
+  height: 100%;
+  background: url('/templates/amalfi/stripes-blue.webp') center / 260px auto;
+  opacity: 0.5;
+}
+/* Texte */
+.tpl-amalfi .am-hero-text {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 26rem);
+  gap: 0.15rem;
+}
+.tpl-amalfi .am-hero-kicker {
+  margin: 0;
+  max-width: 18rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--blue-soft);
+}
+.tpl-amalfi .am-hero-name {
+  margin: 0.5rem 0 0;
+  font-family: var(--font-display), serif;
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-size: clamp(3.2rem, 16vw, 5rem);
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  color: var(--blue);
+  overflow-wrap: anywhere;
+}
+.tpl-amalfi .am-hero-headline {
+  margin: 0.6rem 0 0;
+  max-width: 20rem;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.1rem, 4.8vw, 1.35rem);
+  line-height: 1.35;
+  color: var(--blue-deep);
+}
+.tpl-amalfi .am-hero-date {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 22rem);
+  margin: 1.4rem 0 0;
+  font-family: var(--font-display), serif;
+  font-size: 0.98rem;
+  letter-spacing: 0.04em;
+  color: var(--blue-deep);
+}
+.tpl-amalfi .am-hero-date::before,
+.tpl-amalfi .am-hero-date::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--lemon-deep);
+}
+.tpl-amalfi .am-hero-date span {
+  white-space: nowrap;
+}
+.tpl-amalfi .am-hero-date span::first-letter {
+  text-transform: uppercase;
+}
+.tpl-amalfi .am-hero-when {
+  margin: 0.4rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--blue-soft);
+}
+.tpl-amalfi .am-in {
+  animation: am-rise 0.9s cubic-bezier(0.2, 0.8, 0.3, 1) calc(0.9s + var(--i, 0) * 0.16s) both;
+}
+:root:not([data-invite-open]) .tpl-amalfi .am-in {
+  animation-play-state: paused;
+}
+@keyframes am-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+.tpl-amalfi .am-scroll {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--blue);
+  text-decoration: none;
+}
+.tpl-amalfi .am-scroll i {
+  width: 2px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--blue);
+  animation: am-drop 1.8s ease-in-out infinite;
+  transform-origin: top;
+}
+@keyframes am-drop {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1) translateY(10px);
+    opacity: 0;
+  }
+}
+@media (min-width: 900px) {
+  .tpl-amalfi .am-hero {
+    grid-template-columns: auto minmax(0, 420px);
+    justify-content: center;
+    align-items: center;
+    column-gap: 5rem;
+  }
+  .tpl-amalfi .am-frame-wrap {
+    width: min(380px, calc((100svh - 10rem) * 0.8));
+  }
+  .tpl-amalfi .am-scroll {
+    grid-column: 1 / -1;
+  }
+}
+
+/* =====================================================================
+   Bandeau bleu : date, mot d'accueil, calendrier du mois
+   ===================================================================== */
+.tpl-amalfi .am-blue {
+  position: relative;
+  padding: 4.5rem 0;
+  background: var(--blue);
+  color: var(--cream);
+}
+.tpl-amalfi .am-blue .am-intro {
+  margin-top: 1.2rem;
+  color: rgba(255, 251, 234, 0.92);
+}
+.tpl-amalfi .am-fullnames {
+  margin: 0.6rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--lemon);
+}
+.tpl-amalfi .am-cal-wrap {
+  position: relative;
+  margin-top: 3.8rem;
+}
+.tpl-amalfi .am-cal-glass {
+  position: absolute;
+  right: 2%;
+  top: -2.7rem;
+  width: 54px;
+  transform: rotate(10deg);
+  filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.25));
+  animation: am-sway 5s ease-in-out infinite;
+}
+.tpl-amalfi .am-cal-month {
+  margin: 0 0 1.2rem;
+  font-family: var(--font-display), serif;
+  font-size: clamp(2.2rem, 10vw, 3rem);
+  font-weight: 500;
+  line-height: 1;
+  text-transform: capitalize;
+  color: var(--cream);
+}
+.tpl-amalfi .am-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.35rem 0.2rem;
+  max-width: 330px;
+  margin: 0 auto;
+}
+.tpl-amalfi .am-cal-wd {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--lemon);
+}
+.tpl-amalfi .am-cal-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: 0.92rem;
+  color: rgba(255, 251, 234, 0.9);
+}
+.tpl-amalfi .am-cal-day b {
+  position: relative;
+  font-weight: 600;
+}
+.tpl-amalfi .am-cal-day.is-day b {
+  font-weight: 800;
+  color: var(--blue-deep);
+}
+.tpl-amalfi .am-heart {
+  position: absolute;
+  inset: -22% -24% -18%;
+  width: 148%;
+  height: 140%;
+  overflow: visible;
+}
+.tpl-amalfi .am-heart path {
+  fill: var(--lemon);
+  fill-opacity: 0;
+  stroke: var(--lemon);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  stroke-dasharray: 150;
+  stroke-dashoffset: 150;
+  transition: stroke-dashoffset 1.3s ease 0.5s, fill-opacity 0.6s ease 1.6s;
+}
+.tpl-amalfi .is-visible .am-heart path {
+  stroke-dashoffset: 0;
+  fill-opacity: 1;
+}
+.tpl-amalfi .is-visible .am-heart {
+  animation: am-beat 1.6s ease-in-out 2.3s infinite;
+}
+@keyframes am-beat {
+  15% {
+    transform: scale(1.1);
+  }
+  30% {
+    transform: scale(1);
+  }
+}
+.tpl-amalfi .am-cal-when {
+  margin: 1.4rem 0 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--lemon-soft);
+}
+.tpl-amalfi .am-cal-when::first-letter {
+  text-transform: uppercase;
+}
+.tpl-amalfi .am-quote {
+  margin-top: 2.4rem;
+  color: var(--cream);
+}
+.tpl-amalfi .am-blue .quote,
+.tpl-amalfi .am-blue .quote * {
+  color: var(--cream);
+}
+
+/* =====================================================================
+   Programme : un fil bleu ondulé relie les étapes, alternées gauche / droite
+   ===================================================================== */
+.tpl-amalfi .am-timeline {
+  position: relative;
+  display: grid;
+  gap: 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.tpl-amalfi .am-timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 1rem;
+  bottom: 1rem;
+  width: 16px;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='40' viewBox='0 0 16 40'%3E%3Cpath d='M8 0c7 5 7 15 0 20S1 35 8 40' fill='none' stroke='%233c4db3' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center top / 16px 40px repeat-y;
+  opacity: 0.55;
+}
+.tpl-amalfi .am-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2.4rem;
+}
+.tpl-amalfi .am-step-icon {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--lemon-soft);
+  color: var(--blue);
+  box-shadow: inset 0 0 0 2px var(--lemon);
+  transition: transform 0.4s;
+}
+.tpl-amalfi .am-step-icon i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--lemon-deep);
+}
+.tpl-amalfi .am-step:hover .am-step-icon {
+  transform: rotate(-10deg) scale(1.06);
+}
+.tpl-amalfi .am-step-text {
+  display: grid;
+  justify-items: start;
+  text-align: left;
+}
+.tpl-amalfi .am-step.is-right .am-step-icon {
+  order: 2;
+  justify-self: start;
+}
+.tpl-amalfi .am-step.is-right .am-step-text {
+  justify-items: end;
+  text-align: right;
+}
+.tpl-amalfi .am-step-time {
+  font-family: var(--font-display), serif;
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--blue);
+}
+.tpl-amalfi .am-step-title {
+  margin-top: 0.3rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.tpl-amalfi .am-step-place,
+.tpl-amalfi .am-step-desc {
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: var(--blue-soft);
+}
+
+/* =====================================================================
+   Photos : pile de cartes postales (timbre citron, cachet de la poste) sur les rayures bleues
+   ===================================================================== */
+.tpl-amalfi .am-title-pill {
+  display: inline-block;
+  padding: 0.25rem 1.4rem 0.4rem;
+  border-radius: 999px;
+  background: var(--cream);
+  box-shadow: 0 0 0 2.5px var(--blue);
+}
+.tpl-amalfi .am-postcards {
+  margin-top: 2.2rem;
+}
+.tpl-amalfi .am-stack {
+  position: relative;
+  width: min(80vw, 340px);
+  aspect-ratio: 3 / 4.2;
+  margin: 0 auto 2rem;
+  cursor: pointer;
+  touch-action: pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+.tpl-amalfi .am-postcard {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 11px 11px 74px;
+  border-radius: 4px;
+  background: #fffdf4;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04), 0 22px 34px -18px rgba(20, 30, 90, 0.6);
+  transition: transform 0.45s cubic-bezier(0.3, 0.7, 0.3, 1), opacity 0.45s ease;
+}
+.tpl-amalfi .am-pos-0 {
+  z-index: 4;
+  transform: rotate(-2deg);
+}
+.tpl-amalfi .am-pos-1 {
+  z-index: 3;
+  transform: translate(14px, 6px) rotate(5deg);
+}
+.tpl-amalfi .am-pos-2 {
+  z-index: 2;
+  transform: translate(-14px, 10px) rotate(-7deg);
+}
+.tpl-amalfi .am-pos-3 {
+  z-index: 1;
+  transform: translate(0, 12px) rotate(2deg) scale(0.96);
+  opacity: 0;
+}
+.tpl-amalfi .am-postcard.is-next {
+  transform: translate(-120%, 30px) rotate(-22deg);
+  opacity: 0;
+}
+.tpl-amalfi .am-postcard.is-prev {
+  animation: am-card-back 0.42s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+@keyframes am-card-back {
+  from {
+    transform: translate(120%, 30px) rotate(22deg);
+    opacity: 0;
+  }
+}
+.tpl-amalfi .am-postcard-photo {
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--cream-2);
+}
+.tpl-amalfi .am-postcard-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Timbre dentelé avec les citrons */
+.tpl-amalfi .am-stamp {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  width: 54px;
+  height: 64px;
+  padding: 6px;
+  background: #fffdf4;
+  -webkit-mask: radial-gradient(circle 3.5px at 50% 50%, transparent 96%, #000) -4px -4px / 8px 8px, linear-gradient(#000 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+  mask: radial-gradient(circle 3.5px at 50% 50%, transparent 96%, #000) -4px -4px / 8px 8px, linear-gradient(#000 0 0) 4px 4px / calc(100% - 8px) calc(100% - 8px) no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+}
+.tpl-amalfi .am-stamp-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 3px;
+  background: var(--blue);
+  box-sizing: border-box;
+  border-radius: 1px;
+}
+/* Cachet de la poste à l'encre bleue */
+.tpl-amalfi .am-postmark {
+  position: absolute;
+  bottom: 14px;
+  right: 50px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 2px solid rgba(43, 58, 146, 0.75);
+  box-shadow: inset 0 0 0 4px transparent, inset 0 0 0 5.5px rgba(43, 58, 146, 0.5);
+  transform: rotate(-14deg);
+  font-size: 0.58rem;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: rgba(43, 58, 146, 0.85);
+  mix-blend-mode: multiply;
+  background: rgba(255, 253, 244, 0.35);
+}
+.tpl-amalfi .am-postmark::after {
+  content: '';
+  position: absolute;
+  right: 100%;
+  top: 50%;
+  width: 46px;
+  height: 18px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(180deg, rgba(43, 58, 146, 0.65) 0 2px, transparent 2px 6px);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='18'%3E%3Cpath d='M0 3c6-4 10 4 16 0s10 4 16 0 9 4 14 0M0 9c6-4 10 4 16 0s10 4 16 0 9 4 14 0M0 15c6-4 10 4 16 0s10 4 16 0 9 4 14 0' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='46' height='18'%3E%3Cpath d='M0 3c6-4 10 4 16 0s10 4 16 0 9 4 14 0M0 9c6-4 10 4 16 0s10 4 16 0 9 4 14 0M0 15c6-4 10 4 16 0s10 4 16 0 9 4 14 0' fill='none' stroke='%23000' stroke-width='2'/%3E%3C/svg%3E");
+  background: rgba(43, 58, 146, 0.65);
+}
+.tpl-amalfi .am-postcard-caption {
+  position: absolute;
+  left: 16px;
+  right: 160px;
+  bottom: 14px;
+  display: grid;
+  justify-items: start;
+  text-align: left;
+}
+.tpl-amalfi .am-postcard-sender {
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  color: var(--blue);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tpl-amalfi .am-postcard-count {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--lemon-deep);
+}
+.tpl-amalfi .am-carousel-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+.tpl-amalfi .am-arrow {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lemon);
+  color: var(--blue-deep);
+  cursor: pointer;
+  box-shadow: 0 8px 16px -8px rgba(43, 58, 146, 0.7), 0 0 0 3px var(--cream);
+  transition: transform 0.25s;
+}
+.tpl-amalfi .am-arrow:hover {
+  transform: scale(1.08);
+}
+.tpl-amalfi .am-arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.tpl-amalfi .am-dots {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cream);
+}
+.tpl-amalfi .am-dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(60, 77, 179, 0.3);
+  transition: width 0.3s, background 0.3s;
+}
+.tpl-amalfi .am-dots i.is-on {
+  width: 22px;
+  border-radius: 6px;
+  background: var(--blue);
+}
+
+/* =====================================================================
+   Lieu, tenue, famille, histoire
+   ===================================================================== */
+.tpl-amalfi .am-venue {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--blue);
+}
+.tpl-amalfi .am-map {
+  margin-top: 1.6rem;
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--wavy);
+  box-shadow: 0 0 0 2.5px var(--blue), 0 0 0 9px var(--cream), 0 0 0 11px var(--lemon);
+}
+.tpl-amalfi .am-map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+
+/* =====================================================================
+   Cartes ondulées (cadeaux, réponse) avec des citrons aux coins
+   ===================================================================== */
+.tpl-amalfi .am-wavy {
+  position: relative;
+  padding: 2.8rem 1.6rem 2.4rem;
+  background: var(--cream);
+  border: 2.5px solid var(--blue);
+  border-radius: var(--wavy);
+  box-shadow: 0 0 0 8px var(--cream), 0 30px 40px -26px rgba(43, 58, 146, 0.6);
+}
+.tpl-amalfi .am-corner {
+  position: absolute;
+  z-index: 2;
+  width: 118px;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 8px rgba(120, 90, 0, 0.2));
+}
+.tpl-amalfi .am-corner-tl {
+  left: -38px;
+  top: -44px;
+  transform: rotate(-30deg);
+}
+.tpl-amalfi .am-corner-br {
+  right: -38px;
+  bottom: -40px;
+  transform: rotate(150deg);
+}
+.tpl-amalfi .am-corner-tr {
+  right: -34px;
+  top: -46px;
+  transform: rotate(16deg);
+}
+.tpl-amalfi .is-visible .am-corner {
+  animation: am-sway 6s ease-in-out infinite;
+}
+.tpl-amalfi .am-gift .gift-details {
+  border-color: var(--line);
+}
+
+/* ---------- Réponse ---------- */
+.tpl-amalfi .am-rsvp-sec .am-inner {
+  width: min(100% - 2.2rem, 560px);
+}
+
+
+/* =====================================================================
+   Compte à rebours : tranches de citron
+   ===================================================================== */
+.tpl-amalfi .am-countdown-sec {
+  background: var(--cream-2);
+}
+.tpl-amalfi .am-cd {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.tpl-amalfi .am-cd-unit {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+}
+.tpl-amalfi .am-cd-slice {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: 88px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(from 0deg, transparent 0 13deg, rgba(255, 255, 255, 0.9) 13deg 15deg, transparent 15deg 36deg),
+    radial-gradient(circle, #fffbe0 0 22%, #f7dd6a 23% 70%, #fffbe0 71% 78%, #ecc232 79% 100%);
+  box-shadow: 0 10px 18px -10px rgba(130, 95, 0, 0.6);
+}
+.tpl-amalfi .am-cd-unit:nth-child(1) .am-cd-slice {
+  animation: am-spin 40s linear infinite;
+}
+.tpl-amalfi .am-cd-num {
+  display: grid;
+  place-items: center;
+  width: 64%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(255, 251, 234, 0.92);
+  font-family: var(--font-display), serif;
+  font-size: clamp(1.3rem, 6vw, 1.8rem);
+  font-weight: 600;
+  line-height: 1;
+  color: var(--blue);
+  font-variant-numeric: tabular-nums;
+}
+.tpl-amalfi .am-cd-unit:nth-child(1) .am-cd-num {
+  animation: am-spin 40s linear reverse infinite;
+}
+@keyframes am-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+.tpl-amalfi .am-cd-label {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--blue-soft);
+}
+.tpl-amalfi .am-today {
+  display: grid;
+  justify-items: center;
+}
+.tpl-amalfi .am-today-glass {
+  width: 110px;
+  animation: am-cheers 1.6s ease-in-out infinite;
+}
+@keyframes am-cheers {
+  50% {
+    rotate: -10deg;
+    translate: 0 -6px;
+  }
+}
+.tpl-amalfi .am-today-text {
+  margin: 0.8rem 0 0;
+  font-family: var(--font-display), serif;
+  font-size: clamp(2rem, 9vw, 2.6rem);
+  font-weight: 600;
+  color: var(--blue);
+}
+
+/* =====================================================================
+   Fin : bleu outremer, le cocktail
+   ===================================================================== */
+.tpl-amalfi .am-closing {
+  position: relative;
+  padding: 4.5rem 0 2rem;
+  background: var(--blue);
+  color: var(--cream);
+}
+.tpl-amalfi .am-closing-glass {
+  width: 96px;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.3));
+  animation: am-cheers 3s ease-in-out infinite;
+}
+.tpl-amalfi .am-closing-text {
+  margin: 1.4rem auto 0.6rem;
+  max-width: 24rem;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+}
+.tpl-amalfi .am-closing-name {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 2.6rem;
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--lemon);
+}
+.tpl-amalfi .am-closing-date {
+  margin: 0.4rem 0 0;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: rgba(255, 251, 234, 0.75);
+}
+.tpl-amalfi .am-made-with {
+  margin: 3rem 0 0;
+  font-size: 0.72rem;
+  color: rgba(255, 251, 234, 0.6);
+}
+
+/* =====================================================================
+   Composants partagés : apparitions, boutons, formulaire, billet, palette, famille, histoire, citation
+   ===================================================================== */
+.tpl-amalfi .reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.tpl-amalfi .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+.tpl-amalfi .see-more .reveal {
+  opacity: 1;
+  transform: none;
+}
+.tpl-amalfi .music-btn {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  padding-bottom: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--lemon);
+  box-shadow: 0 6px 16px rgba(43, 58, 146, 0.35);
+  cursor: pointer;
+}
+.tpl-amalfi .music-btn span {
+  width: 3px;
+  height: 6px;
+  background: var(--blue-deep);
+}
+.tpl-amalfi .music-btn.is-playing span {
+  animation: am-eq 0.9s ease-in-out infinite;
+}
+.tpl-amalfi .music-btn.is-playing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.tpl-amalfi .music-btn.is-playing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes am-eq {
+  50% {
+    height: 18px;
+  }
+}
+.tpl-amalfi .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 1.4rem;
+  padding: 0.95rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--blue);
+  color: var(--cream) !important;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 10px 22px -12px rgba(43, 58, 146, 0.7);
+  transition: transform 0.25s;
+}
+.tpl-amalfi .btn:hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.tpl-amalfi .btn-outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--blue);
+  color: var(--blue) !important;
+}
+.tpl-amalfi .btn-link {
+  background: none;
+  box-shadow: none;
+  color: var(--blue-soft) !important;
+  text-decoration: underline;
+  letter-spacing: 0.08em;
+  margin-top: 0.4rem;
+}
+.tpl-amalfi .btn:disabled {
+  opacity: 0.6;
+}
+.tpl-amalfi .contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.tpl-amalfi .quote {
+  max-width: 28rem;
+  margin: 0 auto;
+}
+.tpl-amalfi .quote-mark {
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 4rem;
+  line-height: 0.6;
+  height: 1.8rem;
+  color: var(--lemon);
+}
+.tpl-amalfi .quote blockquote {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  line-height: 1.5;
+}
+.tpl-amalfi .quote figcaption {
+  margin-top: 0.6rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lemon);
+}
+.tpl-amalfi .family {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.tpl-amalfi .family-1 {
+  grid-template-columns: minmax(0, 300px);
+  justify-content: center;
+}
+.tpl-amalfi .family-item {
+  padding: 1.3rem 0.9rem;
+  border-radius: var(--wavy);
+  background: var(--cream-2);
+  box-shadow: inset 0 0 0 2px var(--lemon);
+}
+.tpl-amalfi .family-role {
+  margin: 0 0 0.4rem;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--lemon-deep);
+}
+.tpl-amalfi .family-names {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.15rem;
+  color: var(--blue);
+}
+.tpl-amalfi .story {
+  text-align: left;
+  border-left: 2px dashed rgba(60, 77, 179, 0.35);
+  padding-left: 1.3rem;
+}
+.tpl-amalfi .story-item {
+  position: relative;
+  padding: 0 0 1.2rem;
+}
+.tpl-amalfi .story-item::before {
+  content: '';
+  position: absolute;
+  left: calc(-1.3rem - 8px);
+  top: 0.35rem;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff8d6 0 30%, var(--lemon) 32%);
+  box-shadow: 0 0 0 2px var(--cream-2);
+}
+.tpl-amalfi .story-item h3 {
+  margin: 0 0 0.2rem;
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: 1.3rem;
+  color: var(--blue);
+}
+.tpl-amalfi .story-item p {
+  margin: 0;
+}
+.tpl-amalfi .see-more-body {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tpl-amalfi .see-more.is-collapsed .see-more-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--cream-2) 88%);
+}
+.tpl-amalfi .see-more-btn {
+  margin-top: 0.6rem;
+  padding: 0.55rem 1.2rem;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--blue);
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.tpl-amalfi .section-dress .dresscode .intro {
+  margin: 0 auto;
+  max-width: 28rem;
+}
+.tpl-amalfi .dresscode-label {
+  margin: 1.4rem 0 0.9rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--lemon-deep);
+}
+.tpl-amalfi .swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.tpl-amalfi .swatch {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--cream);
+  box-shadow: 0 0 0 2px var(--blue), 0 8px 14px -8px rgba(43, 58, 146, 0.5);
+  animation: am-pop 0.6s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+@keyframes am-pop {
+  from {
+    transform: scale(0);
+  }
+}
+.tpl-amalfi .dresscode-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+.tpl-amalfi .dresscode-photos-1 {
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
+}
+.tpl-amalfi .dresscode-photo {
+  overflow: hidden;
+  border-radius: 999px 999px 18px 18px;
+  box-shadow: 0 0 0 2.5px var(--blue);
+}
+.tpl-amalfi .dresscode-photo img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  display: block;
+}
+.tpl-amalfi .gift-details {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 999px;
+  border: 2px dashed var(--lemon);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--blue);
+}
+/* Formulaire de réponse : dans la carte ondulée */
+.tpl-amalfi .rsvp-preview-note {
+  margin: 0 auto 1rem;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--blue-soft);
+}
+.tpl-amalfi .rsvp-form,
+.tpl-amalfi .rsvp-done {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-top: 1rem;
+  text-align: left;
+}
+.tpl-amalfi .rsvp-done {
+  text-align: center;
+  align-items: center;
+}
+.tpl-amalfi .rsvp-done p {
+  margin: 0;
+}
+.tpl-amalfi .rsvp-done-title {
+  font-family: var(--font-display), serif;
+  font-weight: 500;
+  font-size: 1.9rem;
+  line-height: 1.2;
+  color: var(--blue);
+}
+.tpl-amalfi .rsvp-for {
+  margin: 0;
+  text-align: center;
+}
+.tpl-amalfi .rsvp-choice {
+  display: grid;
+  gap: 0.6rem;
+}
+.tpl-amalfi .choice {
+  padding: 0.9rem;
+  border: 2px solid rgba(60, 77, 179, 0.3);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue-deep);
+  font: inherit;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.tpl-amalfi .choice:hover {
+  border-color: var(--blue);
+}
+.tpl-amalfi .choice.is-active {
+  border-color: var(--lemon-deep);
+  background: var(--lemon);
+  font-weight: 700;
+}
+.tpl-amalfi .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blue-soft);
+}
+.tpl-amalfi .field select,
+.tpl-amalfi .field textarea {
+  padding: 0.8rem 1rem;
+  border: 0;
+  border-radius: 16px;
+  background: var(--lemon-soft);
+  color: var(--blue-deep);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+.tpl-amalfi .field select:focus,
+.tpl-amalfi .field textarea:focus {
+  outline: none;
+  box-shadow: 0 0 0 2.5px var(--blue);
+}
+.tpl-amalfi .rsvp-form .btn {
+  align-self: center;
+  margin-top: 0.2rem;
+}
+.tpl-amalfi .form-error {
+  margin: 0;
+  color: #c0392b;
+}
+.tpl-amalfi .rsvp-deadline,
+.tpl-amalfi .rsvp-closed {
+  margin: 0;
+  text-align: center;
+  font-size: 0.86rem;
+  font-style: italic;
+  color: var(--blue-soft);
+}
+.tpl-amalfi .ticket-inline {
+  box-sizing: border-box;
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 1.5rem 1.1rem;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.3rem;
+  overflow-wrap: anywhere;
+  border-radius: 20px;
+  background: var(--cream-2);
+  border: 2px dashed var(--lemon-deep);
+}
+.tpl-amalfi .ticket-inline > * {
+  max-width: 100%;
+}
+.tpl-amalfi .ticket-inline .btn {
+  box-sizing: border-box;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.45;
+}
+.tpl-amalfi .ticket-inline-kicker {
+  margin: 0;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--lemon-deep);
+}
+.tpl-amalfi .ticket-inline-qr {
+  width: 180px;
+  height: 180px;
+  margin: 0.5rem 0 0.2rem;
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--blue);
+}
+.tpl-amalfi .ticket-inline-code {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.3em;
+  color: var(--blue-soft);
+}
+.tpl-amalfi .ticket-inline-name {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.4rem;
+  color: var(--blue);
+}
+.tpl-amalfi .ticket-inline-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.82rem;
+  color: var(--blue-soft);
+}
+@media (max-width: 420px) {
+  .tpl-amalfi .am-wavy {
+    padding-inline: 1.2rem;
+  }
+}
+
+/* =====================================================================
+   Grands écrans : la mise en page s'élargit, le texte garde sa taille
+   ===================================================================== */
+@media (min-width: 900px) {
+  .tpl-amalfi .am-inner {
+    width: min(100% - 4rem, 760px);
+  }
+  .tpl-amalfi .am-cal-glass {
+    width: 64px;
+    right: 18%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tpl-amalfi *,
+  .tpl-amalfi *::before,
+  .tpl-amalfi *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

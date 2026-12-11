@@ -15,6 +15,7 @@ export const isLang = (v: unknown): v is Lang => v === 'fr' || v === 'mg' || v =
 
 const fr = {
   envelopeHint: 'Touchez l’enveloppe pour l’ouvrir',
+  peelHint: 'Touchez la pastille pour la décoller',
   envelopeOpen: 'Ouvrir l’invitation',
   invitationFor: 'Une invitation pour',
   youreInvited: 'Vous êtes invité(e)',
@@ -94,12 +95,22 @@ const fr = {
     open: 'Ouvrir / imprimer le billet',
     table: 'Votre table',
   },
+  /** Pass VIP (modèle « Prestige ») */
+  pass: {
+    access: 'Accès VIP',
+    flip: 'Touchez le pass pour le retourner',
+    confirmFirst: 'Confirmez votre présence pour activer votre accès.',
+    back: 'Retourner',
+  },
+  /** Modèle « Amalfi » */
+  dearGuests: 'Chers invités !',
 };
 
 export type InviteDict = typeof fr;
 
 const mg: InviteDict = {
   envelopeHint: 'Tsindrio ny valopy hanokafana azy',
+  peelHint: 'Tsindrio ny takelaka hanesorana azy',
   envelopeOpen: 'Hanokatra ny fanasana',
   invitationFor: 'Fanasana ho an’i',
   youreInvited: 'Asaina ianao',
@@ -179,10 +190,18 @@ const mg: InviteDict = {
     open: 'Hanokatra / hanonta ny tapakila',
     table: 'Latabatra',
   },
+  pass: {
+    access: 'Fidirana VIP',
+    flip: 'Tsindrio ny karatra hamadihana azy',
+    confirmFirst: 'Hamafiso ny fahatongavanao mba hampandehanana ny fidiranao.',
+    back: 'Hamadika',
+  },
+  dearGuests: 'Ry vahiny malala !',
 };
 
 const en: InviteDict = {
   envelopeHint: 'Tap the envelope to open it',
+  peelHint: 'Tap the sticker to peel it off',
   envelopeOpen: 'Open the invitation',
   invitationFor: 'An invitation for',
   youreInvited: 'You are invited',
@@ -261,6 +280,13 @@ const en: InviteDict = {
     open: 'Open / print the ticket',
     table: 'Your table',
   },
+  pass: {
+    access: 'VIP access',
+    flip: 'Tap the pass to flip it',
+    confirmFirst: 'Confirm your attendance to activate your access.',
+    back: 'Flip back',
+  },
+  dearGuests: 'Dear guests!',
 };
 
 const DICT: Record<Lang, InviteDict> = { fr, mg, en };
@@ -302,6 +328,12 @@ export function dateFormatter(lang: Lang) {
     },
     /** « 22.05.2027 » (format court des modèles) */
     dots: (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: TZ }).replace(/\//g, '.'),
+    /** Le mois de l'événement pour un calendrier : jour, mois (0-11), année, nom du mois */
+    calendar: (iso: string) => {
+      const d = parts(iso);
+      const monthName = lang === 'mg' ? MG_MONTHS[d.month] : new Date(iso).toLocaleDateString(loc, { month: 'long', timeZone: TZ });
+      return { ...d, monthName };
+    },
     /** « 14:00 » partout (24 h) */
     time: (iso: string) => new Date(iso).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit', timeZone: TZ }),
   };
