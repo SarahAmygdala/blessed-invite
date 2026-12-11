@@ -122,6 +122,16 @@ export const CATALOG: CatalogItem[] = [
     suggestedPlan: 'premium',
   },
   {
+    id: 'minuit-mariage',
+    template: 'minuit',
+    type: 'mariage',
+    name: 'Midnight',
+    description: 'Conte de fées en bleu nuit et cristal. Rideau de scène qui s’ouvre, horloge de minuit, poussière d’étoiles, programme en chapitres.',
+    palette: ['#0B1C44', '#9DB8E8', '#F1D9A8'],
+    demoPath: '/e/fanja-et-tojo?g=MINUIT2027',
+    suggestedPlan: 'premium',
+  },
+  {
     id: 'prestige-anniversaire',
     template: 'prestige',
     type: 'anniversaire',

@@ -16,6 +16,10 @@ export const isLang = (v: unknown): v is Lang => v === 'fr' || v === 'mg' || v =
 const fr = {
   envelopeHint: 'Touchez l’enveloppe pour l’ouvrir',
   peelHint: 'Touchez la pastille pour la décoller',
+  curtainHint: 'Touchez le rideau pour l’ouvrir',
+  onceUpon: 'Il était une fois',
+  chapter: 'Chapitre',
+  beforeMidnight: 'Avant que sonnent les douze coups',
   envelopeOpen: 'Ouvrir l’invitation',
   invitationFor: 'Une invitation pour',
   youreInvited: 'Vous êtes invité(e)',
@@ -111,6 +115,10 @@ export type InviteDict = typeof fr;
 const mg: InviteDict = {
   envelopeHint: 'Tsindrio ny valopy hanokafana azy',
   peelHint: 'Tsindrio ny takelaka hanesorana azy',
+  curtainHint: 'Tsindrio ny ridao hanokafana azy',
+  onceUpon: 'Indray mandeha tany ho any',
+  chapter: 'Toko',
+  beforeMidnight: 'Mialoha ny hanenon’ny famantaranandro',
   envelopeOpen: 'Hanokatra ny fanasana',
   invitationFor: 'Fanasana ho an’i',
   youreInvited: 'Asaina ianao',
@@ -202,6 +210,10 @@ const mg: InviteDict = {
 const en: InviteDict = {
   envelopeHint: 'Tap the envelope to open it',
   peelHint: 'Tap the sticker to peel it off',
+  curtainHint: 'Tap the curtain to open it',
+  onceUpon: 'Once upon a time',
+  chapter: 'Chapter',
+  beforeMidnight: 'Before the clock strikes twelve',
   envelopeOpen: 'Open the invitation',
   invitationFor: 'An invitation for',
   youreInvited: 'You are invited',

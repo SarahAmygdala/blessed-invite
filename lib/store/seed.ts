@@ -534,6 +534,51 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     },
   };
 
+  // Démo du modèle « Minuit » (mariage conte de fées, bleu nuit et cristal)
+  const minuit: EventRecord = {
+    id: 'evt-demo-minuit',
+    slug: 'fanja-et-tojo',
+    type: 'mariage',
+    template: 'minuit',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Fanja & Tojo',
+    clientToken: 'ESPACEMINUIT',
+    createdAt: now,
+    content: {
+      hosts: ['Fanja', 'Tojo'],
+      headline: 'Se disent oui',
+      date: '2027-10-16T16:00:00+03:00',
+      city: 'Antananarivo',
+      intro: 'Notre histoire a commencé comme un conte. Nous serions heureux que vous soyez à nos côtés pour en écrire le plus beau chapitre.',
+      quote: { text: 'L’amour est patient, il est plein de bonté.', author: '1 Corinthiens 13:4' },
+      family: [
+        { role: 'Parents de la mariée', names: 'M. et Mme Rakotomalala' },
+        { role: 'Parents du marié', names: 'M. et Mme Andriamanana' },
+      ],
+      story: [
+        { title: 'La rencontre', text: 'Un bal de fin d’année, une chaussure perdue dans l’escalier, et Tojo qui a passé la soirée à chercher à qui elle appartenait.' },
+        { title: 'La demande', text: 'Sous un ciel étoilé, à minuit pile, il a posé un genou à terre. Elle a dit oui avant la fin de sa phrase.' },
+      ],
+      program: [
+        { time: '14:00', title: 'Mairie', place: 'Hôtel de ville d’Analakely', icon: 'townhall' },
+        { time: '16:00', title: 'Bénédiction nuptiale', place: 'Cathédrale d’Andohalo', icon: 'church' },
+        { time: '18:30', title: 'Vin d’honneur', icon: 'champagne' },
+        { time: '20:00', title: 'Dîner de gala', icon: 'dinner' },
+        { time: '22:00', title: 'Ouverture du bal', icon: 'dance' },
+        { time: '00:00', title: 'Le gâteau des douze coups', icon: 'cake' },
+      ],
+      venue: { name: 'Domaine d’Ambohidratrimo', address: 'Route d’Ambohidratrimo, Antananarivo', mapQuery: 'Ambohidratrimo, Antananarivo, Madagascar' },
+      dressCode: { text: 'Tenue de bal : bleu nuit, bleu glacier, argent ou blanc', colors: ['#0B1C44', '#9DB8E8', '#C9CED8', '#F4F6FB'] },
+      gifts: { text: 'Votre présence est le plus merveilleux des cadeaux. Une urne sera à disposition pour ceux qui le souhaitent.' },
+      rsvpDeadline: '2027-09-15T23:59:00+03:00',
+      contacts: [{ name: 'Fanja', phone: '261340000012' }],
+      closing: 'Et ils vécurent heureux, entourés de ceux qu’ils aiment',
+    },
+  };
+
   const g = (id: string, token: string, name: string, maxSeats: number, extra: Partial<Guest> = {}): Guest => ({
     id,
     eventId: wedding.id,
@@ -581,6 +626,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
   guests.push({ ...g('gst-14', 'AMALFI2027', 'Famille Rabe', 2), eventId: amalfi.id });
   // Invité de démo du modèle « Éclat »
   guests.push({ ...g('gst-15', 'ECLAT2027', 'Famille Andria', 2), eventId: eclat.id });
+  // Invité de démo du modèle « Minuit »
+  guests.push({ ...g('gst-16', 'MINUIT2027', 'Famille Rakotomalala', 2), eventId: minuit.id });
 
   const sampleOrder: Order = {
     id: 'ord-demo-1',
@@ -607,5 +654,5 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     notes: 'Nous voudrions notre photo de fiançailles dans l’invitation.',
   };
 
-  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx, prestige, amalfi, eclat], guests, orders: [sampleOrder] };
+  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx, prestige, amalfi, eclat, minuit], guests, orders: [sampleOrder] };
 }

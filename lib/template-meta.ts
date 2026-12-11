@@ -40,4 +40,8 @@ export const TEMPLATE_META: Record<string, { name: string; description: string }
     name: 'Amalfi',
     description: 'L’été italien : citrons à l’aquarelle, rayures jaunes et bleues, bleu outremer. Anniversaire, garden-party.',
   },
+  minuit: {
+    name: 'Midnight',
+    description: 'Conte de fées : bleu nuit et cristal, rideau de scène, horloge de minuit, poussière d’étoiles. Mariage, fiançailles.',
+  },
 };

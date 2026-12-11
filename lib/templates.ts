@@ -9,6 +9,7 @@ import OnyxPage from '@/components/templates/onyx/OnyxPage';
 import PrestigePage from '@/components/templates/prestige/PrestigePage';
 import AmalfiPage from '@/components/templates/amalfi/AmalfiPage';
 import EclatPage from '@/components/templates/eclat/EclatPage';
+import MinuitPage from '@/components/templates/minuit/MinuitPage';
 import type { TemplateProps } from '@/components/templates/types';
 
 /**
@@ -28,6 +29,7 @@ const COMPONENTS: Record<string, ComponentType<TemplateProps>> = {
   prestige: PrestigePage,
   amalfi: AmalfiPage,
   eclat: EclatPage,
+  minuit: MinuitPage,
 };
 
 export function getTemplate(id: string) {
