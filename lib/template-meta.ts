@@ -1,8 +1,10 @@
 /** Nom et description des modèles (sans le code visuel : utilisable partout, y compris dans l'API). */
-export const TEMPLATE_META: Record<string, { name: string; description: string }> = {
+/** only : types d'événement autorisés pour ce modèle (absent = tous) */
+export const TEMPLATE_META: Record<string, { name: string; description: string; only?: string[] }> = {
   elegance: {
     name: 'Pétales',
-    description: 'Rouge profond, papier déchiré et roses. Mariage, fiançailles, anniversaire chic.',
+    description: 'Rouge profond, papier déchiré et roses. Mariage et fiançailles.',
+    only: ['mariage', 'fiancailles'],
   },
   hortensia: {
     name: 'Hortensia',
@@ -39,6 +41,14 @@ export const TEMPLATE_META: Record<string, { name: string; description: string }
   amalfi: {
     name: 'Amalfi',
     description: 'L’été italien : citrons à l’aquarelle, rayures jaunes et bleues, bleu outremer. Anniversaire, garden-party.',
+  },
+  velours: {
+    name: 'Velvet',
+    description: 'Bordeaux, crème et champagne : enveloppe à dentelle, papier déchiré, velours, cadre fleuri. Anniversaire, soirée.',
+  },
+  lanterne: {
+    name: 'Lanterns',
+    description: 'Lilas, violet et or : enveloppe au cachet de soleil, lanternes qui s’envolent dans le ciel du soir, lys dorés. Anniversaire.',
   },
   minuit: {
     name: 'Midnight',

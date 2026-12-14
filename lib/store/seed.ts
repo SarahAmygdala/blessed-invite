@@ -626,8 +626,85 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
   guests.push({ ...g('gst-14', 'AMALFI2027', 'Famille Rabe', 2), eventId: amalfi.id });
   // Invité de démo du modèle « Éclat »
   guests.push({ ...g('gst-15', 'ECLAT2027', 'Famille Andria', 2), eventId: eclat.id });
+  // Démo du modèle « Velours » (anniversaire bordeaux : enveloppe à dentelle, papier déchiré, velours et champagne)
+  const velours: EventRecord = {
+    id: 'evt-demo-velours',
+    slug: 'tsiky-anniversaire',
+    type: 'anniversaire',
+    template: 'velours',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Tsiky',
+    clientToken: 'ESPACEVELOURS',
+    createdAt: now,
+    content: {
+      hosts: ['Tsiky'],
+      headline: 'fête son anniversaire',
+      date: '2027-06-12T19:30:00+03:00',
+      city: 'Antananarivo',
+      intro: 'Une soirée de velours, quelques bulles et les personnes que j’aime : il ne manque plus que vous pour que la fête soit parfaite.',
+      quote: { text: 'Le bonheur est la seule chose qui se double si on le partage.', author: 'Albert Schweitzer' },
+      program: [
+        { time: '19:30', title: 'Accueil au champagne', icon: 'champagne' },
+        { time: '20:30', title: 'Dîner aux chandelles', icon: 'dinner' },
+        { time: '22:00', title: 'Gâteau et toast', icon: 'cake' },
+        { time: '22:30', title: 'Piste de danse', icon: 'dance' },
+      ],
+      venue: { name: 'Villa Pétale', address: 'Ivandry, Antananarivo', mapQuery: 'Ivandry, Antananarivo, Madagascar' },
+      dressCode: { text: 'Tenue de soirée : bordeaux, crème ou une touche d’or', colors: ['#5E1220', '#F1E6D3', '#C9A15B', '#1C0A0E'] },
+      gifts: { text: 'Votre présence est mon plus beau cadeau. Pour ceux qui le souhaitent, une urne sera à disposition.' },
+      gallery: ['/demo/photo-1.svg', '/demo/photo-2.svg', '/demo/photo-3.svg'],
+      rsvpDeadline: '2027-05-31T23:59:00+03:00',
+      contacts: [{ name: 'Tsiky', phone: '261340000014' }],
+      closing: 'Merci d’être là pour lever votre verre avec moi',
+    },
+  };
+
+  // Démo du modèle « Lanterne » (affiché « Lanterns ») : anniversaire lilas, violet et or, lanternes qui s'envolent
+  const lanterne: EventRecord = {
+    id: 'evt-demo-lanterne',
+    slug: 'mialy-anniversaire',
+    type: 'anniversaire',
+    template: 'lanterne',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Mialy',
+    clientToken: 'ESPACELANTERNE',
+    createdAt: now,
+    content: {
+      hosts: ['Mialy'],
+      headline: 'fête son anniversaire',
+      date: '2027-08-21T17:00:00+03:00',
+      city: 'Antananarivo',
+      intro: 'Au coucher du soleil, nous lâcherons des lanternes dans le ciel, chacune portant un vœu. J’aimerais que la vôtre s’envole avec les miennes.',
+      quote: { text: 'Tout ce qui brille dans le ciel a commencé par un souhait.', author: 'Proverbe' },
+      program: [
+        { time: '17:00', title: 'Accueil au jardin', icon: 'champagne' },
+        { time: '18:15', title: 'Lâcher de lanternes', place: 'Sur la pelouse, au coucher du soleil', icon: 'star' },
+        { time: '19:30', title: 'Dîner', icon: 'dinner' },
+        { time: '21:00', title: 'Gâteau et vœux', icon: 'cake' },
+        { time: '21:30', title: 'Soirée dansante', icon: 'dance' },
+      ],
+      venue: { name: 'Jardin des Lys', address: 'Ambohidahy, Antananarivo', mapQuery: 'Ambohidahy, Antananarivo, Madagascar' },
+      dressCode: { text: 'Lilas, violet, crème ou une touche d’or', colors: ['#3A2160', '#B9A0D8', '#F4EEFA', '#D9A94E'] },
+      gifts: { text: 'Votre présence est le plus beau des cadeaux. Une boîte à vœux vous attendra à l’entrée pour ceux qui le souhaitent.' },
+      gallery: ['/demo/photo-1.svg', '/demo/photo-2.svg', '/demo/photo-3.svg'],
+      rsvpDeadline: '2027-08-07T23:59:00+03:00',
+      contacts: [{ name: 'Mialy', phone: '261340000015' }],
+      closing: 'Viens faire un vœu avec moi sous les lanternes !',
+    },
+  };
+
   // Invité de démo du modèle « Minuit »
   guests.push({ ...g('gst-16', 'MINUIT2027', 'Famille Rakotomalala', 2), eventId: minuit.id });
+  // Invité de démo du modèle « Velours »
+  guests.push({ ...g('gst-17', 'VELOURS27', 'Famille Andrianjaka', 2), eventId: velours.id });
+  // Invité de démo du modèle « Lanterne »
+  guests.push({ ...g('gst-18', 'LANTERNE27', 'Famille Ravelo', 2), eventId: lanterne.id });
 
   const sampleOrder: Order = {
     id: 'ord-demo-1',
@@ -654,5 +731,5 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     notes: 'Nous voudrions notre photo de fiançailles dans l’invitation.',
   };
 
-  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx, prestige, amalfi, eclat, minuit], guests, orders: [sampleOrder] };
+  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx, prestige, amalfi, eclat, minuit, velours, lanterne], guests, orders: [sampleOrder] };
 }

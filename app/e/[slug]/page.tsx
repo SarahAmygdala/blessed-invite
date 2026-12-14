@@ -71,10 +71,11 @@ export default async function InvitationPage({ params, searchParams }: Props) {
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, zIndex: 100, background: '#2e2b26', color: '#fff', textAlign: 'center', fontSize: 13, padding: '6px', fontFamily: 'var(--font-sans)' }}>
           {unpaid !== null
             ? `Aperçu réservé à vous — le filigrane disparaît après le paiement complet (reste ${formatAr(unpaid)})`
-            : 'Aperçu réservé à vous — vos invités verront l’invitation après sa publication'}
+            : 'Aperçu réservé à vous — vos invités verront l’invitation sans filigrane après sa publication'}
         </div>
       )}
-      {unpaid !== null && <Watermark />}
+      {/* Tout aperçu (démo, brouillon) porte le filigrane ; une invitation publiée n'en a jamais */}
+      {!guest && (!!event.isDemo || draft) && <Watermark label={unpaid !== null ? 'APERÇU NON PAYÉ' : 'APERÇU'} />}
       {/* Sans lien personnel, la démo et l'aperçu du brouillon montrent un formulaire RSVP d'exemple */}
       {/* Sélecteur FR · MG · EN pour les invités */}
       <InviteLangProvider main={langs.main} offered={langs.offered} offset={draft}>

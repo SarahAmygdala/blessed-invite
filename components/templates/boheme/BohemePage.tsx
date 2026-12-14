@@ -298,7 +298,7 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
           <div className="b-inner b-split">
             <Reveal className="b-col b-col-head">
               <h2 className="b-title">{t.program}</h2>
-              <p className="b-sub">{t.programSub}</p>
+              <p className="b-sub">{t.programSub(c.hosts.length > 1)}</p>
             </Reveal>
             <Reveal className="b-col">
               <ol className={`b-program ${hasIcons ? 'has-icons' : ''}`}>

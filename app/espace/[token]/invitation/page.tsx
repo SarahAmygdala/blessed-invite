@@ -1,3 +1,4 @@
+import PageHelp from '../PageHelp';
 import { notFound } from 'next/navigation';
 import { getClientEvent } from '@/lib/espace';
 import { getPlan } from '@/lib/plans';
@@ -14,6 +15,16 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
   if (!event) return null;
 
   return (
+    <>
+    <PageHelp
+      id="invitation"
+      title="Modifier votre invitation"
+      steps={[
+        <span key="s1"><strong>Touchez une rubrique</strong> (Noms, Date, Lieu, Programme…) pour aller directement à ses champs.</span>,
+        <span key="s2"><strong>Modifiez</strong> : l’aperçu à droite se met à jour pour vous montrer le résultat.</span>,
+        <span key="s3"><strong>Enregistrez</strong> : vos invités voient les changements tout de suite, sur le même lien.</span>,
+      ]}
+    />
     <EditInvitation
       initial={contentToForm(event.content)}
       saveUrl={`/api/espace/${token}/content`}
@@ -24,5 +35,6 @@ export default async function InvitationPage({ params }: { params: Promise<{ tok
       eventType={event.type}
       helpLink={whatsappLink('Bonjour Blessed Invite, je souhaite modifier les prénoms ou le modèle de mon invitation.')}
     />
+    </>
   );
 }

@@ -386,7 +386,7 @@ export default function EclatPage({ event, plan, guest, preview = false }: Templ
         <section className="ec-sec ec-program-sec">
           <div className="ec-inner">
             <Reveal>
-              <p className="ec-kicker">{t.programSub}</p>
+              <p className="ec-kicker">{t.programSub(c.hosts.length > 1)}</p>
               <h2 className="ec-title">{t.theProgram}</h2>
               <span className="ec-rule" aria-hidden="true" />
             </Reveal>

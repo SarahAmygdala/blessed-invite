@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import { cookies } from 'next/headers';
 import { store } from '@/lib/store';
-import { ADMIN_COOKIE, adminCookieValue } from '@/lib/auth';
+import { ADMIN_COOKIE, appSecret, isAdminSession } from '@/lib/auth';
 import type { Account, EventRecord } from '@/lib/types';
 
 /**
@@ -12,7 +12,7 @@ export const CLIENT_COOKIE = 'bi_client';
 const SESSION_DAYS = 30;
 export const MIN_PASSWORD = 8;
 
-const secret = () => process.env.TICKET_SECRET || 'demo-secret-a-changer';
+const secret = appSecret;
 export const normEmail = (e: string) => e.trim().toLowerCase();
 
 // ---------- Mots de passe (scrypt, sel aléatoire) ----------
@@ -79,7 +79,7 @@ export async function currentAccount(): Promise<Account | null> {
 }
 
 export async function isAdmin(): Promise<boolean> {
-  return (await cookies()).get(ADMIN_COOKIE)?.value === (await adminCookieValue());
+  return isAdminSession((await cookies()).get(ADMIN_COOKIE)?.value);
 }
 
 // ---------- Accès à un espace client ----------

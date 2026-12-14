@@ -16,6 +16,7 @@ import './invites.css';
 import './changes.css';
 import './account.css';
 import './responsive.css';
+import './vivid.css';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Mon espace — Blessed Invite', robots: { index: false, follow: false } };
@@ -45,6 +46,7 @@ export default async function EspaceLayout({ children, params }: { children: Rea
     <EspaceShell
       token={token}
       title={eventTitle(event.content.hosts)}
+      eventType={event.type}
       subtitle={`${EVENT_TYPE_LABELS[event.type]} · Offre ${plan.name}`}
       date={formatLongDate(event.content.date)}
       days={days}

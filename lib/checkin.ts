@@ -13,7 +13,7 @@ export type CheckinResult =
  *  wrong_event → billet d'un autre événement · not_yes → présence non confirmée
  * Accepte le contenu du QR ("BI1.<code>.<signature>") ou le code tapé à la main.
  */
-export async function checkIn(raw: string, eventId: string | null): Promise<CheckinResult> {
+export async function checkIn(raw: string, eventId: string | null, opts: { dryRun?: boolean } = {}): Promise<CheckinResult> {
   const value = raw.trim();
   const token = value.startsWith('BI1.') ? readTicketPayload(value) : value.toUpperCase();
   if (!token) return { result: 'invalid' };
@@ -27,6 +27,8 @@ export async function checkIn(raw: string, eventId: string | null): Promise<Chec
   if (eventId && event.id !== eventId) return { result: 'wrong_event', guest: info };
   if (guest.status !== 'yes') return { result: 'not_yes', guest: info };
 
+  // Essai (démo) : rien n'est écrit
+  if (opts.dryRun) return guest.checkedInAt ? { result: 'already', guest: { ...info, at: formatTime(guest.checkedInAt) } } : { result: 'ok', guest: info };
   const ok = await store.checkInGuest(guest.id, new Date().toISOString());
   if (!ok) {
     const fresh = await store.getGuest(guest.id);

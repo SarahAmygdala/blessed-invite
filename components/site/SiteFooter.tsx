@@ -14,7 +14,7 @@ export default function SiteFooter() {
           <Link href="/modeles">Modèles</Link>
           <Link href="/offres">Offres & tarifs</Link>
           <Link href="/#comment-ca-marche">Comment ça marche</Link>
-          <Link href="/#faq">Questions fréquentes</Link>
+          <Link href="/offres#faq">Questions fréquentes</Link>
         </div>
         <div>
           <h4>Contact</h4>

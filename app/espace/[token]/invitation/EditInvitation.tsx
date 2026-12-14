@@ -10,6 +10,7 @@ import FocusImg from '@/components/invite/FocusImg';
 import '../espace.css';
 import '../espace-mobile.css';
 import './editor-icons.css';
+import './editor-plus.css';
 
 export type { InvitationForm };
 import type { EventType, InviteLang } from '@/lib/types';
@@ -90,6 +91,121 @@ const SECTIONS = [
   { id: 'langues', label: 'Langues' },
 ];
 
+/** Sommaire : les rubriques rangées en 4 parties */
+const GROUPS = [
+  { label: 'L’essentiel', ids: ['noms', 'date', 'lieu', 'message'] },
+  { label: 'Le jour J', ids: ['programme', 'rsvp', 'tenue', 'cadeaux'] },
+  { label: 'Vos textes', ids: ['histoire', 'familles', 'langues'] },
+  { label: 'Photos & ambiance', ids: ['photos', 'musique'] },
+];
+/** Champs de chaque rubrique (pour savoir lesquelles ont été modifiées) */
+const SECTION_KEYS: Record<string, (keyof InvitationForm)[]> = {
+  noms: ['hosts', 'hostsFull', 'headline'],
+  date: ['date', 'time'],
+  lieu: ['venueName', 'city', 'venueAddress'],
+  programme: ['program'],
+  rsvp: ['rsvpDeadline'],
+  message: ['intro', 'quoteText', 'quoteAuthor', 'closing'],
+  histoire: ['story'],
+  familles: ['family'],
+  photos: ['gallery', 'photoFocus'],
+  musique: ['musicUrl', 'musicTitle'],
+  tenue: ['dressCode', 'dressColors', 'dressPhotos'],
+  cadeaux: ['giftsText', 'giftsDetails'],
+  langues: ['langMain', 'langOffered', 'tr'],
+};
+/** Rubriques indispensables : elles comptent double dans la jauge */
+const ESSENTIAL = ['noms', 'date', 'lieu', 'programme', 'message', 'photos'];
+/** Conseil affiché quand une rubrique est la prochaine à remplir */
+const NEXT_TIP: Record<string, string> = {
+  noms: 'Complétez vos noms',
+  date: 'Indiquez la date et l’heure',
+  lieu: 'Indiquez le lieu de la fête',
+  programme: 'Ajoutez le programme de la journée',
+  message: 'Écrivez votre message d’invitation',
+  photos: 'Ajoutez une première photo',
+  musique: 'Ajoutez une musique d’ambiance',
+  histoire: 'Racontez votre histoire',
+  familles: 'Présentez vos familles et proches',
+  tenue: 'Précisez le dress code',
+  cadeaux: 'Ajoutez un mot sur les cadeaux',
+  rsvp: 'Fixez une date limite de réponse',
+  langues: 'Proposez une autre langue',
+};
+type SecState = 'done' | 'todo' | 'opt';
+
+function Tick() {
+  return (
+    <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="m5 12.5 4.5 4.5L19 7.5" />
+    </svg>
+  );
+}
+
+// ---- Aperçu qui suit la rubrique : on cherche dans l'invitation le texte correspondant ----
+const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ').trim();
+function findText(doc: Document, needle: string): Element | null {
+  const n = norm(needle).slice(0, 40);
+  if (n.length < 2) return null;
+  const walker = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (!norm(node.textContent ?? '').includes(n)) continue;
+    const el = node.parentElement;
+    if (el && el.getClientRects().length) return el;
+  }
+  return null;
+}
+function findInPreview(doc: Document, id: string, s: InvitationForm): Element | null {
+  if (id === 'rsvp') return doc.getElementById('rsvp');
+  if (id === 'photos' && s.gallery[0]) {
+    const name = s.gallery[0].split('/').pop() ?? '';
+    const img = Array.from(doc.images).find((i) => decodeURIComponent(i.currentSrc || i.src).includes(name));
+    if (img) return img;
+  }
+  const words = (t?: string, n = 4) => (t ?? '').trim().split(/\s+/).slice(0, n).join(' ');
+  const needles: Record<string, (string | undefined)[]> = {
+    noms: [s.hosts[0]],
+    date: [s.date.slice(0, 4)],
+    lieu: [words(s.venueAddress, 3), s.venueName, s.city],
+    programme: [s.program[0]?.title],
+    message: [words(s.intro), words(s.quoteText)],
+    histoire: [s.story[0]?.title, words(s.story[0]?.text)],
+    familles: [s.family[0]?.role, words(s.family[0]?.names, 2)],
+    tenue: [words(s.dressCode)],
+    cadeaux: [words(s.giftsText)],
+  };
+  for (const n of needles[id] ?? []) {
+    const el = n ? findText(doc, n) : null;
+    if (el) return el;
+  }
+  return null;
+}
+/** Fait défiler l'invitation (dans l'iframe) jusqu'à l'élément, sans bouger la page de l'éditeur */
+function scrollPreviewTo(doc: Document, el: Element | null) {
+  const win = doc.defaultView;
+  if (!win) return;
+  let box: Element | null = el?.parentElement ?? null;
+  while (box && box !== doc.body && box !== doc.documentElement) {
+    if (/(auto|scroll)/.test(win.getComputedStyle(box).overflowY) && box.scrollHeight > box.clientHeight + 4) break;
+    box = box.parentElement;
+  }
+  const inner = box && box !== doc.body && box !== doc.documentElement ? box : null;
+  const scroller = inner ?? doc.scrollingElement;
+  if (!scroller) return;
+  if (!el) return scroller.scrollTo({ top: 0, behavior: 'smooth' });
+  const top = el.getBoundingClientRect().top - (inner ? inner.getBoundingClientRect().top : 0) + scroller.scrollTop - scroller.clientHeight * 0.22;
+  scroller.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  setTimeout(() => {
+    (el as HTMLElement).animate?.(
+      [
+        { outline: '3px solid rgba(214, 69, 109, 0.9)', outlineOffset: '4px', borderRadius: '6px' },
+        { outline: '3px solid rgba(214, 69, 109, 0)', outlineOffset: '10px', borderRadius: '6px' },
+      ],
+      { duration: 1500, easing: 'ease-out' },
+    );
+  }, 550);
+}
+
 const FAMILY_ROLES = ['Parents de la mariée', 'Parents du marié', 'Parents', 'Témoins', 'Parrain et marraine', 'Demoiselles d’honneur', 'Garçons d’honneur', 'Grands-parents'];
 
 /** Section repliable de l'éditeur : titre + résumé d'une ligne quand elle est fermée. */
@@ -100,6 +216,8 @@ function Section({
   open,
   onToggle,
   hasError,
+  state,
+  changed,
   children,
 }: {
   id: string;
@@ -108,16 +226,27 @@ function Section({
   open: boolean;
   onToggle: () => void;
   hasError: boolean;
+  state: SecState;
+  changed: boolean;
   children: React.ReactNode;
 }) {
   return (
-    <section className={`cs-card ed-section ${open ? 'is-open' : ''} ${hasError ? 'has-error' : ''}`} id={`ed-${id}`}>
+    <section className={`cs-card ed-section ${open ? 'is-open' : ''} ${hasError ? 'has-error' : ''}`} id={`ed-${id}`} data-state={state}>
       <button type="button" className="ed-acc-head" onClick={onToggle} aria-expanded={open} aria-controls={`ed-${id}-body`}>
         <span className="ed-acc-icon">
           <SectionGlyph id={id} />
         </span>
         <h3 className="cs-card-title">{title}</h3>
         {!open && summary && <span className="ed-acc-sum">{summary}</span>}
+        {changed ? (
+          <span className="ed-acc-flag is-mod">Modifié</span>
+        ) : state === 'done' ? (
+          <span className="ed-acc-flag is-done" title="Rempli">
+            <Tick />
+          </span>
+        ) : state === 'todo' ? (
+          <span className="ed-acc-flag is-todo">À compléter</span>
+        ) : null}
         <span className="ed-acc-chev" aria-hidden="true">
           ▾
         </span>
@@ -384,6 +513,13 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
   const [iconFor, setIconFor] = useState<number | null>(null);
   const [error, setError] = useState<{ text: string; field?: string } | null>(null);
   const [saved, setSaved] = useState(false);
+  /** Heure du dernier enregistrement (affichée « il y a 2 min ») */
+  const [savedAt, setSavedAt] = useState<number | null>(null);
+  const [, setTick] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setTick((n) => n + 1), 30000);
+    return () => clearInterval(t);
+  }, []);
   /** Change après chaque enregistrement pour recharger l'aperçu */
   const [version, setVersion] = useState(0);
   const dirty = JSON.stringify(f) !== JSON.stringify(initial) || template !== (initialTemplate ?? '');
@@ -482,6 +618,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
     }
     toast(admin ? 'Contenu enregistré' : 'Votre invitation est à jour');
     setSaved(true);
+    setSavedAt(Date.now());
     setVersion((v) => v + 1);
     router.refresh();
   }
@@ -510,8 +647,65 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
     if (window.matchMedia('(max-width: 900px)').matches) setOpenIds(new Set());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+  // ---- Aperçu qui suit la rubrique en cours ----
+  const previewRef = useRef<HTMLElement>(null);
+  const formRef = useRef<HTMLDivElement>(null);
+  const [activeSec, setActiveSec] = useState<string | null>(null);
+  const activeRef = useRef<string | null>(null);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const follow = (id: string | null) => {
+    if (!id) return;
+    try {
+      const doc = previewRef.current?.querySelector('iframe')?.contentDocument;
+      if (!doc?.body) return;
+      const el = findInPreview(doc, id, initial);
+      if (el || id === 'noms' || id === 'langues') scrollPreviewTo(doc, el);
+    } catch {
+      // aperçu pas encore chargé
+    }
+  };
+  const followRef = useRef(follow);
+  followRef.current = follow;
+  const setActive = (id: string) => {
+    if (id === activeRef.current) return;
+    activeRef.current = id;
+    setActiveSec(id);
+    setTimeout(() => followRef.current(id), 300);
+  };
+  const setActiveRef = useRef(setActive);
+  setActiveRef.current = setActive;
+  // Le client touche un champ : l'aperçu va à la partie correspondante de l'invitation
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const on = (e: FocusEvent) => {
+      const id = (e.target as Element).closest?.('.ed-section')?.id.replace('ed-', '');
+      if (id) setActiveRef.current(id);
+    };
+    form.addEventListener('focusin', on);
+    return () => form.removeEventListener('focusin', on);
+  }, []);
+  // Aperçu rechargé (après enregistrement, ou ouvert sur téléphone) : on retourne à la rubrique en cours
+  useEffect(() => {
+    const wrap = previewRef.current;
+    if (!wrap) return;
+    const on = (e: Event) => {
+      if ((e.target as Element).tagName === 'IFRAME') setTimeout(() => followRef.current(activeRef.current), 900);
+    };
+    wrap.addEventListener('load', on, true);
+    return () => wrap.removeEventListener('load', on, true);
+  }, []);
+  useEffect(() => {
+    if (!previewOpen) return;
+    setTimeout(() => followRef.current(activeRef.current), 400);
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPreviewOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [previewOpen]);
+
   const openSection = (id: string, scroll = true) => {
     setOpenIds((s) => new Set(s).add(id));
+    setActive(id);
     if (scroll) setTimeout(() => document.getElementById(`ed-${id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
   };
   const toggle = (id: string) =>
@@ -548,7 +742,36 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
   };
   // Champ en erreur → section concernée
   const errorSection = error?.field && typeof document !== 'undefined' ? document.querySelector(`[name="${error.field}"]`)?.closest('.ed-section')?.id.replace('ed-', '') : undefined;
-  const acc = (id: string) => ({ open: openIds.has(id), onToggle: () => toggle(id), summary: summaries[id] ?? '', hasError: errorSection === id });
+  // ---- Complétion : ce qui est rempli, ce qui manque, ce qui a changé ----
+  const filled: Record<string, boolean> = {
+    noms: f.hosts.every((h) => h.trim()),
+    date: !!f.date && !!f.time,
+    lieu: !!f.venueName.trim() && !!f.city.trim(),
+    programme: f.program.length > 0,
+    rsvp: !!f.rsvpDeadline,
+    message: !!f.intro.trim(),
+    histoire: f.story.length > 0,
+    familles: f.family.length > 0,
+    photos: f.gallery.length > 0,
+    musique: !!f.musicUrl,
+    tenue: !!f.dressCode.trim() || f.dressColors.length > 0,
+    cadeaux: !!f.giftsText.trim(),
+    langues: f.langOffered.length > 1,
+  };
+  const essIds = allIds.filter((id) => ESSENTIAL.includes(id));
+  const optIds = allIds.filter((id) => !ESSENTIAL.includes(id));
+  const essDone = essIds.filter((id) => filled[id]).length;
+  const optDone = optIds.filter((id) => filled[id]).length;
+  const pct = Math.round(((essDone * 2 + optDone) / (essIds.length * 2 + optIds.length)) * 100);
+  const nextId = essIds.find((id) => !filled[id]) ?? optIds.find((id) => !filled[id]);
+  const stateOf = (id: string): SecState => (filled[id] ? 'done' : ESSENTIAL.includes(id) ? 'todo' : 'opt');
+  const changedIds = allIds.filter((id) => SECTION_KEYS[id].some((k) => JSON.stringify(f[k]) !== JSON.stringify(initial[k])));
+  const labelOf = (id: string) => SECTIONS.find((s) => s.id === id)?.label ?? id;
+  const ago = (t: number) => {
+    const m = Math.floor((Date.now() - t) / 60000);
+    return m < 1 ? 'à l’instant' : m < 60 ? `il y a ${m} min` : `à ${new Date(t).toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
+  };
+  const acc = (id: string) => ({ open: openIds.has(id), onToggle: () => toggle(id), summary: summaries[id] ?? '', hasError: errorSection === id, state: stateOf(id), changed: changedIds.includes(id) });
   const today = new Date().toISOString().slice(0, 10);
 
   return (
@@ -569,30 +792,75 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
 
       {demo && <p className="cs-banner">Espace de démonstration : vous pouvez tout essayer, mais les modifications de l’invitation ne seront pas enregistrées.</p>}
 
-      <nav className="ed-jump" aria-label="Sections">
-        {SECTIONS.filter((s) => !s.rsvp || hasRsvp).map((s) => (
-          <a
-            key={s.id}
-            href={`#ed-${s.id}`}
-            className={openIds.has(s.id) ? 'is-open' : ''}
-            onClick={(e) => {
-              e.preventDefault();
-              openSection(s.id);
-            }}
-          >
-            <SectionGlyph id={s.id} />
-            {s.label}
-          </a>
-        ))}
-      </nav>
-      <div className="ed-acc-tools">
-        <button type="button" onClick={() => setOpenIds(new Set(allIds))}>
-          Tout ouvrir
-        </button>
-        <button type="button" onClick={() => setOpenIds(new Set())}>
-          Tout replier
-        </button>
+      <div className="ed-shell">
+      <div className="ed-toc">
+        <div className="ed-toc-top">
+          <div className="ed-score">
+            <span className="ed-ring" aria-hidden="true">
+              <svg viewBox="0 0 64 64">
+                <circle className="t" cx="32" cy="32" r="27" />
+                <circle className="v" cx="32" cy="32" r="27" strokeDasharray={169.6} strokeDashoffset={169.6 * (1 - pct / 100)} />
+              </svg>
+              <strong>{pct}%</strong>
+            </span>
+            <div className="ed-score-text">
+              <b>{pct === 100 ? 'Invitation complète' : `Invitation prête à ${pct} %`}</b>
+              <small>
+                Essentiel : {essDone}/{essIds.length} · Bonus : {optDone}/{optIds.length}
+              </small>
+            </div>
+          </div>
+          {nextId ? (
+            <button type="button" className="ed-next" onClick={() => openSection(nextId)}>
+              <small>{essDone < essIds.length ? 'À faire ensuite' : 'Pour aller plus loin'}</small>
+              <b>{NEXT_TIP[nextId]} →</b>
+            </button>
+          ) : (
+            <p className="ed-next is-done">
+              <small>Bravo</small>
+              <b>Tout est rempli : vos invités vont adorer.</b>
+            </p>
+          )}
+        </div>
+        <nav className="ed-jump" aria-label="Rubriques">
+          {GROUPS.map((g) => {
+            const ids = g.ids.filter((id) => allIds.includes(id));
+            if (!ids.length) return null;
+            return (
+              <div className="ed-toc-group" key={g.label}>
+                <p>{g.label}</p>
+                {ids.map((id) => (
+                  <a
+                    key={id}
+                    href={`#ed-${id}`}
+                    className={activeSec === id ? 'is-active' : ''}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openSection(id);
+                    }}
+                  >
+                    <SectionGlyph id={id} />
+                    <span className="ed-toc-label">{labelOf(id)}</span>
+                    {changedIds.includes(id) && <span className="ed-toc-mod" title="Modifié, pas encore enregistré" />}
+                    <span className="ed-toc-st" data-s={stateOf(id)} title={stateOf(id) === 'done' ? 'Rempli' : stateOf(id) === 'todo' ? 'À compléter' : 'Facultatif'}>
+                      {stateOf(id) === 'done' && <Tick />}
+                    </span>
+                  </a>
+                ))}
+              </div>
+            );
+          })}
+        </nav>
+        <div className="ed-acc-tools">
+          <button type="button" onClick={() => setOpenIds(new Set(allIds))}>
+            Tout ouvrir
+          </button>
+          <button type="button" onClick={() => setOpenIds(new Set())}>
+            Tout replier
+          </button>
+        </div>
       </div>
+      <div className="ed-main">
 
       {f.langOffered.length > 1 && (
         <div className={`ed-version ${translating ? 'is-translating' : ''}`}>
@@ -612,7 +880,7 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
       )}
 
       <div className="ed-layout">
-        <div className={`ed-form ${translating ? 'is-translating' : ''}`}>
+        <div className={`ed-form ${translating ? 'is-translating' : ''}`} ref={formRef}>
           {/* Noms */}
           <Section id="noms" title={<>{admin ? 'Noms, accroche et modèle' : hosts.length > 1 ? 'Vos noms' : 'Nom'}</>} {...acc('noms')}>
             <p className="cs-hint" style={{ margin: 0 }}>
@@ -1074,12 +1342,21 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
 
         <aside className="ed-aside">
           {/* Aperçu en direct : rechargé après chaque enregistrement */}
-          <section className="ed-preview" aria-label="Aperçu de l’invitation">
+          <section ref={previewRef} className={`ed-preview ${previewOpen ? 'is-open' : ''}`} aria-label="Aperçu de l’invitation" role={previewOpen ? 'dialog' : undefined} aria-modal={previewOpen || undefined}>
             <div className="ed-preview-head">
               <strong>Aperçu</strong>
-              <span>{dirty ? 'Enregistrez pour mettre à jour' : 'À jour'}</span>
+              <span>{dirty ? (demo ? 'Démo : version d’origine' : 'Enregistrez pour voir vos changements') : 'À jour'}</span>
+              <button type="button" className="ed-preview-close" onClick={() => setPreviewOpen(false)} aria-label="Fermer l’aperçu">
+                ×
+              </button>
             </div>
-            <PhonePreview key={`${version}-${translating ? ver : ''}`} src={`${invitationPath}${invitationPath.includes('?') ? '&' : '?'}apercu=${version}${translating ? `&lang=${ver}` : ''}`} title="Aperçu de l’invitation" width={236} live />
+            <PhonePreview key={`${version}-${translating ? ver : ''}`} src={`${invitationPath}${invitationPath.includes('?') ? '&' : '?'}apercu=${version}&ouverte=1${translating ? `&lang=${ver}` : ''}`} title="Aperçu de l’invitation" width={236} live />
+            {activeSec && (
+              <p className="ed-follow">
+                <i aria-hidden="true" />
+                L’aperçu suit la rubrique <b>{labelOf(activeSec)}</b>
+              </p>
+            )}
             <a className="cs-btn cs-btn-outline cs-btn-sm" href={invitationPath} target="_blank" rel="noreferrer">
               Ouvrir en grand ↗
             </a>
@@ -1097,12 +1374,32 @@ export default function EditInvitation({ mode = 'client', initial, saveUrl, uplo
           )}
         </aside>
       </div>
+      </div>
+      </div>
 
-      {/* Barre d'enregistrement */}
-      <div className={`ed-savebar ${dirty || saved || error ? 'is-visible' : ''}`} role="status" aria-live="polite">
-        <span className={error ? 'is-err' : ''}>
-          {error ? error.text : saved && !dirty ? 'Modifications enregistrées ✓' : 'Modifications non enregistrées'}
-          {dirty && !error && <small className="ed-kbd"> · Ctrl + S</small>}
+      {/* Barre d'enregistrement : toujours visible dans l'espace client, elle dit où l'on en est */}
+      <div className={`ed-savebar ${!admin || dirty || saved || error ? 'is-visible' : ''} ${error ? 'is-error' : dirty ? 'is-dirty' : 'is-clean'}`} role="status" aria-live="polite">
+        <button type="button" className="ed-savebar-preview" onClick={() => setPreviewOpen(true)}>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+          Aperçu
+        </button>
+        <span className={`ed-savebar-state ${error ? 'is-err' : ''}`}>
+          <i aria-hidden="true" />
+          <span>
+            <b>{error ? error.text : saving ? 'Enregistrement…' : dirty ? (demo ? 'Démo : rien ne sera enregistré' : 'Modifications non enregistrées') : 'Tout est enregistré'}</b>
+            {!error && (
+              <small>
+                {dirty
+                  ? `${changedIds.length ? `Modifié : ${changedIds.map(labelOf).join(', ')}` : 'Modifié'}${demo ? '' : ' · Ctrl + S'}`
+                  : savedAt
+                    ? `Enregistré ${ago(savedAt)}`
+                    : 'Vos invités voient cette version'}
+              </small>
+            )}
+          </span>
         </span>
         <div>
           {dirty && (

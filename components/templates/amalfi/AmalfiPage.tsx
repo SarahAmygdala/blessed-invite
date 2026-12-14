@@ -340,7 +340,7 @@ export default function AmalfiPage({ event, plan, guest, preview = false }: Temp
         <section className="am-sec am-program-sec">
           <div className="am-inner">
             <Reveal>
-              <p className="am-kicker">{t.programSub}</p>
+              <p className="am-kicker">{t.programSub(c.hosts.length > 1)}</p>
               <h2 className="am-title">{t.theProgram}</h2>
               <Squiggle />
             </Reveal>

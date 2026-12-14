@@ -15,6 +15,8 @@ interface Props {
   decoration?: React.ReactNode;
   /** Consigne propre au modèle (ex. « Touchez la pastille… »). Par défaut : celle de l'enveloppe */
   hint?: string;
+  /** Durée de l'ouverture (ms) avant que l'invitation prenne la place de l'enveloppe. Par défaut 2100 */
+  duration?: number;
 }
 
 /**
@@ -22,7 +24,7 @@ interface Props {
  * puis les quatre rabats s'ouvrent en 3D l'un après l'autre et l'invitation apparaît derrière.
  * Ce clic sert aussi à lancer la musique (les navigateurs bloquent le son avant un geste de l'utilisateur).
  */
-export default function Envelope({ recipient, onOpen, decoration, hint }: Props) {
+export default function Envelope({ recipient, onOpen, decoration, hint, duration = 2100 }: Props) {
   const { t } = useInviteText();
   const [phase, setPhase] = useState<'closed' | 'opening' | 'gone'>('closed');
 
@@ -45,7 +47,7 @@ export default function Envelope({ recipient, onOpen, decoration, hint }: Props)
     if (phase !== 'closed') return;
     setPhase('opening');
     onOpen();
-    setTimeout(() => setPhase('gone'), 2100);
+    setTimeout(() => setPhase('gone'), duration);
   }
 
   if (phase === 'gone') return null;

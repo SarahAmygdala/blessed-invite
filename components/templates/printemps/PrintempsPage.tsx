@@ -523,7 +523,7 @@ export default function PrintempsPage({ event, plan, guest, preview = false }: T
             <Reveal>
               <h2 className="pr-title">{t.theProgram}</h2>
               <Garland />
-              <p className="pr-sub">{t.programSub}</p>
+              <p className="pr-sub">{t.programSub(c.hosts.length > 1)}</p>
             </Reveal>
             <ProgramPath items={c.program} />
           </div>

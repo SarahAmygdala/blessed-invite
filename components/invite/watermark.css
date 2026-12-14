@@ -6,7 +6,6 @@
   pointer-events: none;
   background-repeat: repeat;
   background-size: 320px 220px;
-  mix-blend-mode: multiply;
 }
 /* Impression / capture PDF : le filigrane reste */
 @media print {

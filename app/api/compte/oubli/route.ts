@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { store } from '@/lib/store';
 import { hashToken, newResetToken, normEmail } from '@/lib/accounts';
 import { EMAIL_RE, esc, sendEmail } from '@/lib/email';
-import { SITE } from '@/lib/site';
+import { SITE, siteOrigin } from '@/lib/site';
 import { clientIp, tooMany } from '@/lib/rate-limit';
 
 /**
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   if (account) {
     const token = newResetToken();
     await store.updateAccount(account.id, { resetTokenHash: hashToken(token), resetExpiresAt: new Date(Date.now() + 3600_000).toISOString() });
-    const link = `${new URL(req.url).origin}/compte/reinitialiser?t=${token}`;
+    const link = `${siteOrigin(req)}/compte/reinitialiser?t=${token}`;
     await sendEmail({
       to: account.email,
       subject: `Réinitialiser votre mot de passe · ${SITE.name}`,

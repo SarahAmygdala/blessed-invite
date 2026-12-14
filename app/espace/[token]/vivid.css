@@ -1,0 +1,542 @@
+/* =====================================================================
+   Espace client : couleurs vivantes. Chaque événement a sa paire de couleurs
+   (--acc, --acc2), reprise partout : menu, tableau de bord, guides, invités.
+   ===================================================================== */
+.cs {
+  --acc: #c0436b;
+  --acc2: #e9a27a;
+}
+.cs[data-event='fiancailles'] {
+  --acc: #cf4f68;
+  --acc2: #f0b28f;
+}
+.cs[data-event='anniversaire'] {
+  --acc: #e0602c;
+  --acc2: #f1b73d;
+}
+.cs[data-event='bapteme'] {
+  --acc: #2f86c2;
+  --acc2: #8fd0e0;
+}
+.cs[data-event='reussite'] {
+  --acc: #23866a;
+  --acc2: #d6b24f;
+}
+.cs[data-event='autre'] {
+  --acc: #6a4cc0;
+  --acc2: #e494c0;
+}
+.cs {
+  --acc-soft: color-mix(in srgb, var(--acc) 9%, #fff);
+  --acc-grad: linear-gradient(120deg, var(--acc), var(--acc2));
+  /* Quatre couleurs pour les chiffres clés */
+  --k1: #2f9a62;
+  --k2: #d6456d;
+  --k3: #2f86c2;
+  --k4: #e08a2c;
+}
+
+/* Fond : deux halos de la couleur de l'événement */
+.cs-body {
+  position: relative;
+  isolation: isolate;
+}
+.cs-body::before,
+.cs-body::after {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  filter: blur(100px);
+  pointer-events: none;
+}
+.cs-body::before {
+  top: -160px;
+  right: -8%;
+  width: 46vw;
+  height: 460px;
+  background: var(--acc);
+  opacity: 0.14;
+}
+.cs-body::after {
+  bottom: -180px;
+  left: 20%;
+  width: 40vw;
+  height: 420px;
+  background: var(--acc2);
+  opacity: 0.18;
+}
+
+/* ---------- Menu ---------- */
+.cs-side {
+  background:
+    radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--acc) 35%, transparent), transparent 55%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--acc2) 18%, transparent), transparent 50%),
+    var(--onyx);
+}
+.cs-side-event {
+  border-color: color-mix(in srgb, var(--acc2) 35%, transparent);
+}
+.cs-countdown strong {
+  background: var(--acc-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: brightness(1.25);
+}
+.cs-nav-text {
+  display: grid;
+  line-height: 1.25;
+}
+.cs-nav-text small {
+  font-size: 0.7rem;
+  color: rgba(246, 240, 231, 0.45);
+  transition: color 0.2s;
+}
+.cs-side-nav a svg {
+  flex: none;
+  padding: 7px;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(246, 240, 231, 0.06);
+  transition: background 0.2s, color 0.2s;
+}
+.cs-side-nav a.is-active {
+  background: rgba(246, 240, 231, 0.08);
+  color: #fff;
+  box-shadow: inset 3px 0 0 var(--acc2);
+}
+.cs-side-nav a.is-active svg {
+  background: var(--acc-grad);
+  color: #fff;
+  box-shadow: 0 8px 16px -8px var(--acc);
+}
+.cs-side-nav a.is-active small {
+  color: rgba(246, 240, 231, 0.7);
+}
+.cs-side-nav a:hover svg {
+  color: var(--acc2);
+}
+
+/* Téléphone : en-tête et onglets */
+.cs-mhead {
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--acc) 45%, transparent), transparent 60%),
+    var(--onyx) !important;
+}
+.cs-days {
+  background: var(--acc-grad) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+.cs-tabbar a.is-active {
+  color: var(--acc) !important;
+}
+.cs-tabbar a.is-active svg {
+  filter: drop-shadow(0 4px 8px color-mix(in srgb, var(--acc) 45%, transparent));
+}
+
+/* ---------- Tableau de bord ---------- */
+.db-hero {
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--acc) 55%, transparent), transparent 55%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--acc2) 30%, transparent), transparent 50%),
+    var(--onyx);
+}
+.db-next {
+  background: var(--acc-grad) !important;
+  border-color: transparent !important;
+  box-shadow: 0 14px 28px -16px var(--acc);
+  color: #fff !important;
+}
+.db-next:hover {
+  filter: brightness(1.06);
+}
+.db-next-tag {
+  background: rgba(255, 255, 255, 0.22) !important;
+  color: #fff !important;
+}
+.db-next-text small {
+  color: rgba(255, 255, 255, 0.85) !important;
+}
+
+/* Le parcours */
+.db-journey {
+  margin: 0 0 1rem;
+  padding: 1.2rem 1.3rem 1.1rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 36px -30px var(--acc);
+  animation: db-in 0.5s var(--ease) both;
+}
+.db-journey-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+.db-journey-head h3 {
+  font-size: 1.25rem;
+}
+.db-journey-head span {
+  font-size: 0.8rem;
+  color: var(--acc);
+  font-weight: 600;
+}
+.db-journey-bar {
+  height: 5px;
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--acc) 12%, #f1ebe0);
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+.db-journey-bar i {
+  display: block;
+  height: 100%;
+  background: var(--acc-grad);
+  border-radius: 5px;
+  transition: width 0.8s var(--ease);
+}
+.db-journey ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+}
+.db-journey a {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.8rem 0.85rem;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink) !important;
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+.db-journey a:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--acc) 45%, transparent);
+}
+.db-journey-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-bottom: 0.25rem;
+  border-radius: 50%;
+  border: 1.5px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.db-journey strong {
+  font-size: 0.86rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.db-journey small {
+  font-size: 0.74rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.db-journey em {
+  margin-top: auto;
+  padding-top: 0.45rem;
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--acc);
+}
+.db-journey li.is-done a {
+  background: var(--acc-soft);
+  border-color: transparent;
+}
+.db-journey li.is-done .db-journey-dot {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+.db-journey li.is-done strong {
+  color: color-mix(in srgb, var(--acc) 70%, var(--ink));
+}
+.db-journey li.is-next a {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 15%, transparent), 0 14px 26px -18px var(--acc);
+}
+.db-journey li.is-next .db-journey-dot {
+  background: var(--acc-grad);
+  border-color: transparent;
+  color: #fff;
+  animation: cs-pulse 2s ease-in-out infinite;
+}
+@keyframes cs-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 color-mix(in srgb, var(--acc) 40%, transparent);
+  }
+  50% {
+    box-shadow: 0 0 0 7px color-mix(in srgb, var(--acc) 0%, transparent);
+  }
+}
+
+/* Chiffres clés : chacun sa couleur */
+.db-kpi.is-k1 {
+  --k: var(--k1);
+}
+.db-kpi.is-k2 {
+  --k: var(--k2);
+}
+.db-kpi.is-k3 {
+  --k: var(--k3);
+}
+.db-kpi.is-k4 {
+  --k: var(--k4);
+}
+.db-kpi[class*='is-k'] {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, #fff 55%, color-mix(in srgb, var(--k) 10%, #fff));
+}
+.db-kpi[class*='is-k']::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--k);
+}
+.db-kpi[class*='is-k']:hover {
+  border-color: var(--k);
+  box-shadow: 0 14px 26px -16px var(--k);
+}
+.db-kpi[class*='is-k'] .db-kpi-label {
+  color: color-mix(in srgb, var(--k) 80%, #000);
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.8rem;
+}
+.db-kpi[class*='is-k'] .db-ring-value,
+.db-kpi[class*='is-k'] .db-ring.is-green .db-ring-value {
+  stroke: var(--k);
+}
+.db-kpi[class*='is-k'] .db-ring-track {
+  stroke: color-mix(in srgb, var(--k) 14%, #fff);
+}
+.db-kpi[class*='is-k'] .db-kpi-icon {
+  background: color-mix(in srgb, var(--k) 14%, #fff);
+  color: var(--k);
+}
+
+/* Cartes */
+.cs-card {
+  position: relative;
+}
+.cs-card-title::after {
+  content: '';
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-top: 0.4rem;
+  border-radius: 3px;
+  background: var(--acc-grad);
+}
+.db-feed .db-feed-dot {
+  box-shadow: 0 0 0 3px #fff;
+}
+.db-todo b {
+  background: var(--acc-grad) !important;
+  color: #fff !important;
+}
+
+/* ---------- Guides « Comment ça marche ? » ---------- */
+.cs-help {
+  margin: 0 0 1.1rem;
+  padding: 1rem 1.1rem;
+  border-radius: 18px;
+  background: linear-gradient(120deg, var(--acc-soft), #fff 75%);
+  border: 1px solid color-mix(in srgb, var(--acc) 25%, transparent);
+  box-shadow: 0 14px 30px -26px var(--acc);
+  animation: db-in 0.4s var(--ease) both;
+}
+.cs-help-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.7rem;
+}
+.cs-help-head strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 500;
+  font-size: 1.05rem;
+}
+.cs-help-head button {
+  border: 1px solid color-mix(in srgb, var(--acc) 35%, transparent);
+  background: #fff;
+  color: var(--acc);
+  border-radius: 999px;
+  padding: 0.35rem 0.9rem;
+  font: inherit;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cs-help ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+.cs-help li {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+.cs-help li b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--acc-grad);
+  color: #fff;
+  font-size: 0.78rem;
+  box-shadow: 0 6px 12px -6px var(--acc);
+}
+.cs-help-reopen {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.9rem;
+  padding: 0.35rem 0.85rem 0.35rem 0.4rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--acc) 30%, transparent);
+  background: #fff;
+  color: var(--acc);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.cs-help-reopen span {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--acc-grad);
+  color: #fff;
+  font-size: 0.72rem;
+}
+
+/* ---------- Boutons principaux de l'espace ---------- */
+.cs-btn-dark {
+  background: var(--acc-grad) !important;
+  border-color: transparent !important;
+  color: #fff !important;
+  box-shadow: 0 10px 20px -12px var(--acc);
+}
+
+@media (max-width: 900px) {
+  .cs-help ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* Téléphone : le parcours en liste, une étape par ligne */
+  .db-journey ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.45rem;
+  }
+  .db-journey a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    column-gap: 0.7rem;
+    align-items: center;
+    padding: 0.6rem 0.75rem;
+  }
+  .db-journey-dot {
+    grid-row: 1 / 3;
+    margin: 0;
+  }
+  .db-journey em {
+    grid-column: 3;
+    grid-row: 1 / 3;
+    margin: 0;
+    padding: 0;
+  }
+  .db-journey li.is-done small {
+    display: none;
+  }
+  .db-journey-head {
+    flex-direction: column;
+    gap: 0.1rem;
+  }
+  .cs-body::before {
+    width: 80vw;
+  }
+  .cs-body::after {
+    width: 80vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .db-journey li.is-next .db-journey-dot {
+    animation: none;
+  }
+}
+
+/* ---------- Invités et plan de table ---------- */
+.cs-bar i {
+  background: var(--acc-grad);
+}
+.cs-filters button.is-active {
+  background: var(--acc-grad);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 8px 16px -10px var(--acc);
+}
+.cs-filters button.is-active span {
+  color: rgba(255, 255, 255, 0.85);
+}
+.cs-filters button:hover:not(.is-active) {
+  border-color: color-mix(in srgb, var(--acc) 40%, transparent);
+  color: var(--acc);
+}
+.cs-segment button.is-active {
+  color: var(--acc);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08), inset 0 -2px 0 var(--acc);
+}
+.iv-table.is-active {
+  border-color: var(--acc);
+  box-shadow: 0 0 0 2px var(--acc);
+}
+.tp-kpi-main {
+  background:
+    radial-gradient(ellipse at 100% 0%, color-mix(in srgb, var(--acc) 55%, transparent), transparent 60%),
+    radial-gradient(ellipse at 0% 100%, color-mix(in srgb, var(--acc2) 30%, transparent), transparent 55%),
+    var(--onyx) !important;
+}
+.tp-ring-value {
+  stroke: var(--acc2) !important;
+}
+.cs input:focus,
+.cs textarea:focus,
+.cs select:focus {
+  border-color: var(--acc) !important;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--acc) 15%, transparent) !important;
+  outline: none;
+}

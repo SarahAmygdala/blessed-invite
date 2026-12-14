@@ -15,6 +15,7 @@ export async function PUT(req: Request, { params }: { params: Promise<{ token: s
   const { token } = await params;
   const event = await getClientEvent(token);
   if (!event) return NextResponse.json({ error: 'Lien invalide.' }, { status: 404 });
+  if (event.isDemo) return NextResponse.json({ error: 'Espace de démonstration : essayez librement, mais le plan de table n’est pas enregistré.' }, { status: 403 });
   if (!getPlan(event.plan).tables) return NextResponse.json({ error: 'Le plan de table fait partie de l’offre Premium.' }, { status: 400 });
 
   const body = await req.json().catch(() => null);

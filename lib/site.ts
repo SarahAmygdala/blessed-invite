@@ -4,6 +4,8 @@
  */
 export const SITE = {
   name: 'Blessed Invite',
+  /** Adresse publique du site (aperçus de partage, plan du site). À définir en production : NEXT_PUBLIC_SITE_URL */
+  url: process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000',
   tagline: 'Invitations digitales pour vos plus beaux moments',
   /** Numéro WhatsApp Business, format international sans + (ex. 261341234567) */
   whatsapp: '261340000000',
@@ -27,4 +29,16 @@ export const SITE = {
 
 export function whatsappLink(message?: string, phone = SITE.whatsapp) {
   return `https://wa.me/${phone}${message ? `?text=${encodeURIComponent(message)}` : ''}`;
+}
+
+/**
+ * Adresse à mettre dans les liens envoyés par e-mail (mot de passe oublié, alertes).
+ * En production, toujours l'adresse officielle : l'adresse de la requête peut être falsifiée (en-tête Host)
+ * et ferait partir le lien secret vers un autre site.
+ */
+export function siteOrigin(req: Request): string {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  if (configured) return configured.replace(/\/+$/, '');
+  if (process.env.NODE_ENV === 'production') console.error('[site] NEXT_PUBLIC_SITE_URL manquant : liens des e-mails construits depuis la requête.');
+  return new URL(req.url).origin;
 }

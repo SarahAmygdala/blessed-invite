@@ -10,6 +10,8 @@ import PrestigePage from '@/components/templates/prestige/PrestigePage';
 import AmalfiPage from '@/components/templates/amalfi/AmalfiPage';
 import EclatPage from '@/components/templates/eclat/EclatPage';
 import MinuitPage from '@/components/templates/minuit/MinuitPage';
+import VeloursPage from '@/components/templates/velours/VeloursPage';
+import LanternePage from '@/components/templates/lanterne/LanternePage';
 import type { TemplateProps } from '@/components/templates/types';
 
 /**
@@ -30,6 +32,8 @@ const COMPONENTS: Record<string, ComponentType<TemplateProps>> = {
   amalfi: AmalfiPage,
   eclat: EclatPage,
   minuit: MinuitPage,
+  velours: VeloursPage,
+  lanterne: LanternePage,
 };
 
 export function getTemplate(id: string) {

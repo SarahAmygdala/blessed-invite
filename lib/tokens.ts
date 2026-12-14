@@ -1,4 +1,5 @@
 import crypto from 'node:crypto';
+import { appSecret } from './auth';
 
 // Sans 0/O/1/I/L pour éviter les confusions si un code est lu à voix haute.
 const ALPHABET = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789';
@@ -14,9 +15,8 @@ export function newId(): string {
   return crypto.randomUUID();
 }
 
-function secret(): string {
-  return process.env.TICKET_SECRET || 'demo-secret-a-changer';
-}
+// Clé secrète du site : obligatoire en production (voir lib/auth.ts)
+const secret = appSecret;
 
 function sign(token: string): string {
   return crypto.createHmac('sha256', secret()).update(token).digest('base64url').slice(0, 12);

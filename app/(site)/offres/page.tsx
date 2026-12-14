@@ -34,17 +34,14 @@ export default function OffersPage() {
   const plans = Object.values(PLANS);
   return (
     <main>
-      <section className="s-section s-dark">
+      <section className="s-wrap s-cat-head">
+        <h1>
+          Offres & <span className="s-gold-text">tarifs</span>
+        </h1>
+        <p>Un paiement unique par événement, sans abonnement. Tous les modèles sont disponibles avec toutes les offres.</p>
+      </section>
+      <section className="s-section s-offers-cards">
         <div className="s-wrap">
-          <div className="s-section-head" style={{ position: 'relative' }}>
-            <p className="s-kicker s-fade-up">Offres & tarifs</p>
-            <h1 className="s-fade-up s-offers-title" style={{ animationDelay: '0.1s' }}>
-              La formule <span className="s-gold-text">idéale</span>
-            </h1>
-            <p className="s-lead s-fade-up" style={{ animationDelay: '0.2s' }}>
-              Un paiement unique par événement. Toutes les offres fonctionnent sur tous les téléphones, sans application.
-            </p>
-          </div>
           <PricingCards />
         </div>
       </section>
@@ -96,7 +93,7 @@ export default function OffersPage() {
         </div>
       </section>
 
-      <section className="s-section s-section-tint">
+      <section className="s-section s-section-tint" id="faq">
         <div className="s-wrap">
           <div className="s-section-head">
             <h2>Questions fréquentes</h2>

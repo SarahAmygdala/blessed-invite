@@ -1,0 +1,1904 @@
+/* =====================================================================
+   Modèle « Velours » (affiché « Velvet ») — anniversaire bordeaux, crème et champagne.
+   Enveloppe à dentelle dont le rabat s'ouvre, velours en lumière, portrait dans un cadre fleuri,
+   papier crème qui se déchire pour révéler la bande bordeaux, coupes de champagne et bulles.
+   Mrs Saint Delafield pour les prénoms, Gilda Display pour les titres, Cormorant Infant pour le texte.
+   ===================================================================== */
+.tpl-velours {
+  --wine: #5e1220;
+  --wine-2: #7a1c2c;
+  --wine-deep: #22050b;
+  --cream: #f4ecdf;
+  --cream-2: #e9dcc6;
+  --gold: #c9a15b;
+  --gold-soft: #ead3a0;
+  --champagne: linear-gradient(100deg, #f6e6c2 0%, #d9b46e 30%, #fbeccb 52%, #c49a52 76%, #f3dfb2 100%);
+  --ink: #3b0d17;
+  --ink-soft: rgba(59, 13, 23, 0.72);
+  --line-soft: rgba(201, 161, 91, 0.5);
+  /* Noms attendus par les composants partagés */
+  --accent: var(--wine);
+  --accent-deep: var(--wine);
+  --line: var(--line-soft);
+  --bg: var(--cream);
+  --bg-tint: var(--cream-2);
+  --sec-bg: var(--cream);
+  --sec-ink: var(--ink);
+  --sec-soft: var(--ink-soft);
+  --sec-accent: var(--wine);
+  --sec-line: var(--line-soft);
+  --font-display: 'Gilda Display';
+  --font-sans: 'Cormorant Infant';
+  --font-serif: 'Cormorant Infant';
+  --font-script: 'Mrs Saint Delafield';
+
+  background: var(--wine-deep);
+  color: var(--ink);
+  font-family: var(--font-sans), Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.7;
+  text-align: center;
+  overflow-x: hidden;
+}
+.tpl-velours .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.tpl-velours .vl-inner {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2.6rem, 560px);
+  margin: 0 auto;
+}
+.tpl-velours .vl-sec {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 0;
+}
+.tpl-velours .vl-cream {
+  background: var(--cream) url('/templates/velours/cream-paper.webp') 0 0 / 600px auto repeat;
+}
+.tpl-velours .vl-wine {
+  background: var(--wine) url('/templates/velours/wine-paper.webp') 0 0 / 600px auto repeat;
+  color: var(--cream);
+}
+.tpl-velours .vl-muted {
+  margin: 0.2rem 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.tpl-velours .vl-text {
+  max-width: 28rem;
+  margin: 0 auto;
+  font-size: 1.12rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Titres, surtitres, filet ---------- */
+.tpl-velours .vl-title {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: clamp(2.1rem, 9vw, 2.8rem);
+  line-height: 1.14;
+  color: var(--wine);
+}
+.tpl-velours .vl-title.is-light {
+  color: var(--cream);
+}
+.tpl-velours .vl-kicker {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display), serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  color: #9a6b3c;
+}
+.tpl-velours .vl-kicker.is-light {
+  color: var(--gold-soft);
+}
+.tpl-velours .vl-rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin: 1rem auto 1.6rem;
+}
+.tpl-velours .vl-rule i {
+  width: 46px;
+  height: 1px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 1.3s cubic-bezier(0.6, 0, 0.3, 1) 0.35s;
+}
+.tpl-velours .vl-rule i:first-child {
+  transform-origin: right;
+}
+.tpl-velours .vl-rule i:last-child {
+  transform-origin: left;
+}
+.tpl-velours .vl-rule b {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: scale(0);
+  transition: transform 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.2s;
+}
+.tpl-velours .vl-rule.is-light i,
+.tpl-velours .vl-rule.is-light b {
+  background: var(--gold-soft);
+}
+.tpl-velours .is-visible .vl-rule i,
+.tpl-velours .is-visible .vl-rule b,
+.tpl-velours .is-visible.vl-rule i,
+.tpl-velours .is-visible.vl-rule b {
+  transform: none;
+}
+
+/* ---------- Boutons (et ceux du formulaire de réponse) ---------- */
+.tpl-velours .vl-btn,
+.tpl-velours .btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-top: 1.6rem;
+  padding: 0.95rem 1.9rem;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--wine-2), var(--wine));
+  color: var(--cream) !important;
+  font: 400 0.72rem/1.45 var(--font-display), serif;
+  text-align: center;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(234, 211, 160, 0.45), 0 14px 26px -14px rgba(34, 5, 11, 0.85);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.tpl-velours .vl-btn::after,
+.tpl-velours .btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(246, 230, 194, 0.3) 50%, transparent 65%) -130% 0 / 230% 100% no-repeat;
+  animation: vl-shine 5s ease-in-out 1s infinite;
+}
+@keyframes vl-shine {
+  55%,
+  100% {
+    background-position: 130% 0;
+  }
+}
+.tpl-velours .vl-btn:hover,
+.tpl-velours .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: inset 0 0 0 1px rgba(234, 211, 160, 0.7), 0 18px 30px -14px rgba(34, 5, 11, 0.9);
+}
+.tpl-velours .vl-btn.is-ghost {
+  background: rgba(34, 5, 11, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px var(--gold-soft);
+}
+.tpl-velours .vl-icon {
+  flex: none;
+}
+
+/* ---------- Bulles de champagne ---------- */
+.tpl-velours .vl-bubbles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tpl-velours .vl-bubbles.is-soft {
+  opacity: 0.55;
+}
+.tpl-velours .vl-bubbles i {
+  position: absolute;
+  bottom: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 238, 208, 0.6);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.8), rgba(255, 236, 205, 0.08) 62%);
+  opacity: 0;
+  animation: vl-rise var(--d) linear var(--dl) infinite;
+}
+.tpl-velours .vl-bubbles i.is-gold {
+  border: 0;
+  background: #f0d79e;
+  box-shadow: 0 0 6px rgba(240, 215, 158, 0.9);
+}
+@keyframes vl-rise {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(var(--sway), -55svh);
+  }
+  88% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(0, -110svh);
+    opacity: 0;
+  }
+}
+
+/* =====================================================================
+   Ouverture : l'enveloppe bordeaux à dentelle
+   ===================================================================== */
+.tpl-velours .envelope-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 55%, rgba(122, 28, 44, 0.55), transparent 70%),
+    linear-gradient(180deg, rgba(20, 3, 7, 0.5), rgba(20, 3, 7, 0.2) 40%, rgba(20, 3, 7, 0.7)),
+    #1c0409 url('/templates/velours/velvet.webp') center 70% / cover no-repeat;
+}
+.tpl-velours .envelope-screen.is-opening {
+  animation: vl-fade-out 0.8s ease 1.35s forwards;
+}
+@keyframes vl-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+.tpl-velours .envelope-deco {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.tpl-velours .vl-env-glow {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 120vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgba(255, 196, 214, 0.16), transparent 45%);
+  animation: vl-breathe 5s ease-in-out infinite;
+}
+@keyframes vl-breathe {
+  50% {
+    opacity: 0.5;
+  }
+}
+.tpl-velours .envelope {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.tpl-velours .envelope-art {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: min(68vw, 330px, calc(56svh * 0.6254));
+  aspect-ratio: 883 / 1412;
+  translate: -50% -50%;
+  perspective: 1600px;
+  animation: vl-env-in 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) both, vl-env-float 6s ease-in-out 1.2s infinite;
+}
+@keyframes vl-env-in {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotate(-3deg) scale(0.96);
+  }
+}
+@keyframes vl-env-float {
+  50% {
+    transform: translateY(-6px) rotate(0.6deg);
+  }
+}
+/* Le dos de l'enveloppe (image entière) */
+.tpl-velours .envelope-art::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/templates/velours/envelope.webp') 0 0 / 100% 100% no-repeat;
+  filter: drop-shadow(0 30px 30px rgba(0, 0, 0, 0.55));
+}
+/* Le rabat (avec sa dentelle), découpé dans la même image ; l'intérieur sombre est dessous */
+.tpl-velours .flap-left,
+.tpl-velours .flap-right {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 22% 0, 53% 26%, 72% 39%, 80.5% 49%, 71% 60%, 52.5% 74%, 36% 86%, 17.5% 100%, 0 100%);
+}
+.tpl-velours .flap-right {
+  z-index: 1;
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.55), transparent 40%),
+    radial-gradient(ellipse at 20% 50%, #3a0a13, #1f0509 70%);
+}
+.tpl-velours .flap-top {
+  position: absolute;
+  z-index: 2;
+  left: 4%;
+  top: 9%;
+  width: 84%;
+  aspect-ratio: 900 / 1186;
+  background: url('/templates/velours/frame-card.webp') center / contain no-repeat;
+  filter: drop-shadow(0 16px 20px rgba(0, 0, 0, 0.45));
+  opacity: 0;
+}
+.tpl-velours .flap-left {
+  z-index: 3;
+  background: url('/templates/velours/envelope.webp') 0 0 / 100% 100% no-repeat;
+  transform-origin: 0 50%;
+  backface-visibility: visible;
+}
+.tpl-velours .flap-bottom {
+  display: none;
+}
+/* Pastille dorée à la pointe du rabat */
+.tpl-velours .envelope-seal {
+  position: absolute;
+  z-index: 4;
+  left: 80.5%;
+  top: 49%;
+  width: 54px;
+  height: 54px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 54%, rgba(120, 80, 30, 0.55) 56%, transparent 59%),
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.18) 0 6deg, transparent 6deg 12deg),
+    radial-gradient(circle at 35% 30%, #fff3d2, #e0bd78 38%, #a9792f 72%, #d9b46e);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 240, 205, 0.6);
+  animation: vl-seal-glint 3.2s ease-in-out infinite;
+}
+@keyframes vl-seal-glint {
+  50% {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5), inset 0 0 0 1px rgba(255, 240, 205, 0.9), 0 0 22px rgba(240, 210, 150, 0.6);
+  }
+}
+.tpl-velours .is-opening .envelope-art {
+  animation: none;
+}
+.tpl-velours .is-opening .envelope-seal {
+  animation: vl-seal-off 0.45s ease-in forwards;
+}
+@keyframes vl-seal-off {
+  to {
+    transform: translateX(-30px) scale(0.6) rotate(-40deg);
+    opacity: 0;
+  }
+}
+.tpl-velours .is-opening .flap-left {
+  animation: vl-flap-open 1.1s cubic-bezier(0.55, 0, 0.25, 1) 0.15s forwards;
+}
+@keyframes vl-flap-open {
+  to {
+    transform: rotateY(-172deg);
+    filter: brightness(0.55);
+  }
+}
+.tpl-velours .is-opening .flap-top {
+  animation: vl-card-out 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.65s forwards;
+}
+@keyframes vl-card-out {
+  0% {
+    opacity: 0;
+    transform: translateX(10%);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-40%, -6%) rotate(-6deg) scale(1.08);
+  }
+}
+.tpl-velours .envelope-text {
+  position: absolute;
+  left: 1rem;
+  right: 1rem;
+  top: 6%;
+  z-index: 5;
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  animation: vl-fade-in 1.4s ease 0.6s both;
+}
+@keyframes vl-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.tpl-velours .envelope-kicker {
+  font-family: var(--font-display), serif;
+  font-size: 0.66rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.tpl-velours .envelope-recipient {
+  font-family: var(--font-script), cursive;
+  font-size: clamp(2.8rem, 13vw, 3.8rem);
+  line-height: 1.2;
+  background: var(--champagne);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.5));
+}
+.tpl-velours .envelope-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 5%;
+  z-index: 5;
+  translate: -50% 0;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: rgba(34, 5, 11, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: inset 0 0 0 1px rgba(234, 211, 160, 0.45);
+  font-family: var(--font-display), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--cream);
+  animation: vl-hint 2.8s ease-in-out infinite;
+}
+@keyframes vl-hint {
+  50% {
+    box-shadow: inset 0 0 0 1px rgba(234, 211, 160, 0.85), 0 0 26px rgba(234, 211, 160, 0.3);
+  }
+}
+.tpl-velours .is-opening .envelope-text,
+.tpl-velours .is-opening .envelope-hint {
+  opacity: 0;
+  transition: opacity 0.4s;
+  animation: none;
+}
+
+/* =====================================================================
+   Accueil : velours en lumière, portrait dans le cadre fleuri
+   ===================================================================== */
+.tpl-velours .vl-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  padding: 4.5rem 0 5.5rem;
+  overflow: hidden;
+  background: #1c0409;
+  color: var(--cream);
+}
+.tpl-velours .vl-hero-bg {
+  position: absolute;
+  inset: 0;
+  background: url('/templates/velours/velvet.webp') center 80% / cover no-repeat;
+  animation: vl-hero-zoom 14s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.tpl-velours .vl-hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(28, 4, 9, 0.75), rgba(28, 4, 9, 0.25) 45%, rgba(28, 4, 9, 0.55));
+}
+@keyframes vl-hero-zoom {
+  from {
+    transform: scale(1.12);
+  }
+}
+.tpl-velours .vl-hero-light {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 140vmax;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  background: radial-gradient(circle, rgba(255, 190, 215, 0.22), transparent 38%);
+  mix-blend-mode: screen;
+  animation: vl-breathe 6s ease-in-out infinite;
+}
+.tpl-velours .vl-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  width: min(100% - 2rem, 560px);
+}
+.tpl-velours .vl-hero-frame {
+  position: relative;
+  width: min(88vw, 380px, calc(78svh * 0.7589));
+  aspect-ratio: 900 / 1186;
+}
+.tpl-velours .vl-hero-frame-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 24px 26px rgba(0, 0, 0, 0.5));
+}
+.tpl-velours .vl-hero-frame.vl-in {
+  animation: vl-frame-in 1.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s both, vl-frame-float 7s ease-in-out 2s infinite;
+}
+@keyframes vl-frame-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotate(-4deg) scale(0.92);
+    filter: blur(8px);
+  }
+}
+@keyframes vl-frame-float {
+  50% {
+    transform: translateY(-7px) rotate(0.8deg);
+  }
+}
+.tpl-velours .vl-hero-text {
+  /* Le texte occupe la fenêtre crème du cadre */
+  position: absolute;
+  inset: 24% 21% 17% 24%;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.tpl-velours .vl-hero-kicker {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display), serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #9a7438;
+}
+.tpl-velours .vl-hero-name {
+  margin: 0;
+  padding: 0 0.3em;
+  font-family: var(--font-script), cursive;
+  font-weight: 400;
+  font-size: clamp(4rem, 19vw, 5.2rem);
+  line-height: 1.1;
+  color: var(--wine);
+}
+.tpl-velours .vl-hero-name.vl-in {
+  animation: vl-write 2s cubic-bezier(0.6, 0, 0.3, 1) calc(0.5s + var(--i) * 0.26s) both;
+}
+@keyframes vl-write {
+  from {
+    clip-path: inset(0 100% 0 0);
+    opacity: 0.3;
+  }
+  to {
+    clip-path: inset(0 -10% 0 0);
+  }
+}
+@keyframes vl-foil {
+  50% {
+    background-position: 100% 0;
+  }
+}
+.tpl-velours .vl-amp {
+  margin: 0 0.15em;
+  font-size: 0.7em;
+}
+.tpl-velours .vl-hero-headline {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  line-height: 1.8;
+  text-wrap: balance;
+  text-transform: uppercase;
+  color: var(--wine-2);
+}
+.tpl-velours .vl-hero-date {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.8rem 0 0;
+  font-style: italic;
+  font-size: 1rem;
+  color: #7a5a2c;
+}
+.tpl-velours .vl-hero-date::before,
+.tpl-velours .vl-hero-date::after {
+  content: '';
+  width: 22px;
+  height: 1px;
+  background: var(--gold);
+}
+.tpl-velours .vl-in {
+  animation: vl-rise-in 1.2s cubic-bezier(0.2, 0.8, 0.3, 1) calc(0.5s + var(--i, 0) * 0.26s) both;
+}
+@keyframes vl-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+    filter: blur(6px);
+  }
+}
+.tpl-velours .vl-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 1.4rem;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  translate: -50% 0;
+  font-family: var(--font-display), serif;
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cream);
+}
+.tpl-velours .vl-scroll i {
+  width: 1px;
+  height: 34px;
+  background: linear-gradient(var(--gold-soft), transparent);
+  transform-origin: top;
+  animation: vl-drip 2.2s ease-in-out infinite;
+}
+@keyframes vl-drip {
+  0% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+/* Les animations d'arrivée attendent que l'enveloppe soit ouverte */
+:root:not([data-invite-open]) .tpl-velours .vl-in,
+:root:not([data-invite-open]) .tpl-velours .vl-hero-bg {
+  animation-play-state: paused;
+}
+
+/* =====================================================================
+   Mot d'accueil : la page crème se déchire et dévoile la bande bordeaux
+   ===================================================================== */
+.tpl-velours .vl-hello {
+  padding-bottom: 4rem;
+}
+.tpl-velours .vl-flower {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 16px 16px rgba(59, 13, 23, 0.3));
+}
+.tpl-velours .vl-flower-tl {
+  left: -46px;
+  top: -18px;
+  width: 150px;
+  rotate: -12deg;
+  transform: translateY(calc(var(--sp, 0) * 60px)) rotate(calc(var(--sp, 0) * -8deg));
+}
+.tpl-velours .vl-flower-r {
+  right: -56px;
+  bottom: 1.5rem;
+  width: 150px;
+  rotate: 18deg;
+  scale: -1 1;
+  transform: translateY(calc(var(--sp, 0) * 70px)) rotate(calc(var(--sp, 0) * 8deg));
+}
+.tpl-velours .vl-fullnames {
+  margin: -0.6rem 0 0;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.tpl-velours .vl-band {
+  --edge-t: clamp(100px, 30.3vw, 150px);
+  --edge-b: clamp(90px, 26.7vw, 132px);
+  position: relative;
+  z-index: 2;
+  margin: 1.6rem 0 2rem;
+  padding: calc(var(--edge-t) * 0.8) 0 calc(var(--edge-b) * 1.02);
+  background: var(--wine) url('/templates/velours/wine-paper.webp') 0 0 / 600px auto repeat;
+}
+.tpl-velours .vl-band-edge {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+}
+.tpl-velours .vl-band-edge.is-top {
+  top: -1px;
+  height: var(--edge-t);
+  background-image: url('/templates/velours/tear-top-a.webp');
+}
+.tpl-velours .vl-band-edge.is-bottom {
+  bottom: -1px;
+  height: var(--edge-b);
+  background-image: url('/templates/velours/tear-bottom-a.webp');
+}
+.tpl-velours .vl-band-body {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2.6rem, 620px);
+  margin: 0 auto;
+  color: var(--cream);
+}
+/* Le papier crème qui recouvre la bande ; il se déchire de gauche à droite et s'enroule */
+.tpl-velours .vl-band-cover {
+  position: absolute;
+  z-index: 4;
+  inset: -2px 0;
+  background: var(--cream) url('/templates/velours/cream-paper.webp') 0 0 / 600px auto repeat;
+  clip-path: inset(0 0 0 0);
+  pointer-events: none;
+}
+.tpl-velours .vl-band-cover i {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  left: 0;
+  width: 30px;
+  border-radius: 16px;
+  background: linear-gradient(90deg, #b9a888 0%, #f6efe2 30%, #fffaf1 46%, #e4d6bd 70%, #a8977a 100%);
+  box-shadow: -14px 0 22px rgba(34, 5, 11, 0.45), inset -2px 0 4px rgba(0, 0, 0, 0.15);
+  opacity: 0;
+}
+.tpl-velours .vl-band.is-open .vl-band-cover {
+  animation: vl-tear 1.9s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+.tpl-velours .vl-band.is-open .vl-band-cover i {
+  animation: vl-roll 1.9s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards;
+}
+@keyframes vl-tear {
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes vl-roll {
+  0% {
+    left: 0;
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 30px);
+    opacity: 0;
+  }
+}
+/* Le contenu de la bande arrive pendant la déchirure */
+.tpl-velours .vl-band-body > * {
+  opacity: 0;
+  transform: translateX(-24px);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tpl-velours .vl-band.is-open .vl-band-body > * {
+  opacity: 1;
+  transform: none;
+}
+.tpl-velours .vl-band.is-open .vl-band-body > :nth-child(1) {
+  transition-delay: 0.9s;
+}
+.tpl-velours .vl-band.is-open .vl-band-body > :nth-child(2) {
+  transition-delay: 1.3s;
+}
+.tpl-velours .vl-band-intro {
+  max-width: 30rem;
+  margin: 0 auto 1.8rem;
+  font-style: italic;
+  font-size: 1.22rem;
+  line-height: 1.6;
+  color: #f8eedd;
+}
+.tpl-velours .vl-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.tpl-velours .vl-fact {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.2rem;
+  padding: 0 0.4rem;
+}
+.tpl-velours .vl-fact + .vl-fact {
+  border-left: 1px solid rgba(234, 211, 160, 0.4);
+}
+.tpl-velours .vl-fact .vl-icon {
+  margin-bottom: 0.3rem;
+  color: var(--gold-soft);
+}
+.tpl-velours .vl-fact-label {
+  font-family: var(--font-display), serif;
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.tpl-velours .vl-fact-value {
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--cream);
+}
+.tpl-velours .vl-quote {
+  margin-top: 1rem;
+}
+.tpl-velours .quote {
+  margin: 0;
+}
+.tpl-velours .quote-mark {
+  display: block;
+  font-family: var(--font-display), serif;
+  font-size: 3.4rem;
+  line-height: 0.6;
+  color: var(--gold);
+}
+.tpl-velours .quote blockquote {
+  margin: 0.8rem auto 0.4rem;
+  max-width: 26rem;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--wine);
+}
+.tpl-velours .quote figcaption {
+  font-family: var(--font-display), serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #9a6b3c;
+}
+
+/* =====================================================================
+   Levons nos verres : satin et coupes de champagne, date et compte à rebours
+   ===================================================================== */
+.tpl-velours .vl-toast {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  padding: 5rem 0;
+  background: #1a0408;
+  color: var(--cream);
+}
+.tpl-velours .vl-toast-bg {
+  position: absolute;
+  inset: 0;
+  background: url('/templates/velours/champagne.webp') 80% 50% / cover no-repeat;
+  transform: scale(calc(1.08 - var(--sp, 0) * 0.04));
+}
+.tpl-velours .vl-toast-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(26, 4, 8, 0.82), rgba(26, 4, 8, 0.55) 60%, rgba(26, 4, 8, 0.25));
+}
+/* Un reflet passe sur les coupes de temps en temps */
+.tpl-velours .vl-toast-shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 236, 200, 0.16) 50%, transparent 60%) -120% 0 / 240% 100% no-repeat;
+  mix-blend-mode: screen;
+  animation: vl-toast-shine 7s ease-in-out 1s infinite;
+}
+@keyframes vl-toast-shine {
+  60%,
+  100% {
+    background-position: 120% 0;
+  }
+}
+.tpl-velours .vl-toast-bubbles {
+  left: 45%;
+}
+.tpl-velours .vl-big-date {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin: 0.4rem 0 0;
+}
+.tpl-velours .vl-big-day {
+  font-family: var(--font-display), serif;
+  font-size: clamp(5rem, 24vw, 6.6rem);
+  line-height: 1;
+  background: var(--champagne);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.tpl-velours .vl-big-rest {
+  display: grid;
+  gap: 0.2rem;
+  padding-left: 1rem;
+  border-left: 1px solid var(--gold);
+  text-align: left;
+  font-family: var(--font-display), serif;
+  font-size: 0.82rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cream);
+}
+.tpl-velours .vl-toast-time {
+  margin: 0.6rem 0 0;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--gold-soft);
+}
+.tpl-velours .vl-cd-kicker {
+  margin: 0 0 0.8rem;
+  font-family: var(--font-display), serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(244, 236, 223, 0.7);
+}
+.tpl-velours .vl-cd {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  max-width: 360px;
+  margin: 0 auto;
+}
+.tpl-velours .vl-cd-unit {
+  display: grid;
+  gap: 0.1rem;
+}
+.tpl-velours .vl-cd-unit + .vl-cd-unit {
+  border-left: 1px solid rgba(234, 211, 160, 0.35);
+}
+.tpl-velours .vl-cd-num {
+  font-family: var(--font-display), serif;
+  font-size: clamp(2rem, 9vw, 2.5rem);
+  line-height: 1.1;
+  color: #fff4e2;
+  animation: vl-tick 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes vl-tick {
+  from {
+    opacity: 0.2;
+    transform: translateY(-8px);
+    filter: blur(3px);
+  }
+}
+.tpl-velours .vl-cd-label {
+  font-family: var(--font-display), serif;
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.tpl-velours .vl-today {
+  margin: 0;
+  font-family: var(--font-script), cursive;
+  font-size: 3rem;
+  color: var(--gold-soft);
+}
+
+/* =====================================================================
+   Photos : galerie à l'horizontale, passe-partout crème filet d'or
+   ===================================================================== */
+.tpl-velours .vl-gallery-sec {
+  padding-bottom: 3.5rem;
+}
+.tpl-velours .vl-gallery-reveal {
+  position: relative;
+  z-index: 2;
+}
+.tpl-velours .vl-gallery {
+  --card: min(64vw, 300px);
+  display: flex;
+  gap: 1.4rem;
+  padding: 1.2rem calc(50% - var(--card) / 2) 1.6rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tpl-velours .vl-gallery::-webkit-scrollbar {
+  display: none;
+}
+.tpl-velours .vl-photo {
+  flex: 0 0 var(--card);
+  margin: 0;
+  scroll-snap-align: center;
+  transform: scale(0.88) rotate(calc((var(--i) - 1) * 1.5deg));
+  opacity: 0.6;
+  transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.7s ease;
+}
+.tpl-velours .vl-photo.is-active {
+  transform: none;
+  opacity: 1;
+}
+.tpl-velours .vl-photo-mat {
+  position: relative;
+  display: block;
+  padding: 12px;
+  background: var(--cream) url('/templates/velours/cream-paper.webp') 0 0 / 400px auto;
+  box-shadow: 0 26px 40px -22px rgba(0, 0, 0, 0.75);
+}
+.tpl-velours .vl-photo-mat::after {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px solid var(--gold);
+  pointer-events: none;
+}
+.tpl-velours .vl-photo-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+.tpl-velours .vl-photo figcaption {
+  margin-top: 0.7rem;
+  font-family: var(--font-display), serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-soft);
+}
+.tpl-velours .vl-gallery-nav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+}
+.tpl-velours .vl-arrow {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--cream);
+  box-shadow: inset 0 0 0 1px rgba(234, 211, 160, 0.6);
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.tpl-velours .vl-arrow:hover:not(:disabled) {
+  background: rgba(234, 211, 160, 0.15);
+}
+.tpl-velours .vl-arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.tpl-velours .vl-gallery-count {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-family: var(--font-display), serif;
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+}
+.tpl-velours .vl-gallery-count i {
+  width: 22px;
+  height: 1px;
+  background: var(--gold-soft);
+}
+
+/* =====================================================================
+   Programme : la soirée heure par heure, reliée par un fil d'or
+   ===================================================================== */
+.tpl-velours .vl-steps {
+  position: relative;
+  display: grid;
+  gap: 1.7rem;
+  max-width: 420px;
+  margin: 0.6rem auto 0;
+  padding: 0;
+  list-style: none;
+}
+.tpl-velours .vl-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 4.4rem 36px minmax(0, 1fr);
+  align-items: start;
+  gap: 0 0.9rem;
+  text-align: left;
+}
+.tpl-velours .vl-step.reveal {
+  transform: translateX(-26px);
+}
+.tpl-velours .vl-step.reveal.is-visible {
+  transform: none;
+}
+/* Le fil d'or entre deux étapes se tire quand l'étape apparaît */
+.tpl-velours .vl-step::after {
+  content: '';
+  position: absolute;
+  left: calc(4.4rem + 0.9rem + 17.5px);
+  top: 40px;
+  bottom: -1.5rem;
+  width: 1px;
+  background: linear-gradient(var(--gold), rgba(201, 161, 91, 0.3));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1s cubic-bezier(0.6, 0, 0.3, 1) 0.5s;
+}
+.tpl-velours .vl-step.is-visible::after {
+  transform: none;
+}
+.tpl-velours .vl-step-li:last-child .vl-step::after {
+  display: none;
+}
+.tpl-velours .vl-step-time {
+  padding-top: 0.2rem;
+  text-align: right;
+  font-family: var(--font-display), serif;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--wine);
+}
+.tpl-velours .vl-step-dot {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--cream);
+  color: var(--wine);
+  box-shadow: inset 0 0 0 1px var(--gold), 0 0 0 4px rgba(201, 161, 91, 0.12);
+  transform: scale(0.4);
+  transition: transform 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) 0.25s;
+}
+.tpl-velours .vl-step.is-visible .vl-step-dot {
+  transform: none;
+}
+.tpl-velours .vl-step-body {
+  display: grid;
+  padding-top: 0.25rem;
+}
+.tpl-velours .vl-step-title {
+  font-family: var(--font-display), serif;
+  font-size: 1.12rem;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.tpl-velours .vl-step-place {
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+.tpl-velours .vl-step-desc {
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Famille, histoire ---------- */
+.tpl-velours .family {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+}
+.tpl-velours .family-1 {
+  grid-template-columns: minmax(0, 300px);
+  justify-content: center;
+}
+.tpl-velours .family-item {
+  position: relative;
+  padding: 1.5rem 0.9rem;
+  background: rgba(255, 252, 246, 0.7);
+  box-shadow: inset 0 0 0 1px rgba(201, 161, 91, 0.45), inset 0 0 0 5px rgba(255, 252, 246, 0.7), inset 0 0 0 6px rgba(201, 161, 91, 0.3);
+}
+.tpl-velours .family-role {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-display), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #9a6b3c;
+}
+.tpl-velours .family-names {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.1rem;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.tpl-velours .story {
+  display: grid;
+  gap: 1.8rem;
+}
+.tpl-velours .story-item + .story-item::before {
+  content: '';
+  display: block;
+  width: 42px;
+  height: 1px;
+  margin: 0 auto 1.6rem;
+  background: var(--gold-soft);
+}
+.tpl-velours .story-item h3 {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display), serif;
+  font-weight: 400;
+  font-size: 1.45rem;
+  color: var(--cream);
+}
+.tpl-velours .story-item p {
+  margin: 0;
+  font-size: 1.08rem;
+  color: rgba(244, 236, 223, 0.88);
+}
+.tpl-velours .see-more-body {
+  position: relative;
+  overflow: hidden;
+  transition: max-height 0.7s cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.tpl-velours .see-more .reveal {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.tpl-velours .see-more.is-collapsed .see-more-body::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 120px;
+  background: linear-gradient(transparent, var(--wine) 88%);
+}
+.tpl-velours .see-more-btn {
+  margin-top: 0.8rem;
+  padding: 0.55rem 1.2rem;
+  border: 1px solid var(--gold-soft);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--cream);
+  font: 400 0.66rem var(--font-display), serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* =====================================================================
+   Lieu : la carte dans une déchirure du papier crème
+   ===================================================================== */
+.tpl-velours .vl-venue-sec {
+  padding-bottom: 4.5rem;
+}
+.tpl-velours .vl-map-band {
+  height: clamp(360px, 95vw, 470px);
+  padding: 0;
+  background: #d9cfc0;
+}
+.tpl-velours .vl-map-band .vl-band-body {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  margin: 0;
+}
+.tpl-velours .vl-map-band iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: sepia(0.22) saturate(0.85) contrast(1.02);
+}
+.tpl-velours .vl-map-band .vl-band-body > * {
+  transform: scale(1.04);
+}
+.tpl-velours .vl-map-band.is-open .vl-band-body > * {
+  transition-delay: 0.3s;
+  transform: none;
+}
+.tpl-velours .vl-venue-card {
+  margin-top: 0.4rem;
+}
+.tpl-velours .vl-venue {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.6rem;
+  line-height: 1.25;
+  color: var(--wine);
+}
+.tpl-velours .vl-venue-address {
+  margin: 0.2rem 0 0;
+  font-style: italic;
+  font-size: 1.1rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Tenue ---------- */
+.tpl-velours .section-dress .dresscode .intro {
+  max-width: 28rem;
+  margin: 0 auto;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--cream);
+}
+.tpl-velours .dresscode-label {
+  margin: 1.6rem 0 0.9rem;
+  font-family: var(--font-display), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-soft);
+}
+.tpl-velours .swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.9rem;
+}
+.tpl-velours .swatch {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--cream), 0 0 0 4px var(--gold), 0 12px 18px -8px rgba(0, 0, 0, 0.6);
+  animation: vl-pop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both;
+}
+@keyframes vl-pop {
+  from {
+    transform: scale(0);
+  }
+}
+.tpl-velours .dresscode-photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.6rem;
+}
+.tpl-velours .dresscode-photos-1 {
+  grid-template-columns: minmax(0, 260px);
+  justify-content: center;
+}
+.tpl-velours .dresscode-photo {
+  padding: 8px;
+  background: var(--cream);
+  box-shadow: 0 20px 30px -20px rgba(0, 0, 0, 0.7);
+}
+.tpl-velours .dresscode-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* =====================================================================
+   Cadeaux et réponse : cartes crème sur le velours, fleurs aux coins
+   ===================================================================== */
+.tpl-velours .vl-velvet {
+  background: #1c0409;
+}
+.tpl-velours .vl-velvet-bg {
+  position: absolute;
+  inset: 0;
+  background: url('/templates/velours/velvet.webp') center 75% / cover no-repeat;
+  transform: scaleY(-1);
+}
+.tpl-velours .vl-velvet-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(28, 4, 9, 0.5);
+}
+.tpl-velours .vl-rsvp-sec .vl-inner {
+  display: grid;
+  gap: 3.4rem;
+  padding: 1.5rem 0;
+}
+.tpl-velours .vl-card {
+  position: relative;
+  padding: 2.9rem 1.5rem 3rem;
+  background: var(--cream) url('/templates/velours/cream-paper.webp') 0 0 / 500px auto;
+  color: var(--ink);
+  box-shadow: 0 34px 60px -30px rgba(0, 0, 0, 0.85), 0 0 50px rgba(255, 190, 215, 0.08);
+}
+.tpl-velours .vl-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--gold);
+  box-shadow: inset 0 0 0 3px rgba(255, 252, 246, 0.6), inset 0 0 0 4px rgba(201, 161, 91, 0.35);
+  pointer-events: none;
+}
+.tpl-velours .vl-card-flower {
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 14px 14px rgba(0, 0, 0, 0.4));
+  opacity: 0;
+  transition: opacity 1s ease 0.4s, transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s;
+}
+.tpl-velours .vl-card-flower.is-tl {
+  left: -38px;
+  top: -44px;
+  width: 128px;
+  transform: scale(0.5) rotate(-40deg);
+}
+.tpl-velours .vl-card-flower.is-br {
+  scale: -1 1;
+  right: -40px;
+  bottom: -64px;
+  width: 112px;
+  transform: scale(0.5) rotate(40deg);
+}
+.tpl-velours .vl-card.is-visible .vl-card-flower {
+  opacity: 1;
+  transform: rotate(-8deg);
+}
+.tpl-velours .vl-card.is-visible .vl-card-flower.is-br {
+  transform: rotate(10deg);
+}
+.tpl-velours .gift-details {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: 1px dashed var(--gold);
+  font-size: 0.95rem;
+}
+.tpl-velours .contacts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+.tpl-velours .rsvp-preview-note {
+  margin: 0 auto 1rem;
+  font-size: 0.95rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.tpl-velours .rsvp-form,
+.tpl-velours .rsvp-done {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-sizing: border-box;
+  min-width: 0;
+  margin-top: 1rem;
+  text-align: left;
+}
+.tpl-velours .rsvp-done {
+  align-items: center;
+  text-align: center;
+}
+.tpl-velours .rsvp-done p {
+  margin: 0;
+}
+.tpl-velours .rsvp-done-title {
+  font-family: var(--font-display), serif;
+  font-size: 1.7rem;
+  line-height: 1.25;
+  color: var(--wine);
+}
+.tpl-velours .rsvp-for {
+  margin: 0;
+  text-align: center;
+}
+.tpl-velours .rsvp-choice {
+  display: grid;
+  gap: 0.6rem;
+}
+.tpl-velours .choice {
+  padding: 0.9rem;
+  border: 1px solid rgba(201, 161, 91, 0.7);
+  border-radius: 999px;
+  background: rgba(255, 252, 246, 0.7);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.tpl-velours .choice:hover {
+  border-color: var(--wine);
+}
+.tpl-velours .choice.is-active {
+  border-color: transparent;
+  background: linear-gradient(180deg, var(--wine-2), var(--wine));
+  color: var(--cream);
+  box-shadow: inset 0 0 0 1px rgba(234, 211, 160, 0.5);
+}
+.tpl-velours .btn-outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--wine);
+  color: var(--wine) !important;
+}
+.tpl-velours .btn-link {
+  margin-top: 0.4rem;
+  background: none;
+  box-shadow: none;
+  color: var(--ink-soft) !important;
+  text-decoration: underline;
+}
+.tpl-velours .btn-link::after {
+  content: none;
+}
+.tpl-velours .btn:disabled {
+  opacity: 0.6;
+}
+.tpl-velours .field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: var(--font-display), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.tpl-velours .field select,
+.tpl-velours .field textarea {
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(201, 161, 91, 0.6);
+  border-radius: 14px;
+  background: rgba(255, 252, 246, 0.85);
+  color: var(--ink);
+  font: inherit;
+  font-family: var(--font-sans), serif;
+  font-size: 1.05rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.tpl-velours .field select:focus,
+.tpl-velours .field textarea:focus {
+  outline: none;
+  border-color: var(--wine);
+}
+.tpl-velours .rsvp-form .btn {
+  align-self: center;
+  margin-top: 0.2rem;
+}
+.tpl-velours .form-error {
+  margin: 0;
+  color: #a1192a;
+}
+.tpl-velours .rsvp-deadline,
+.tpl-velours .rsvp-closed {
+  margin: 0;
+  text-align: center;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+.tpl-velours .ticket-inline {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 0.3rem;
+  width: 100%;
+  margin-top: 1.2rem;
+  padding: 1.5rem 1.1rem;
+  overflow-wrap: anywhere;
+  border: 1px dashed var(--gold);
+  background: rgba(255, 252, 246, 0.85);
+}
+.tpl-velours .ticket-inline > * {
+  max-width: 100%;
+}
+.tpl-velours .ticket-inline .btn {
+  box-sizing: border-box;
+  white-space: normal;
+}
+.tpl-velours .ticket-inline-kicker {
+  margin: 0;
+  font-family: var(--font-display), serif;
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #9a6b3c;
+}
+.tpl-velours .ticket-inline-qr {
+  width: 180px;
+  height: 180px;
+  margin: 0.5rem 0 0.2rem;
+  padding: 8px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(201, 161, 91, 0.6);
+}
+.tpl-velours .ticket-inline-code {
+  margin: 0;
+  font-size: 0.8rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-soft);
+}
+.tpl-velours .ticket-inline-name {
+  margin: 0.3rem 0 0;
+  font-family: var(--font-display), serif;
+  font-size: 1.4rem;
+}
+.tpl-velours .ticket-inline-note {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+/* Réponse « oui » : bulles et paillettes d'or */
+.tpl-velours .vl-cheers {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  overflow: hidden;
+}
+.tpl-velours .vl-cheers i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin: -6px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 240, 210, 0.85);
+  background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, 0.9), rgba(255, 230, 190, 0.15) 62%);
+  opacity: 0;
+  animation: vl-cheer 2s cubic-bezier(0.15, 0.7, 0.3, 1) var(--dl) forwards;
+}
+.tpl-velours .vl-cheers i.is-flake {
+  width: 8px;
+  height: 4px;
+  border: 0;
+  border-radius: 1px;
+  background: linear-gradient(90deg, #f7e5bc, #c99a4c, #f3dfb2);
+}
+@keyframes vl-cheer {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0);
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--x), calc(var(--y) + 140px)) scale(var(--s)) rotate(var(--rot));
+  }
+}
+
+/* =====================================================================
+   Fin : le velours en lumière, le prénom à l'encre de champagne
+   ===================================================================== */
+.tpl-velours .vl-closing {
+  position: relative;
+  overflow: hidden;
+  padding: 7rem 0 2rem;
+  background: #1c0409;
+  color: var(--cream);
+}
+.tpl-velours .vl-closing-bg {
+  position: absolute;
+  inset: 0;
+  background: url('/templates/velours/velvet.webp') center 85% / cover no-repeat;
+  transform: scale(calc(1.06 + var(--sp, 0) * 0.04));
+}
+.tpl-velours .vl-closing-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #1c0409, rgba(28, 4, 9, 0.35) 40%, rgba(28, 4, 9, 0.6));
+}
+.tpl-velours .vl-closing-reveal > p {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tpl-velours .vl-closing-reveal.is-visible > p {
+  opacity: 1;
+  transform: none;
+}
+.tpl-velours .vl-closing-reveal.is-visible > p:nth-of-type(2) {
+  transition-delay: 0.35s;
+}
+.tpl-velours .vl-closing-reveal.is-visible > p:nth-of-type(3) {
+  transition-delay: 0.7s;
+}
+.tpl-velours .vl-closing-text {
+  max-width: 24rem;
+  margin: 0 auto 0.4rem;
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: #f8eedd;
+}
+.tpl-velours .vl-closing-name {
+  margin: 0;
+  font-family: var(--font-script), cursive;
+  font-size: clamp(4rem, 18vw, 5.4rem);
+  line-height: 1.2;
+  background: var(--champagne);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vl-foil 6s ease-in-out infinite;
+}
+.tpl-velours .vl-closing-date {
+  margin: 0.4rem 0 0;
+  font-family: var(--font-display), serif;
+  font-size: 0.74rem;
+  letter-spacing: 0.3em;
+  color: var(--gold-soft);
+}
+.tpl-velours .vl-made-with {
+  position: relative;
+  z-index: 2;
+  margin: 4.5rem 0 0;
+  font-size: 0.82rem;
+  color: rgba(244, 236, 223, 0.55);
+}
+.tpl-velours .music-btn {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 40;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  width: 46px;
+  height: 46px;
+  padding-bottom: 14px;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--wine-2), var(--wine));
+  box-shadow: inset 0 0 0 1px var(--gold-soft), 0 8px 18px rgba(0, 0, 0, 0.45);
+  cursor: pointer;
+}
+.tpl-velours .music-btn span {
+  width: 3px;
+  height: 6px;
+  background: var(--gold-soft);
+}
+.tpl-velours .music-btn.is-playing span {
+  animation: vl-eq 0.9s ease-in-out infinite;
+}
+.tpl-velours .music-btn.is-playing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.tpl-velours .music-btn.is-playing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes vl-eq {
+  50% {
+    height: 18px;
+  }
+}
+
+/* =====================================================================
+   Motion : apparitions longues et floues, titres mot à mot
+   ===================================================================== */
+.tpl-velours .reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  filter: blur(6px);
+  transition:
+    opacity 1.1s ease,
+    transform 1.4s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 1.1s ease;
+}
+.tpl-velours .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.tpl-velours .reveal > p,
+.tpl-velours .reveal > .vl-big-date {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 1s ease 0.5s, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s;
+}
+.tpl-velours .reveal.is-visible > p,
+.tpl-velours .reveal.is-visible > .vl-big-date {
+  opacity: 1;
+  transform: none;
+}
+.tpl-velours .reveal > .vl-kicker {
+  letter-spacing: 0.6em;
+  transition: opacity 1.2s ease, transform 1.2s cubic-bezier(0.16, 1, 0.3, 1), letter-spacing 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.tpl-velours .reveal.is-visible > .vl-kicker {
+  letter-spacing: 0.34em;
+}
+.tpl-velours .vl-w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding: 0 0.03em 0.14em;
+  margin-bottom: -0.14em;
+}
+.tpl-velours .vl-w > span {
+  display: inline-block;
+  transform: translateY(110%) rotate(6deg);
+  transform-origin: 0 100%;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(0.15s + var(--w, 0) * 0.09s);
+}
+.tpl-velours .is-visible .vl-w > span {
+  transform: none;
+}
+
+/* =====================================================================
+   Grands écrans : la mise en page s'élargit, le texte garde sa taille
+   ===================================================================== */
+@media (min-width: 900px) {
+  .tpl-velours .vl-hero-frame {
+    width: min(440px, calc(76svh * 0.7589));
+  }
+  .tpl-velours .vl-scroll {
+    bottom: 1.8rem;
+  }
+  .tpl-velours .vl-toast .vl-inner {
+    width: min(100% - 6rem, 1060px);
+  }
+  .tpl-velours .vl-toast-card {
+    max-width: 460px;
+  }
+  .tpl-velours .vl-toast-bg::after {
+    background: linear-gradient(90deg, rgba(26, 4, 8, 0.85), rgba(26, 4, 8, 0.5) 45%, rgba(26, 4, 8, 0.05) 75%);
+  }
+  .tpl-velours .vl-toast-bg {
+    background-position: 100% 45%;
+  }
+  .tpl-velours .vl-flower-tl {
+    left: 4%;
+    top: 1.5rem;
+    width: 200px;
+  }
+  .tpl-velours .vl-flower-r {
+    right: 4%;
+    top: 4rem;
+    width: 200px;
+  }
+  .tpl-velours .vl-rsvp-sec .vl-inner {
+    width: min(100% - 6rem, 1000px);
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    align-items: start;
+    column-gap: 3rem;
+  }
+  .tpl-velours .vl-map-band {
+    height: 460px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpl-velours *,
+  .tpl-velours *::before,
+  .tpl-velours *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+  .tpl-velours .reveal,
+  .tpl-velours .reveal > p,
+  .tpl-velours .vl-w > span {
+    transform: none !important;
+    filter: none !important;
+  }
+  .tpl-velours .vl-bubbles {
+    display: none;
+  }
+}

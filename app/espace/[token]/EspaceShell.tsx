@@ -75,6 +75,8 @@ interface Props {
   children: React.ReactNode;
   token: string;
   title: string;
+  /** Type d'événement : donne sa couleur à tout l'espace */
+  eventType?: string;
   subtitle: string;
   date: string;
   days: number;
@@ -93,7 +95,7 @@ interface Props {
 }
 
 /** Cadre de l'espace client : barre latérale sur ordinateur, onglets en bas sur téléphone. */
-export default function EspaceShell({ children, token, title, subtitle, date, days, invitationPath, helpLink, features, draft, changes = 0, account, viaAdmin, hasAccount }: Props) {
+export default function EspaceShell({ children, token, title, eventType, subtitle, date, days, invitationPath, helpLink, features, draft, changes = 0, account, viaAdmin, hasAccount }: Props) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -112,16 +114,16 @@ export default function EspaceShell({ children, token, title, subtitle, date, da
   }
   const base = `/espace/${token}`;
   const items = [
-    { href: base, label: 'Tableau de bord', short: 'Accueil', icon: 'home', show: true },
-    { href: `${base}/invitation`, label: 'Mon invitation', short: 'Invitation', icon: 'invitation', show: true },
-    { href: `${base}/invites`, label: 'Invités', short: 'Invités', icon: 'guests', show: features.guests },
-    { href: `${base}/tables`, label: 'Plan de table', short: 'Tables', icon: 'tables', show: features.tables },
-    { href: `${base}/jour-j`, label: 'Jour J', short: 'Jour J', icon: 'dayj', show: features.dayJ },
+    { href: base, label: 'Tableau de bord', hint: 'Où vous en êtes, quoi faire ensuite', short: 'Accueil', icon: 'home', show: true },
+    { href: `${base}/invitation`, label: 'Mon invitation', hint: 'Textes, photos, musique', short: 'Invitation', icon: 'invitation', show: true },
+    { href: `${base}/invites`, label: 'Invités', hint: 'Ajouter, envoyer, suivre les réponses', short: 'Invités', icon: 'guests', show: features.guests },
+    { href: `${base}/tables`, label: 'Plan de table', hint: 'Placer chacun à sa table', short: 'Tables', icon: 'tables', show: features.tables },
+    { href: `${base}/jour-j`, label: 'Jour J', hint: 'Scanner les billets à l’entrée', short: 'Jour J', icon: 'dayj', show: features.dayJ },
   ].filter((i) => i.show);
   const active = (href: string) => (href === base ? pathname === base : pathname.startsWith(href));
 
   return (
-    <div className="cs">
+    <div className="cs" data-event={eventType}>
       <aside className="cs-side">
         <span className="cs-brand">Blessed Invite</span>
         {account && (
@@ -145,7 +147,10 @@ export default function EspaceShell({ children, token, title, subtitle, date, da
           {items.map((i) => (
             <Link key={i.href} href={i.href} className={active(i.href) ? 'is-active' : ''} aria-current={active(i.href) ? 'page' : undefined}>
               <Icon name={i.icon} />
-              <span>{i.label}</span>
+              <span className="cs-nav-text">
+                {i.label}
+                <small>{i.hint}</small>
+              </span>
               {i.icon === 'guests' && changes > 0 && (
                 <b className="cs-nav-badge" title={`${changes} réponse(s) modifiée(s)`}>
                   {changes}

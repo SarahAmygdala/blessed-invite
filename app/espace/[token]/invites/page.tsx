@@ -1,3 +1,4 @@
+import PageHelp from '../PageHelp';
 import { notFound, redirect } from 'next/navigation';
 import { store } from '@/lib/store';
 import { getClientEvent } from '@/lib/espace';
@@ -22,6 +23,15 @@ export default async function InvitesPage({ params, searchParams }: { params: Pr
   const guests = await store.listGuests(event.id);
   return (
     <>
+    <PageHelp
+      id="invites"
+      title="Vos invités en 3 temps"
+      steps={[
+        <span key="s1"><strong>Ajoutez</strong> chaque foyer (un couple, une famille = une invitation), un par un ou depuis Excel.</span>,
+        <span key="s2"><strong>Envoyez</strong> à chacun son lien personnel : touchez « WhatsApp » sur sa ligne.</span>,
+        <span key="s3"><strong>Suivez</strong> qui a ouvert et qui a répondu, puis relancez en un toucher ceux qui tardent.</span>,
+      ]}
+    />
     <ChangesAlert token={token} items={changeItems(guests, plan.tables)} tablesHref={plan.tables ? `/espace/${token}/tables` : undefined} demo={!!event.isDemo} />
     <InvitesClient
       token={token}

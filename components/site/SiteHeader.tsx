@@ -6,8 +6,7 @@ import { useState } from 'react';
 const NAV = [
   { href: '/modeles', label: 'Modèles' },
   { href: '/offres', label: 'Offres' },
-  { href: '/#comment-ca-marche', label: 'Comment ça marche' },
-  { href: '/#faq', label: 'FAQ' },
+  { href: '/offres#faq', label: 'FAQ' },
 ];
 
 export default function SiteHeader() {

@@ -1,4 +1,5 @@
 import { NextResponse, after } from 'next/server';
+import { siteOrigin } from '@/lib/site';
 import { notifyRsvpChange } from '@/lib/notify';
 import { store } from '@/lib/store';
 import { getPlan } from '@/lib/plans';
@@ -74,7 +75,7 @@ export async function POST(req: Request) {
   // E-mail au client, envoyé après la réponse pour ne pas faire attendre l'invité
   if (changed && updated && patch.changes) {
     const change = patch.changes[patch.changes.length - 1];
-    const origin = new URL(req.url).origin;
+    const origin = siteOrigin(req);
     after(() => notifyRsvpChange(event, updated, change, origin).catch((e) => console.error('[alerte e-mail]', e)));
   }
   return NextResponse.json({ status: updated?.status, seats });

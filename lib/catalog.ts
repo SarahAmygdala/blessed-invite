@@ -14,6 +14,12 @@ export interface CatalogItem {
   type: EventType;
   name: string;
   description: string;
+  /** Famille de style affichée sur la carte (Floral, Prestige…) */
+  style: string;
+  /** Une ligne courte sous le nom, sur la carte du catalogue */
+  tagline: string;
+  /** Badge « Nouveau » */
+  isNew?: boolean;
   palette: string[];
   /** Lien de l'invitation de démo. Vide = "bientôt disponible" */
   demoPath?: string;
@@ -23,6 +29,8 @@ export interface CatalogItem {
 export const CATALOG: CatalogItem[] = [
   {
     id: 'elegance-mariage',
+    style: 'Romantique',
+    tagline: 'Roses rouges et papier déchiré',
     template: 'elegance',
     type: 'mariage',
     name: 'Pétales',
@@ -32,37 +40,9 @@ export const CATALOG: CatalogItem[] = [
     suggestedPlan: 'premium',
   },
   {
-    id: 'elegance-bapteme',
-    template: 'elegance',
-    type: 'bapteme',
-    name: 'Pétales',
-    description: 'Roses et pétales pour accueillir un enfant dans la foi : enveloppe scellée, programme et réponse en ligne.',
-    palette: ['#F8F5F0', '#8E0D1D', '#E8C9CC'],
-    demoPath: '/e/bapteme-kanto?g=DEMO2027',
-    suggestedPlan: 'rsvp',
-  },
-  {
-    id: 'elegance-anniversaire',
-    template: 'elegance',
-    type: 'anniversaire',
-    name: 'Pétales',
-    description: 'Un anniversaire chic : compte à rebours, programme de la soirée, lieu et musique.',
-    palette: ['#6D0915', '#F8F5F0', '#C8102E'],
-    demoPath: '/e/mialy-30-ans',
-    suggestedPlan: 'essentiel',
-  },
-  {
-    id: 'elegance-reussite',
-    template: 'elegance',
-    type: 'reussite',
-    name: 'Pétales',
-    description: 'Diplôme, concours, promotion : partagez votre fierté et réunissez vos proches.',
-    palette: ['#F8F5F0', '#8E0D1D', '#1C1A1B'],
-    demoPath: '/e/fanilo-diplome',
-    suggestedPlan: 'essentiel',
-  },
-  {
     id: 'hortensia-mariage',
+    style: 'Floral',
+    tagline: 'Sauge, filets dorés et fleurs blanches',
     template: 'hortensia',
     type: 'mariage',
     name: 'Hortensia',
@@ -73,6 +53,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'boheme-mariage',
+    style: 'Bohème',
+    tagline: 'Terracotta, pampa et fleurs séchées',
     template: 'boheme',
     type: 'mariage',
     name: 'Bohème',
@@ -83,6 +65,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'printemps-mariage',
+    style: 'Floral',
+    tagline: 'Fleurs des champs et lavande',
     template: 'printemps',
     type: 'mariage',
     name: 'Printemps',
@@ -93,6 +77,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'royal-mariage',
+    style: 'Prestige',
+    tagline: 'Bleu roi et sceau en diamant',
     template: 'royal',
     type: 'mariage',
     name: 'Royal',
@@ -103,6 +89,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'chocolat-mariage',
+    style: 'Prestige',
+    tagline: 'Chocolat et feuille d’or',
     template: 'chocolat',
     type: 'mariage',
     name: 'Chocolat',
@@ -113,6 +101,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'onyx-mariage',
+    style: 'Prestige',
+    tagline: 'Noir anthracite et or',
     template: 'onyx',
     type: 'mariage',
     name: 'Onyx',
@@ -123,6 +113,9 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'minuit-mariage',
+    style: 'Féerique',
+    tagline: 'Conte de fées bleu nuit',
+    isNew: true,
     template: 'minuit',
     type: 'mariage',
     name: 'Midnight',
@@ -132,7 +125,35 @@ export const CATALOG: CatalogItem[] = [
     suggestedPlan: 'premium',
   },
   {
+    id: 'velours-anniversaire',
+    style: 'Glamour',
+    tagline: 'Bordeaux, dentelle et champagne',
+    isNew: true,
+    template: 'velours',
+    type: 'anniversaire',
+    name: 'Velvet',
+    description: 'Bordeaux, crème et champagne. Enveloppe à dentelle, papier déchiré qui se dévoile, velours, coupes de champagne et cadre fleuri.',
+    palette: ['#5E1220', '#F1E6D3', '#C9A15B'],
+    demoPath: '/e/tsiky-anniversaire?g=VELOURS27',
+    suggestedPlan: 'premium',
+  },
+  {
+    id: 'lanterne-anniversaire',
+    style: 'Féerique',
+    tagline: 'Lanternes, lilas et soleil doré',
+    isNew: true,
+    template: 'lanterne',
+    type: 'anniversaire',
+    name: 'Lanterns',
+    description: 'Lilas, violet et or. Enveloppe au cachet de soleil, lanternes de papier qui s’envolent dans le ciel du soir, lys dorés.',
+    palette: ['#3A2160', '#E9DDF4', '#D9A94E'],
+    demoPath: '/e/mialy-anniversaire?g=LANTERNE27',
+    suggestedPlan: 'premium',
+  },
+  {
     id: 'prestige-anniversaire',
+    style: 'Prestige',
+    tagline: 'Bleu nuit et portrait couronné',
     template: 'prestige',
     type: 'anniversaire',
     name: 'Prestige',
@@ -143,6 +164,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'eclat-anniversaire',
+    style: 'Moderne',
+    tagline: 'Argent, paillettes et chrome',
     template: 'eclat',
     type: 'anniversaire',
     name: 'Éclat',
@@ -153,6 +176,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'amalfi-anniversaire',
+    style: 'Méditerranée',
+    tagline: 'Citrons et rayures d’été',
     template: 'amalfi',
     type: 'anniversaire',
     name: 'Amalfi',
@@ -163,6 +188,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'festif-anniversaire',
+    style: 'Festif',
+    tagline: 'Confettis et couleurs vives',
     template: 'festif',
     type: 'anniversaire',
     name: 'Festif',
@@ -172,6 +199,8 @@ export const CATALOG: CatalogItem[] = [
   },
   {
     id: 'pastel-bapteme',
+    style: 'Tendre',
+    tagline: 'Nuages et tons doux',
     template: 'pastel',
     type: 'bapteme',
     name: 'Pastel',

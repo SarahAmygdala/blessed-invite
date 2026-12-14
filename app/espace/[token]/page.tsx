@@ -167,12 +167,45 @@ export default async function EspaceHome({ params }: { params: Promise<{ token: 
       {/* Invités qui ont changé d'avis : reste affiché jusqu'à « C'est noté » */}
       <ChangesAlert token={token} items={changes} tablesHref={plan.tables ? `${base}/tables` : undefined} demo={!!event.isDemo} />
 
+      {/* Le parcours, de la vérification au Jour J : ce qui est fait, ce qu'il reste */}
+      <section className="db-journey" aria-label="Vos étapes">
+        <div className="db-journey-head">
+          <h3>Votre parcours</h3>
+          <span>
+            {doneSteps === steps.length ? 'Tout est fait, bravo !' : `${doneSteps} étape${doneSteps > 1 ? 's' : ''} sur ${steps.length} terminée${doneSteps > 1 ? 's' : ''}`}
+          </span>
+        </div>
+        <div className="db-journey-bar" aria-hidden="true">
+          <i style={{ width: `${(doneSteps / steps.length) * 100}%` }} />
+        </div>
+        <ol>
+          {steps.map((st, i) => (
+            <li key={st.label} className={st.done ? 'is-done' : st === next ? 'is-next' : ''}>
+              <Link href={st.href}>
+                <span className="db-journey-dot">
+                  {st.done ? (
+                    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  ) : (
+                    i + 1
+                  )}
+                </span>
+                <strong>{st.label}</strong>
+                <small>{st.hint}</small>
+                {st === next && <em>{st.cta} →</em>}
+              </Link>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       {/* Indicateurs */}
       <section className="db-kpis" aria-label="Chiffres clés">
-        <Link href={`${base}/invites?filtre=attente`} className="db-kpi">
+        <Link href={`${base}/invites?filtre=attente`} className="db-kpi is-k1">
           <Ring value={s.invitations ? answered / s.invitations : 0} label="Taux de réponse" tone="green" />
           <div>
-            <span className="db-kpi-label">Réponses</span>
+            <span className="db-kpi-label">Qui a répondu ?</span>
             <strong>
               {answered}
               <small> / {s.invitations}</small>
@@ -182,20 +215,20 @@ export default async function EspaceHome({ params }: { params: Promise<{ token: 
             </span>
           </div>
         </Link>
-        <Link href={`${base}/invites?filtre=presents`} className="db-kpi">
+        <Link href={`${base}/invites?filtre=presents`} className="db-kpi is-k2">
           <span className="db-kpi-icon" aria-hidden="true">
             ♥
           </span>
           <div>
-            <span className="db-kpi-label">Personnes attendues</span>
+            <span className="db-kpi-label">Combien viennent ?</span>
             <strong>{s.seatsYes}</strong>
             <span className="db-kpi-sub">sur {invitedSeats} place(s) proposée(s)</span>
           </div>
         </Link>
-        <Link href={`${base}/invites?filtre=a-envoyer`} className="db-kpi">
+        <Link href={`${base}/invites?filtre=a-envoyer`} className="db-kpi is-k3">
           <Ring value={s.invitations ? s.opened / s.invitations : 0} label="Invitations ouvertes" />
           <div>
-            <span className="db-kpi-label">Invitations ouvertes</span>
+            <span className="db-kpi-label">Qui l’a ouverte ?</span>
             <strong>
               {s.opened}
               <small> / {s.invitations}</small>
@@ -204,10 +237,10 @@ export default async function EspaceHome({ params }: { params: Promise<{ token: 
           </div>
         </Link>
         {plan.tables ? (
-          <Link href={`${base}/tables`} className="db-kpi">
+          <Link href={`${base}/tables`} className="db-kpi is-k4">
             <Ring value={s.seatsYes ? seatedSeats / s.seatsYes : 0} label="Personnes placées à table" />
             <div>
-              <span className="db-kpi-label">Placées à table</span>
+              <span className="db-kpi-label">Qui est placé ?</span>
               <strong>
                 {seatedSeats}
                 <small> / {s.seatsYes}</small>
@@ -218,7 +251,7 @@ export default async function EspaceHome({ params }: { params: Promise<{ token: 
             </div>
           </Link>
         ) : (
-          <Link href={`${base}/invites`} className="db-kpi">
+          <Link href={`${base}/invites`} className="db-kpi is-k4">
             <Ring value={s.invitations / limit} label="Invitations utilisées" />
             <div>
               <span className="db-kpi-label">Invitations utilisées</span>
@@ -291,33 +324,6 @@ export default async function EspaceHome({ params }: { params: Promise<{ token: 
         </section>
 
         <div className="db-side">
-          {/* Étapes */}
-          <section className="cs-card">
-            <div className="cs-card-head">
-              <h3 className="cs-card-title">Vos étapes</h3>
-              <span className="cs-chip">
-                {doneSteps}/{steps.length}
-              </span>
-            </div>
-            <div className="db-steps-bar" aria-hidden="true">
-              <i style={{ width: `${(doneSteps / steps.length) * 100}%` }} />
-            </div>
-            <ol className="db-steps">
-              {steps.map((st, i) => (
-                <li key={st.label} className={st.done ? 'is-done' : st === next ? 'is-next' : ''}>
-                  <Link href={st.href}>
-                    <span className="db-step-dot">{st.done ? '✓' : i + 1}</span>
-                    <span className="db-step-text">
-                      <strong>{st.label}</strong>
-                      <small>{st.hint}</small>
-                    </span>
-                    {!st.done && <span className="db-step-cta">{st.cta}</span>}
-                  </Link>
-                </li>
-              ))}
-            </ol>
-          </section>
-
           {/* Alertes e-mail : prévenu quand un invité change sa réponse */}
           {plan.rsvp && (
             <section className="cs-card">

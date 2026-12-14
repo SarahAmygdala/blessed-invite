@@ -2,6 +2,7 @@
 import { useRouter } from 'next/navigation';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { EXTRA_PACKS, PLANS, extraGuestsOf, formatAr, packsFor, quote, type PlanId } from '@/lib/plans';
+import { SITE } from '@/lib/site';
 import { EVENT_TYPE_LABELS } from '@/lib/format';
 import { MAX_DRESS_COLORS, MAX_DRESS_PHOTOS, MAX_PHOTOS } from '@/lib/order-labels';
 import ImagePicker from '@/components/site/ImagePicker';
@@ -14,7 +15,7 @@ import { startNavigationProgress } from '@/components/ui/navigation';
 import { Spinner, useFeedback } from '@/components/ui/feedback';
 
 interface Props {
-  templates: { id: string; name: string; description: string }[];
+  templates: { id: string; name: string; description: string; only?: string[]; poster?: string; style?: string }[];
   /** Démo à montrer dans l'aperçu, par type d'événement */
   demos: Record<string, string>;
   initial: { plan: PlanId; template: string; eventType: string; packs100: number; packs200: number; guestEstimate?: number };
@@ -32,17 +33,71 @@ const MESSAGE_EXAMPLES: Record<string, string> = {
   autre: 'Nous serions heureux de vous compter parmi nous pour cette belle occasion.',
 };
 
+/** Phrases d'accueil toutes prêtes, trois tons par événement */
+const MESSAGE_IDEAS: Record<string, { label: string; text: string }[]> = {
+  mariage: [
+    { label: 'Romantique', text: 'Deux cœurs, une promesse. Nous avons la joie de vous inviter à célébrer notre union, entourés de ceux que nous aimons.' },
+    { label: 'Chrétien', text: 'Par la grâce de Dieu et avec la bénédiction de nos familles, nous avons la joie de vous convier à notre mariage.' },
+    { label: 'Festif', text: 'On se dit oui ! Venez célébrer avec nous ce grand jour, et préparez-vous à danser jusqu’au bout de la nuit.' },
+  ],
+  fiancailles: [
+    { label: 'Romantique', text: 'Il a demandé, elle a dit oui. Nous serions heureux de partager avec vous la joie de nos fiançailles.' },
+    { label: 'Chrétien', text: 'Avec la bénédiction de Dieu et de nos familles, nous avons la joie de vous annoncer nos fiançailles.' },
+    { label: 'Festif', text: 'C’est officiel : nous sommes fiancés ! Venez trinquer avec nous à cette belle nouvelle.' },
+  ],
+  bapteme: [
+    { label: 'Tendre', text: 'Notre petit trésor va recevoir le baptême. Nous serions heureux de vous compter parmi nous pour ce jour béni.' },
+    { label: 'Chrétien', text: '« Laissez venir à moi les petits enfants. » Nous avons la joie de vous inviter au baptême de notre enfant.' },
+    { label: 'Convivial', text: 'Une belle journée en famille s’annonce : rejoignez-nous pour le baptême, suivi d’un repas tous ensemble.' },
+  ],
+  anniversaire: [
+    { label: 'Élégant', text: 'Une nouvelle année, de nouveaux souvenirs. J’ai le plaisir de vous inviter à célébrer mon anniversaire.' },
+    { label: 'Festif', text: 'Ça se fête ! Musique, rires et gâteau : venez souffler les bougies avec moi.' },
+    { label: 'Surprise', text: 'Chut, c’est une surprise ! Aidez-nous à préparer une fête inoubliable. Surtout, n’en parlez pas.' },
+  ],
+  reussite: [
+    { label: 'Fier', text: 'Des années d’efforts récompensées. J’ai la joie de vous inviter à célébrer ma réussite avec moi.' },
+    { label: 'Reconnaissant', text: 'Rien n’aurait été possible sans vous. Venez fêter ce diplôme avec ceux qui m’ont soutenu.' },
+    { label: 'Festif', text: 'Diplôme en poche ! Place à la fête : je vous attends pour célébrer ça comme il se doit.' },
+  ],
+  autre: [
+    { label: 'Élégant', text: 'Nous avons le plaisir de vous convier à cette belle occasion et serions honorés de votre présence.' },
+    { label: 'Chaleureux', text: 'Votre présence rendra ce moment encore plus précieux. Nous vous attendons avec joie.' },
+    { label: 'Festif', text: 'Une fête se prépare et elle ne serait pas complète sans vous. Rejoignez-nous !' },
+  ],
+};
+
+/** Les étapes, dans l'ordre du formulaire. « Personnalisation » est facultative et ne compte pas dans la progression. */
 const STEPS = [
-  { id: 'offre', label: 'Offre' },
-  { id: 'evenement', label: 'Événement' },
-  { id: 'details', label: 'Détails' },
-  { id: 'message', label: 'Message' },
-  { id: 'famille', label: 'Famille' },
-  { id: 'photos', label: 'Photos & musique' },
-  { id: 'tenue', label: 'Dress code' },
-  { id: 'contact', label: 'Coordonnées' },
+  { id: 'evenement', label: 'Événement', optional: false },
+  { id: 'details', label: 'Informations', optional: false },
+  { id: 'offre', label: 'Offre', optional: false },
+  { id: 'perso', label: 'Personnalisation', optional: true },
+  { id: 'contact', label: 'Coordonnées', optional: false },
 ] as const;
 type StepId = (typeof STEPS)[number]['id'];
+const REQUIRED = STEPS.filter((s) => !s.optional);
+const LAST = STEPS.length - 1;
+/** Champs vérifiés avant de passer à l'étape suivante */
+const STEP_FIELDS: Partial<Record<StepId, string[]>> = {
+  details: ['host1', 'host1Full', 'host2Full', 'date', 'city', 'venueName'],
+  contact: ['clientName', 'clientPhone', 'clientEmail'],
+};
+
+/** Ce qui rassure, à côté du bouton d'envoi (uniquement des engagements déjà annoncés sur le site) */
+const TRUST = [
+  'Aucun paiement maintenant',
+  'Vous validez l’aperçu avant l’envoi aux invités',
+  `Prête en environ ${SITE.deliveryDays} jours ouvrés`,
+  'Modifications possibles, même après l’envoi',
+  'Suivi personnel sur WhatsApp',
+];
+
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+/** Curseur du nombre d'invitations */
+const GUESTS_MIN = 50;
+const GUESTS_MAX = 1000;
 
 /** Champs texte gardés dans le brouillon (les photos ne peuvent pas l'être) */
 const TEXT_FIELDS = [
@@ -74,6 +129,9 @@ export default function OrderForm({ templates, demos, initial }: Props) {
   const [musicError, setMusicError] = useState('');
   const musicSrc = useMemo(() => (music ? URL.createObjectURL(music) : ''), [music]);
   useEffect(() => () => void (musicSrc && URL.revokeObjectURL(musicSrc)), [musicSrc]);
+  // Photos du client : adresses locales (blob:) lisibles par l'aperçu en direct, qui est sur le même site
+  const photoUrls = useMemo(() => photos.map((p) => URL.createObjectURL(p)), [photos]);
+  useEffect(() => () => photoUrls.forEach((u) => URL.revokeObjectURL(u)), [photoUrls]);
   const [dressColors, setDressColors] = useState<string[]>([]);
   const [family, setFamily] = useState<FamilyMember[]>([]);
   /** Nombre d'invitations (foyers) prévues : sert à proposer les packs */
@@ -82,17 +140,33 @@ export default function OrderForm({ templates, demos, initial }: Props) {
   const [errors, setErrors] = useState<Errors>({});
   const [sending, setSending] = useState(false);
   const [error, setError] = useState('');
-  const [active, setActive] = useState<StepId>('offre');
+  const [step, setStep] = useState(0);
+  const active: StepId = STEPS[step].id;
+  /** Étape la plus loin atteinte : les étapes d'avant peuvent afficher leur coche */
+  const [reached, setReached] = useState(0);
+  useEffect(() => setReached((r) => Math.max(r, step)), [step]);
+  /** Petit mot de félicitation affiché en passant à l'étape suivante */
+  const [cheer, setCheer] = useState<{ id: number; text: string } | null>(null);
+  /** Envoi réussi : l'enveloppe est scellée, puis on part vers la page Merci */
+  const [sent, setSent] = useState(false);
+  /** Mobile : aperçu de l'invitation en plein écran */
+  const [previewOpen, setPreviewOpen] = useState(false);
   const [draftSavedAt, setDraftSavedAt] = useState<string | null>(null);
   const restored = useRef(false);
+  const previewRef = useRef<HTMLDivElement>(null);
 
   const p = PLANS[plan];
   const total = quote(plan, packs100, packs200);
   const capacity = p.includedGuests + extraGuestsOf(packs100, packs200);
   const couple = eventType === 'mariage' || eventType === 'fiancailles';
-  const demo = demos[eventType] ?? Object.values(demos)[0];
+  // Aperçu : la démo du modèle choisi (même événement si possible), sinon une démo de l'événement
+  const demo = demos[`${template}:${eventType}`] ?? demos[template] ?? demos[eventType] ?? Object.values(demos)[0];
   const wanted = Math.max(0, Math.min(5000, parseInt(invitations, 10) || 0));
-  const short = p.perGuestLinks && wanted > capacity;
+  // Aperçu en direct : la même démo, qui reçoit la saisie du client (voir app/apercu)
+  const demoSlug = demo?.match(/\/e\/([^/?#]+)/)?.[1];
+  const liveSrc = demoSlug ? `/apercu/${demoSlug}?ouverte=1` : '';
+  const guestsShown = wanted || p.includedGuests;
+  const guestsPct = ((Math.min(GUESTS_MAX, Math.max(GUESTS_MIN, guestsShown)) - GUESTS_MIN) / (GUESTS_MAX - GUESTS_MIN)) * 100;
 
   /** Saisie du nombre d'invitations : les packs nécessaires sont calculés automatiquement */
   function changeInvitations(raw: string) {
@@ -122,8 +196,10 @@ export default function OrderForm({ templates, demos, initial }: Props) {
       if (!raw) return;
       const d = JSON.parse(raw);
       if (d.plan in PLANS && !new URLSearchParams(location.search).get('offre')) setPlan(d.plan);
-      if (d.template) setTemplate(d.template);
-      if (d.eventType) setEventType(d.eventType);
+      const sp = new URLSearchParams(location.search);
+      // Un modèle ou un événement choisi dans le lien (fiche modèle) passe avant le brouillon
+      if (d.template && !sp.get('modele')) setTemplate(d.template);
+      if (d.eventType && !sp.get('type')) setEventType(d.eventType);
       if (typeof d.packs100 === 'number') setPacks100(d.packs100);
       if (typeof d.packs200 === 'number') setPacks200(d.packs200);
       if (Array.isArray(d.dressColors)) setDressColors(d.dressColors);
@@ -146,6 +222,34 @@ export default function OrderForm({ templates, demos, initial }: Props) {
       restored.current = true;
     }
   }, [readValues]);
+
+  // ---- Prénoms tapés sur la fiche modèle (?p1=…&p2=…) : repris dans le formulaire ----
+  useEffect(() => {
+    const sp = new URLSearchParams(location.search);
+    const p1 = sp.get('p1')?.trim().slice(0, 60);
+    const p2 = sp.get('p2')?.trim().slice(0, 60);
+    if (!p1 && !p2) return;
+    if (p2) setHost2(true);
+    // Après la restauration du brouillon (et l'apparition du champ host2)
+    const id = setTimeout(() => {
+      const f = formRef.current;
+      if (!f) return;
+      if (p1) (f.elements.namedItem('host1') as HTMLInputElement).value = p1;
+      const h2 = f.elements.namedItem('host2') as HTMLInputElement | null;
+      if (p2 && h2) h2.value = p2;
+      setValues(readValues());
+    }, 40);
+    return () => clearTimeout(id);
+  }, [readValues]);
+
+  /** Remplit le message d'invitation avec une phrase d'exemple */
+  function pickIdea(text: string) {
+    const el = formRef.current?.elements.namedItem('inviteMessage') as HTMLTextAreaElement | null;
+    if (!el) return;
+    el.value = text;
+    setValues(readValues());
+    el.focus();
+  }
 
   // ---- Brouillon : sauvegarde (après restauration) ----
   useEffect(() => {
@@ -172,19 +276,42 @@ export default function OrderForm({ templates, demos, initial }: Props) {
     window.location.reload();
   }
 
-  // ---- Étape visible à l'écran ----
-  useEffect(() => {
-    const els = STEPS.map((s) => document.getElementById(`etape-${s.id}`)).filter(Boolean) as HTMLElement[];
-    const obs = new IntersectionObserver(
-      (entries) => {
-        const top = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
-        if (top) setActive(top.target.id.replace('etape-', '') as StepId);
-      },
-      { rootMargin: '-140px 0px -55% 0px' },
-    );
-    els.forEach((el) => obs.observe(el));
-    return () => obs.disconnect();
+  // ---- Aperçu en direct : on envoie la saisie à l'invitation affichée dans le téléphone ----
+  const live = useMemo(
+    () => ({ ...values, template, eventType, plan, dressColors, family, gallery: photoUrls }),
+    [values, template, eventType, plan, dressColors, family, photoUrls],
+  );
+  const liveRef = useRef(live);
+  liveRef.current = live;
+  const pushLive = useCallback(() => {
+    const frame = previewRef.current?.querySelector('iframe');
+    frame?.contentWindow?.postMessage({ type: 'bi-live', data: liveRef.current }, window.location.origin);
   }, []);
+  useEffect(() => {
+    const id = setTimeout(pushLive, 120);
+    return () => clearTimeout(id);
+  }, [live, pushLive]);
+  useEffect(() => {
+    // L'aperçu (re)chargé, par exemple après un changement de modèle, demande la saisie
+    const onMessage = (e: MessageEvent) => {
+      if (e.origin === window.location.origin && e.data?.type === 'bi-live-ready') pushLive();
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [pushLive]);
+
+  useEffect(() => {
+    if (!previewOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setPreviewOpen(false);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [previewOpen]);
+
+  useEffect(() => {
+    if (!cheer) return;
+    const id = setTimeout(() => setCheer(null), 3800);
+    return () => clearTimeout(id);
+  }, [cheer]);
 
   useEffect(() => {
     document.querySelector(`.s-steps-nav a[data-step="${active}"]`)?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
@@ -192,17 +319,21 @@ export default function OrderForm({ templates, demos, initial }: Props) {
 
   // ---- Étapes complétées ----
   const v = values;
-  const done: Record<StepId, boolean> = {
-    offre: true,
-    evenement: Boolean(eventType && template),
-    details: Boolean(v.host1 && v.host1Full && v.date && v.city && v.venueName),
-    message: Boolean(v.inviteMessage || v.quoteText),
+  // Parties facultatives de « Personnalisation » déjà remplies
+  const extras = {
+    message: Boolean(v.inviteMessage || v.quoteText || v.storyText || v.giftsText),
     famille: family.some((m) => m.role && m.names),
     photos: photos.length > 0 || !!music || Boolean(v.musicTitle),
     tenue: Boolean(v.dressCode || dressColors.length || dressPhotos.length),
+  };
+  const done: Record<StepId, boolean> = {
+    evenement: Boolean(eventType && template),
+    details: Boolean(v.host1 && v.host1Full && v.date && v.city && v.venueName),
+    offre: true,
+    perso: Object.values(extras).some(Boolean),
     contact: Boolean(v.clientName && (v.clientPhone ?? '').replace(/\D/g, '').length >= 9 && /\S+@\S+\.\S+/.test(v.clientEmail ?? '')),
   };
-  const doneCount = Object.values(done).filter(Boolean).length;
+  const doneCount = REQUIRED.filter((s) => done[s.id]).length;
 
   function onInput(e: React.FormEvent<HTMLFormElement>) {
     const name = (e.target as HTMLInputElement).name;
@@ -226,6 +357,65 @@ export default function OrderForm({ templates, demos, initial }: Props) {
     return er;
   }
 
+  /** Affiche une étape et remonte en haut du formulaire */
+  function goTo(i: number) {
+    setStep(i);
+    requestAnimationFrame(() => {
+      const top = (formRef.current?.getBoundingClientRect().top ?? 0) + window.scrollY - 90;
+      if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
+    });
+  }
+
+  /** Montre l'erreur d'un champ : ouvre son étape (et son volet), puis place le curseur dessus */
+  function showError(name: string) {
+    const i = STEPS.findIndex((s) => STEP_FIELDS[s.id]?.includes(name));
+    if (i >= 0) setStep(i);
+    setTimeout(() => {
+      const el = formRef.current?.elements.namedItem(name) as HTMLElement | null;
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(() => el?.focus({ preventScroll: true }), 400);
+    }, 60);
+  }
+
+  /** Le mot de félicitation, selon l'étape qu'on vient de terminer */
+  function cheerFor(id: StepId): string {
+    const vals = readValues();
+    if (id === 'evenement') {
+      const t = templates.find((x) => x.id === template);
+      return template === 'a-definir' || !t ? 'C’est noté : nous vous conseillerons le modèle idéal.' : `Beau choix : ${t.name} !`;
+    }
+    if (id === 'details') return `Parfait, ${[vals.host1, vals.host2].filter(Boolean).join(' & ')} ! Regardez votre invitation prendre forme.`;
+    if (id === 'offre') return `Offre ${p.name} retenue, ${formatAr(total)} au total.`;
+    if (id === 'perso') return Object.values(extras).some(Boolean) ? 'Votre invitation vous ressemble déjà.' : 'Pas de souci, nous compléterons le reste ensemble.';
+    return '';
+  }
+
+  /** « Continuer » : vérifie l'étape en cours avant de passer à la suivante */
+  function next() {
+    const fields = STEP_FIELDS[active];
+    if (fields) {
+      const all = validate(readValues());
+      const er: Errors = {};
+      for (const f of fields) if (all[f]) er[f] = all[f];
+      if (Object.keys(er).length) {
+        setErrors((prev) => ({ ...prev, ...er }));
+        showError(Object.keys(er)[0]);
+        return;
+      }
+    }
+    setCheer({ id: Date.now(), text: cheerFor(active) });
+    goTo(Math.min(LAST, step + 1));
+  }
+
+  /** Entrée dans un champ : passe à l'étape suivante au lieu d'envoyer la commande */
+  function onKeyDown(e: React.KeyboardEvent<HTMLFormElement>) {
+    const el = e.target as HTMLElement;
+    if (e.key === 'Enter' && el.tagName === 'INPUT' && (el as HTMLInputElement).type !== 'submit' && step < LAST) {
+      e.preventDefault();
+      next();
+    }
+  }
+
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const vals = readValues();
@@ -233,9 +423,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
     setErrors(er);
     const first = Object.keys(er)[0];
     if (first) {
-      const el = formRef.current?.elements.namedItem(first) as HTMLElement | null;
-      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      setTimeout(() => el?.focus({ preventScroll: true }), 400);
+      showError(first);
       return;
     }
     const f = new FormData(e.currentTarget);
@@ -281,10 +469,13 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           website: get('website'),
         }),
       );
-      const res = await fetch('/api/orders', { method: 'POST', body: payload });
+      // L'enveloppe se scelle pendant l'envoi : on laisse l'animation aller au bout
+      const [res] = await Promise.all([fetch('/api/orders', { method: 'POST', body: payload }), wait(1900)]);
       const data = await res.json().catch(() => ({ error: 'Envoi impossible (connexion ou photos trop lourdes).' }));
       if (!res.ok) throw new Error(data.error || 'Erreur');
       localStorage.removeItem(DRAFT_KEY);
+      setSent(true);
+      await wait(1100);
       startNavigationProgress();
       router.push(`/commander/merci?ref=${data.ref}`);
     } catch (err) {
@@ -303,12 +494,12 @@ export default function OrderForm({ templates, demos, initial }: Props) {
   const cls = (name: string) => `s-input ${errors[name] ? 'is-invalid' : ''}`;
 
   return (
-    <form ref={formRef} className="s-order" onSubmit={submit} onInput={onInput} noValidate>
+    <form ref={formRef} className="s-order" data-event={eventType} onSubmit={submit} onInput={onInput} onKeyDown={onKeyDown} noValidate>
       <div className="s-order-main">
-        {/* Progression */}
+        {/* Progression : une étape à la fois, on peut revenir sur n'importe laquelle */}
         <nav className="s-steps-nav" aria-label="Étapes de la commande">
           <div className="s-steps-bar">
-            <span style={{ width: `${(doneCount / STEPS.length) * 100}%` }} />
+            <span style={{ width: `${((step + 1) / STEPS.length) * 100}%` }} />
           </div>
           <div className="s-steps-list">
             {STEPS.map((s, i) => (
@@ -316,18 +507,37 @@ export default function OrderForm({ templates, demos, initial }: Props) {
                 key={s.id}
                 href={`#etape-${s.id}`}
                 data-step={s.id}
-                className={`${active === s.id ? 'is-active' : ''} ${done[s.id] ? 'is-done' : ''}`}
+                aria-current={active === s.id ? 'step' : undefined}
+                className={`${active === s.id ? 'is-active' : ''} ${done[s.id] && i < reached ? 'is-done' : ''}`}
                 onClick={(e) => {
                   e.preventDefault();
-                  document.getElementById(`etape-${s.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  goTo(i);
                 }}
               >
-                <i>{done[s.id] ? '✓' : i + 1}</i>
+                <i>
+                  {done[s.id] && i < reached ? (
+                    <svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true">
+                      <path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength={1} />
+                    </svg>
+                  ) : (
+                    i + 1
+                  )}
+                </i>
                 {s.label}
               </a>
             ))}
           </div>
         </nav>
+
+        {cheer?.text && (
+          <p key={cheer.id} className="s-cheer" role="status">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+              <circle cx="12" cy="12" r="10.5" pathLength={1} />
+              <path d="M7.5 12.5l3 3 6-6.5" pathLength={1} />
+            </svg>
+            {cheer.text}
+          </p>
+        )}
 
         {draftSavedAt && (
           <p className="s-draft">
@@ -344,91 +554,17 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           </div>
         )}
 
-        {/* 1. Offre */}
-        <section className="s-form-block" id="etape-offre">
+        {/* 1. Événement & modèle */}
+        <section className="s-form-block" id="etape-evenement" hidden={step !== 0}>
           <h2>
-            <span className="s-step-num">1</span> Votre offre
+            <span className="s-step-num">1</span> Votre événement <span className="s-step-tag">Obligatoire</span>
           </h2>
-          <p>Tous nos modèles sont disponibles avec chaque offre. Vous pourrez encore changer avec nous sur WhatsApp.</p>
-          <div className="s-plans">
-            {Object.values(PLANS).map((pl) => (
-              <label key={pl.id} className={`s-plan ${plan === pl.id ? 'is-selected' : ''}`}>
-                <input type="radio" name="plan" checked={plan === pl.id} onChange={() => setPlan(pl.id)} />
-                {pl.id === 'premium' && <span className="s-plan-tag">Le plus complet</span>}
-                <span className="s-plan-head">
-                  <strong>{pl.name}</strong>
-                  <span className="s-option-price">{formatAr(pl.price)}</span>
-                </span>
-                <small>{pl.tagline}</small>
-                <ul>
-                  {pl.features.slice(0, 4).map((f) => (
-                    <li key={f}>{f}</li>
-                  ))}
-                </ul>
-              </label>
-            ))}
-          </div>
-          {p.perGuestLinks && (
-            <>
-              <div className="s-invitations">
-                <label className="s-field">
-                  <span>Nombre d’invitations à envoyer</span>
-                  <input
-                    className="s-input"
-                    type="number"
-                    inputMode="numeric"
-                    min={1}
-                    max={5000}
-                    placeholder="Ex. 150"
-                    value={invitations}
-                    onChange={(e) => changeInvitations(e.target.value)}
-                  />
-                </label>
-                <p className="s-invitations-help">
-                  <strong>Une invitation = un lien = un foyer.</strong> Un couple ou une famille reçoit une seule invitation pour plusieurs places. Comptez donc
-                  les foyers, pas les personnes. {p.includedGuests} invitations sont incluses ; au-delà, les packs s’ajoutent automatiquement.
-                </p>
-              </div>
-              <div className="s-packs">
-                {EXTRA_PACKS.map((pk, idx) => (
-                  <div key={pk.guests} className="s-pack">
-                    <span>
-                      +{pk.guests} invitations
-                      <br />
-                      <small style={{ color: 'var(--muted)' }}>{formatAr(pk.price)}</small>
-                    </span>
-                    <Stepper value={idx === 0 ? packs100 : packs200} onChange={idx === 0 ? setPacks100 : setPacks200} />
-                  </div>
-                ))}
-              </div>
-              <p className={`s-capacity ${short ? 'is-short' : ''}`}>
-                {short ? (
-                  <>
-                    Capacité : <strong>{capacity} invitations</strong>, c’est moins que les {wanted} prévues. Ajoutez un pack.
-                  </>
-                ) : (
-                  <>
-                    Capacité : <strong>{capacity} invitations</strong>
-                    {wanted > 0 && ` pour ${wanted} prévues`}
-                    {packs100 + packs200 > 0 && ` (${packs100 + packs200} pack${packs100 + packs200 > 1 ? 's' : ''} ajouté${packs100 + packs200 > 1 ? 's' : ''})`}.
-                  </>
-                )}
-              </p>
-            </>
-          )}
-        </section>
-
-        {/* 2. Événement & modèle */}
-        <section className="s-form-block" id="etape-evenement">
-          <h2>
-            <span className="s-step-num">2</span> Événement & modèle
-          </h2>
-          <p>Quel moment célébrez-vous ?</p>
+          <p>Que célébrez-vous, et avec quel modèle ?</p>
           <div className="s-options s-options-types">
             {TYPES.map((t) => {
               const Illu = EVENT_ILLUSTRATIONS[t];
               return (
-                <label key={t} className={`s-option s-option-type ${eventType === t ? 'is-selected' : ''}`}>
+                <label key={t} data-type={t} className={`s-option s-option-type ${eventType === t ? 'is-selected' : ''}`}>
                   <input
                     type="radio"
                     name="eventType"
@@ -436,6 +572,9 @@ export default function OrderForm({ templates, demos, initial }: Props) {
                     onChange={() => {
                       setEventType(t);
                       setHost2(t === 'mariage' || t === 'fiancailles');
+                      // Modèle réservé à certains événements (ex. Pétales : mariage et fiançailles) : on laisse choisir un autre
+                      const cur = templates.find((x) => x.id === template);
+                      if (cur?.only && !cur.only.includes(t)) setTemplate('a-definir');
                     }}
                   />
                   <Illu size={44} className="s-option-illu" />
@@ -444,24 +583,35 @@ export default function OrderForm({ templates, demos, initial }: Props) {
               );
             })}
           </div>
-          <p className="s-subhead">Modèle</p>
-          <div className="s-options s-options-wide">
-            {templates.map((t) => (
-              <label key={t.id} className={`s-option ${template === t.id ? 'is-selected' : ''}`}>
+          <p className="s-subhead">Le modèle</p>
+          <p className="s-hint">Pas encore décidé ? Choisissez « Conseillez-moi », nous vous aiderons.</p>
+          {/* Modèles en vignettes (l'enveloppe de chaque modèle), « Conseillez-moi » à la fin */}
+          <div className="s-tpl-picks">
+            {templates.filter((t) => !t.only || t.only.includes(eventType)).map((t) => (
+              <label key={t.id} className={`s-tpl-pick ${template === t.id ? 'is-selected' : ''} ${t.poster ? '' : 'is-advice'}`}>
                 <input type="radio" name="template" checked={template === t.id} onChange={() => setTemplate(t.id)} />
+                <span className="s-tpl-pick-img">
+                  {t.poster ? (
+                    <img src={t.poster} alt="" loading="lazy" decoding="async" />
+                  ) : (
+                    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">
+                      <path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L12 15.3 7 18.1l1.2-5.5L4 8.8l5.6-.6z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+                    </svg>
+                  )}
+                </span>
                 <strong>{t.name}</strong>
-                <small>{t.description}</small>
+                <small>{t.style ?? t.description}</small>
               </label>
             ))}
           </div>
         </section>
 
-        {/* 3. Détails */}
-        <section className="s-form-block" id="etape-details">
+        {/* 2. Informations */}
+        <section className="s-form-block" id="etape-details" hidden={step !== 1}>
           <h2>
-            <span className="s-step-num">3</span> Les détails
+            <span className="s-step-num">2</span> Les informations <span className="s-step-tag">Obligatoire</span>
           </h2>
-          <p>Ce qui apparaîtra sur l’invitation. Les champs marqués d’une étoile sont obligatoires.</p>
+          <p>Ce qui apparaîtra sur l’invitation. Seuls les champs avec une étoile <em className="s-star">*</em> sont obligatoires.</p>
           <div className="s-fields">
             <label className="s-field">
               <span>
@@ -522,153 +672,265 @@ export default function OrderForm({ templates, demos, initial }: Props) {
               {fieldErr('venueName')}
             </label>
             <label className="s-field full">
-              <span>Adresse ou repère</span>
+              <span>Adresse ou repère (facultatif)</span>
               <input className="s-input" name="venueAddress" maxLength={200} placeholder="Quartier, route, repère connu" />
             </label>
             <label className="s-field full">
-              <span>Programme</span>
+              <span>Programme (facultatif)</span>
               <textarea className="s-input" name="programText" rows={4} maxLength={2000} placeholder={'14:00 Cérémonie religieuse\n16:30 Cocktail\n19:00 Dîner et soirée'} />
               <small>Une étape par ligne, avec l’heure au début.</small>
             </label>
-            {(couple || eventType === 'reussite') && (
-              <label className="s-field full">
-                <span>{couple ? 'Votre histoire (facultatif)' : 'Quelques mots sur votre parcours (facultatif)'}</span>
-                <textarea className="s-input" name="storyText" rows={3} maxLength={2000} />
+          </div>
+        </section>
+
+        {/* 3. Offre */}
+        <section className="s-form-block" id="etape-offre" hidden={step !== 2}>
+          <h2>
+            <span className="s-step-num">3</span> Votre offre <span className="s-step-tag">Obligatoire</span>
+          </h2>
+          <p>Le modèle choisi fonctionne avec les trois offres. Vous pourrez encore changer d’offre avec nous sur WhatsApp.</p>
+          <div className="s-plans">
+            {Object.values(PLANS).map((pl) => (
+              <label key={pl.id} className={`s-plan ${plan === pl.id ? 'is-selected' : ''}`}>
+                <input type="radio" name="plan" checked={plan === pl.id} onChange={() => setPlan(pl.id)} />
+                {pl.id === 'premium' && <span className="s-plan-tag">Le plus complet</span>}
+                <span className="s-plan-head">
+                  <strong>{pl.name}</strong>
+                  <span className="s-option-price">{formatAr(pl.price)}</span>
+                </span>
+                <small>{pl.tagline}</small>
+                <ul>
+                  {pl.features.slice(0, 4).map((f) => (
+                    <li key={f}>{f}</li>
+                  ))}
+                </ul>
               </label>
-            )}
-            <label className="s-field full">
-              <span>Cadeaux / cagnotte (facultatif)</span>
-              <input className="s-input" name="giftsText" maxLength={500} placeholder="Ex. urne sur place, numéro MVola…" />
-            </label>
+            ))}
           </div>
+          {p.perGuestLinks && (
+            /* Curseur : le prix suit en direct, les packs sont calculés tout seuls */
+            <div className="s-guests">
+              <label className="s-guests-head" htmlFor="nb-invitations">
+                <span>
+                  Combien de foyers invitez-vous ?
+                  <small>Un couple ou une famille reçoit une seule invitation.</small>
+                </span>
+                <strong>
+                  {guestsShown}
+                  {wanted >= GUESTS_MAX && '+'}
+                  <small>invitations</small>
+                </strong>
+              </label>
+              <input
+                id="nb-invitations"
+                className="s-range"
+                type="range"
+                min={GUESTS_MIN}
+                max={GUESTS_MAX}
+                step={10}
+                value={Math.min(GUESTS_MAX, Math.max(GUESTS_MIN, guestsShown))}
+                onChange={(e) => changeInvitations(e.target.value)}
+                style={{ ['--pct' as string]: `${guestsPct}%` }}
+                aria-valuetext={`${guestsShown} invitations`}
+              />
+              <div className="s-guests-scale" aria-hidden="true">
+                <span>{GUESTS_MIN}</span>
+                <span>{p.includedGuests} incluses</span>
+                <span>{GUESTS_MAX}+</span>
+              </div>
+              <p className={`s-guests-price ${capacity > p.includedGuests ? 'is-extra' : ''}`}>
+                {capacity > p.includedGuests ? (
+                  <>
+                    <strong>+ {formatAr(total - p.price)}</strong> pour {capacity - p.includedGuests} invitations en plus (jusqu’à {capacity} au total)
+                  </>
+                ) : (
+                  <>
+                    <strong>Inclus dans l’offre {p.name}</strong> : jusqu’à {p.includedGuests} invitations, sans supplément
+                  </>
+                )}
+              </p>
+              {wanted >= GUESTS_MAX && <p className="s-hint">Plus de {GUESTS_MAX} foyers ? Indiquez le nombre dans les remarques, à la dernière étape.</p>}
+            </div>
+          )}
         </section>
 
-        {/* 4. Message */}
-        <section className="s-form-block" id="etape-message">
+        {/* 4. Personnalisation (facultatif) */}
+        <section className="s-form-block" id="etape-perso" hidden={step !== 3}>
           <h2>
-            <span className="s-step-num">4</span> Votre message
+            <span className="s-step-num">4</span> Personnalisation <span className="s-step-tag is-optional">Facultatif</span>
           </h2>
-          <p>Écrivez avec vos mots la phrase qui accueillera vos invités. Si vous la laissez vide, nous vous en proposerons une.</p>
-          <div className="s-fields">
-            <label className="s-field full">
-              <span>Message d’invitation</span>
-              <textarea className="s-input" name="inviteMessage" rows={4} maxLength={1000} placeholder={`Exemple : ${MESSAGE_EXAMPLES[eventType] ?? MESSAGE_EXAMPLES.autre}`} />
-              <small className="s-counter">{(v.inviteMessage ?? '').length} / 1000</small>
-            </label>
-            <label className="s-field full">
-              <span>Citation (facultatif)</span>
-              <textarea className="s-input" name="quoteText" rows={2} maxLength={400} placeholder="Ex. L’amour est patient, l’amour est bon." />
-              <small>Un verset, un poème, un proverbe ou une phrase qui vous ressemble.</small>
-            </label>
-            <label className="s-field full">
-              <span>Auteur ou source de la citation</span>
-              <input className="s-input" name="quoteAuthor" maxLength={100} placeholder="Ex. 1 Corinthiens 13:4" />
-            </label>
-          </div>
-        </section>
-
-        {/* 5. Famille */}
-        <section className="s-form-block" id="etape-famille">
-          <h2>
-            <span className="s-step-num">5</span> Membres de la famille
-          </h2>
-          <p>Parents, témoins, parrain, marraine… Touchez une suggestion ou ajoutez vos propres lignes (facultatif).</p>
-          <FamilyEditor eventType={eventType} members={family} onChange={setFamily} />
-        </section>
-
-        {/* 6. Photos */}
-        <section className="s-form-block" id="etape-photos">
-          <h2>
-            <span className="s-step-num">6</span> {couple ? 'Vos photos de couple' : 'Vos photos'} & musique
-          </h2>
-          <p>
+          <p>Tout est facultatif : remplissez ce que vous avez maintenant, nous complèterons le reste avec vous sur WhatsApp.</p>
+          <div className="s-accs">
+          <details className="s-acc" id="etape-message">
+            <summary>
+              <span className="s-acc-title">
+                <strong>Message et textes</strong>
+                <small>Phrase d’accueil, citation, votre histoire, cadeaux</small>
+              </span>
+              <span className={`s-acc-state ${extras.message ? 'is-done' : ''}`}>{extras.message ? 'Ajouté' : 'Ajouter'}</span>
+            </summary>
+            <div className="s-acc-body">
+              <p>Écrivez avec vos mots la phrase qui accueillera vos invités. Si vous la laissez vide, nous vous en proposerons une.</p>
+            <div className="s-fields">
+              <div className="s-field full">
+                <span id="msg-label">Message d’invitation</span>
+                <small className="s-ideas-hint">Touchez un ton pour partir d’un exemple, puis modifiez-le :</small>
+                {/* Phrases toutes prêtes : un toucher, puis on modifie à son goût */}
+                <span className="s-ideas" role="group" aria-label="Exemples de message">
+                  {(MESSAGE_IDEAS[eventType] ?? MESSAGE_IDEAS.autre).map((idea) => (
+                    <button
+                      key={idea.label}
+                      type="button"
+                      className={`s-idea ${v.inviteMessage === idea.text ? 'is-on' : ''}`}
+                      onClick={() => pickIdea(idea.text)}
+                      title={idea.text}
+                    >
+                      {idea.label}
+                    </button>
+                  ))}
+                </span>
+                <textarea className="s-input" name="inviteMessage" aria-labelledby="msg-label" rows={4} maxLength={1000} placeholder={`Exemple : ${MESSAGE_EXAMPLES[eventType] ?? MESSAGE_EXAMPLES.autre}`} />
+                <small className="s-counter">{(v.inviteMessage ?? '').length} / 1000</small>
+              </div>
+              <label className="s-field full">
+                <span>Citation (facultatif)</span>
+                <textarea className="s-input" name="quoteText" rows={2} maxLength={400} placeholder="Ex. L’amour est patient, l’amour est bon." />
+                <small>Un verset, un poème, un proverbe ou une phrase qui vous ressemble.</small>
+              </label>
+              <label className="s-field full">
+                <span>Auteur ou source de la citation</span>
+                <input className="s-input" name="quoteAuthor" maxLength={100} placeholder="Ex. 1 Corinthiens 13:4" />
+              </label>
+              {(couple || eventType === 'reussite') && (
+                <label className="s-field full">
+                  <span>{couple ? 'Votre histoire (facultatif)' : 'Quelques mots sur votre parcours (facultatif)'}</span>
+                  <textarea className="s-input" name="storyText" rows={3} maxLength={2000} />
+                </label>
+              )}
+              <label className="s-field full">
+                <span>Cadeaux / cagnotte (facultatif)</span>
+                <input className="s-input" name="giftsText" maxLength={500} placeholder="Ex. urne sur place, numéro MVola…" />
+              </label>
+            </div>
+        </div>
+          </details>
+          <details className="s-acc" id="etape-famille">
+            <summary>
+              <span className="s-acc-title">
+                <strong>Famille</strong>
+                <small>Parents, témoins, parrain, marraine</small>
+              </span>
+              <span className={`s-acc-state ${extras.famille ? 'is-done' : ''}`}>{extras.famille ? 'Ajouté' : 'Ajouter'}</span>
+            </summary>
+            <div className="s-acc-body">
+              <p>Parents, témoins, parrain, marraine… Touchez une suggestion ou ajoutez vos propres lignes (facultatif).</p>
+            <FamilyEditor eventType={eventType} members={family} onChange={setFamily} />
+        </div>
+          </details>
+          <details className="s-acc" id="etape-photos">
+            <summary>
+              <span className="s-acc-title">
+                <strong>{couple ? 'Photos de couple' : 'Photos'} et musique</strong>
+                <small>Jusqu’à {MAX_PHOTOS} photos, la chanson d’ouverture</small>
+              </span>
+              <span className={`s-acc-state ${extras.photos ? 'is-done' : ''}`}>{extras.photos ? 'Ajouté' : 'Ajouter'}</span>
+            </summary>
+            <div className="s-acc-body">
+              <p>
             Jusqu’à {MAX_PHOTOS} photos, affichées en mosaïque dans l’invitation. Les photos ne sont pas gardées dans le brouillon : ajoutez-les juste avant
             l’envoi.
           </p>
-          <ImagePicker max={MAX_PHOTOS} files={photos} onChange={setPhotos} label="Ajouter" />
+            <ImagePicker max={MAX_PHOTOS} files={photos} onChange={setPhotos} label="Ajouter" />
 
-          <p className="s-subhead">Musique (facultatif)</p>
-          <p>Elle démarre quand l’invité ouvre l’enveloppe. Envoyez le fichier, ou indiquez simplement la chanson : nous la trouvons pour vous.</p>
-          <div className="s-music">
-            {music ? (
-              <div className="s-music-file">
-                <span className="s-music-icon" aria-hidden="true">
-                  ♪
-                </span>
-                <div className="s-music-info">
-                  <strong>{music.name}</strong>
-                  <small>{(music.size / 1024 / 1024).toFixed(1)} Mo</small>
-                  {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-                  <audio controls preload="metadata" src={musicSrc} />
+            <p className="s-subhead">Musique (facultatif)</p>
+            <p>Elle démarre quand l’invité ouvre l’enveloppe. Envoyez le fichier, ou indiquez simplement la chanson : nous la trouvons pour vous.</p>
+            <div className="s-music">
+              {music ? (
+                <div className="s-music-file">
+                  <span className="s-music-icon" aria-hidden="true">
+                    ♪
+                  </span>
+                  <div className="s-music-info">
+                    <strong>{music.name}</strong>
+                    <small>{(music.size / 1024 / 1024).toFixed(1)} Mo</small>
+                    {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                    <audio controls preload="metadata" src={musicSrc} />
+                  </div>
+                  <button type="button" className="s-btn s-btn-outline s-btn-sm" onClick={() => setMusic(null)}>
+                    Retirer
+                  </button>
                 </div>
-                <button type="button" className="s-btn s-btn-outline s-btn-sm" onClick={() => setMusic(null)}>
-                  Retirer
-                </button>
-              </div>
-            ) : (
-              <label className="s-music-pick">
-                <input
-                  type="file"
-                  accept="audio/mpeg,audio/mp4,audio/x-m4a,.mp3,.m4a"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    e.target.value = '';
-                    if (!file) return;
-                    if (!/\.(mp3|m4a)$/i.test(file.name) && !/^audio\/(mpeg|mp3|mp4|x-m4a|aac)$/.test(file.type)) return setMusicError('Format accepté : MP3 ou M4A.');
-                    if (file.size > 15 * 1024 * 1024) return setMusicError('Fichier trop lourd (15 Mo maximum).');
-                    setMusicError('');
-                    setMusic(file);
-                  }}
-                />
-                <span className="s-music-icon" aria-hidden="true">
-                  ♪
-                </span>
-                <span>
-                  <strong>Choisir un fichier audio</strong>
-                  <small>MP3 ou M4A, 15 Mo maximum</small>
-                </span>
+              ) : (
+                <label className="s-music-pick">
+                  <input
+                    type="file"
+                    accept="audio/mpeg,audio/mp4,audio/x-m4a,.mp3,.m4a"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      e.target.value = '';
+                      if (!file) return;
+                      if (!/\.(mp3|m4a)$/i.test(file.name) && !/^audio\/(mpeg|mp3|mp4|x-m4a|aac)$/.test(file.type)) return setMusicError('Format accepté : MP3 ou M4A.');
+                      if (file.size > 15 * 1024 * 1024) return setMusicError('Fichier trop lourd (15 Mo maximum).');
+                      setMusicError('');
+                      setMusic(file);
+                    }}
+                  />
+                  <span className="s-music-icon" aria-hidden="true">
+                    ♪
+                  </span>
+                  <span>
+                    <strong>Choisir un fichier audio</strong>
+                    <small>MP3 ou M4A, 15 Mo maximum</small>
+                  </span>
+                </label>
+              )}
+              {musicError && (
+                <small className="s-field-error" role="alert">
+                  {musicError}
+                </small>
+              )}
+              <label className="s-field">
+                <span>{music ? 'Titre de la chanson (facultatif)' : 'Ou la chanson souhaitée'}</span>
+                <input className="s-input" name="musicTitle" maxLength={100} placeholder="Ex. Tsy Misy Toa Anao — Mahaleo" />
               </label>
-            )}
-            {musicError && (
-              <small className="s-field-error" role="alert">
-                {musicError}
-              </small>
-            )}
-            <label className="s-field">
-              <span>{music ? 'Titre de la chanson (facultatif)' : 'Ou la chanson souhaitée'}</span>
-              <input className="s-input" name="musicTitle" maxLength={100} placeholder="Ex. Tsy Misy Toa Anao — Mahaleo" />
-            </label>
+            </div>
+        </div>
+          </details>
+          <details className="s-acc" id="etape-tenue">
+            <summary>
+              <span className="s-acc-title">
+                <strong>Dress code</strong>
+                <small>Tenue, couleurs, photos d’inspiration</small>
+              </span>
+              <span className={`s-acc-state ${extras.tenue ? 'is-done' : ''}`}>{extras.tenue ? 'Ajouté' : 'Ajouter'}</span>
+            </summary>
+            <div className="s-acc-body">
+              <p>La tenue souhaitée, votre palette de couleurs et, si vous voulez, {MAX_DRESS_PHOTOS} photos d’inspiration (une robe, un costume…).</p>
+            <div className="s-fields">
+              <label className="s-field full">
+                <span>Consignes de tenue</span>
+                <input className="s-input" name="dressCode" maxLength={300} placeholder="Ex. tenue de soirée, robe longue, costume clair" />
+              </label>
+              <div className="s-field full">
+                <span>Palette de couleurs</span>
+                <PalettePicker colors={dressColors} onChange={setDressColors} max={MAX_DRESS_COLORS} />
+              </div>
+              <div className="s-field full">
+                <span>Photos d’inspiration</span>
+                <ImagePicker max={MAX_DRESS_PHOTOS} files={dressPhotos} onChange={setDressPhotos} label="Ajouter" shape="arch" />
+              </div>
+            </div>
+        </div>
+          </details>
           </div>
         </section>
 
-        {/* 7. Dress code */}
-        <section className="s-form-block" id="etape-tenue">
+        {/* 5. Coordonnées */}
+        <section className="s-form-block" id="etape-contact" hidden={step !== 4}>
           <h2>
-            <span className="s-step-num">7</span> Dress code
+            <span className="s-step-num">5</span> Vos coordonnées <span className="s-step-tag">Obligatoire</span>
           </h2>
-          <p>La tenue souhaitée, votre palette de couleurs et, si vous voulez, {MAX_DRESS_PHOTOS} photos d’inspiration (une robe, un costume…).</p>
-          <div className="s-fields">
-            <label className="s-field full">
-              <span>Consignes de tenue</span>
-              <input className="s-input" name="dressCode" maxLength={300} placeholder="Ex. tenue de soirée, robe longue, costume clair" />
-            </label>
-            <div className="s-field full">
-              <span>Palette de couleurs</span>
-              <PalettePicker colors={dressColors} onChange={setDressColors} max={MAX_DRESS_COLORS} />
-            </div>
-            <div className="s-field full">
-              <span>Photos d’inspiration</span>
-              <ImagePicker max={MAX_DRESS_PHOTOS} files={dressPhotos} onChange={setDressPhotos} label="Ajouter" shape="arch" />
-            </div>
-          </div>
-        </section>
-
-        {/* 8. Coordonnées */}
-        <section className="s-form-block" id="etape-contact">
-          <h2>
-            <span className="s-step-num">8</span> Vos coordonnées
-          </h2>
-          <p>Pour vous envoyer l’aperçu et finaliser la commande.</p>
+          <p>Nous vous envoyons l’aperçu de votre invitation sur WhatsApp. Aucun paiement maintenant.</p>
           <div className="s-fields">
             <label className="s-field">
               <span>
@@ -698,22 +960,60 @@ export default function OrderForm({ templates, demos, initial }: Props) {
             {/* Champ piège anti-robots, invisible pour les humains */}
             <input name="website" tabIndex={-1} autoComplete="off" style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true" />
           </div>
+          {/* Petit écran : ce qui rassure, juste avant d'envoyer (sur grand écran, c'est dans le récapitulatif) */}
+          <ul className="s-trust">
+            {TRUST.map((t) => (
+              <li key={t}>
+                <Check />
+                {t}
+              </li>
+            ))}
+          </ul>
         </section>
+
+        {/* Navigation entre les étapes */}
+        <div className="s-wiz-nav">
+          {step > 0 ? (
+            <button type="button" className="s-btn s-btn-outline" onClick={() => goTo(step - 1)}>
+              Retour
+            </button>
+          ) : (
+            <span />
+          )}
+          {step < LAST ? (
+            <button type="button" className="s-btn s-btn-gold" onClick={next}>
+              {active === 'perso' && !Object.values(extras).some(Boolean) ? 'Passer cette étape' : `Continuer : ${STEPS[step + 1].label}`}
+            </button>
+          ) : (
+            <button type="submit" className="s-btn s-btn-gold" disabled={sending}>
+              Envoyer ma commande
+            </button>
+          )}
+        </div>
       </div>
 
       {/* Récapitulatif */}
       <aside className="s-summary">
-        {demo && (
-          <div className="s-summary-preview">
-            <PhonePreview key={demo} src={demo} title="Aperçu du modèle" width={128} />
-            <div>
-              <p className="s-summary-kicker">Votre modèle</p>
+        {liveSrc && (
+          <div
+            className={`s-summary-preview ${previewOpen ? 'is-open' : ''}`}
+            ref={previewRef}
+            onClick={(e) => e.target === e.currentTarget && setPreviewOpen(false)}
+          >
+            <PhonePreview key={liveSrc} src={liveSrc} title="Aperçu de votre invitation" width={150} live />
+            <div className="s-live-info">
+              <p className="s-summary-kicker">
+                <i className="s-live-dot" aria-hidden="true" /> Aperçu en direct
+              </p>
               <p className="s-summary-model">{templates.find((t) => t.id === template)?.name}</p>
-              <p className="s-summary-event">{EVENT_TYPE_LABELS[eventType]}</p>
+              <p className="s-summary-event">Ce que vous écrivez apparaît sur l’invitation.</p>
               <a href={demo} target="_blank" rel="noreferrer">
-                Voir la démo ↗
+                Voir la démo complète ↗
               </a>
             </div>
+            <button type="button" className="s-live-close" onClick={() => setPreviewOpen(false)}>
+              Fermer l’aperçu
+            </button>
           </div>
         )}
         <h3>Récapitulatif</h3>
@@ -742,7 +1042,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
         {p.perGuestLinks && (
           <div className="s-summary-line">
             <span>Invitations</span>
-            <span style={short ? { color: '#f0a08c' } : undefined}>{wanted > 0 ? `${wanted} prévues · ${capacity} max` : `jusqu’à ${capacity}`}</span>
+            <span>{wanted > 0 ? `${wanted} prévues · ${capacity} max` : `jusqu’à ${capacity}`}</span>
           </div>
         )}
         {(v.host1 || v.date) && (
@@ -768,12 +1068,14 @@ export default function OrderForm({ templates, demos, initial }: Props) {
         )}
         <div className="s-summary-total">
           <span>Total</span>
-          <strong>{formatAr(total)}</strong>
+          <strong key={total} className="s-total-pop">
+            {formatAr(total)}
+          </strong>
         </div>
         <div className="s-summary-progress">
-          {doneCount} / {STEPS.length} étapes complétées
+          {doneCount === REQUIRED.length ? 'Tout est prêt, vous pouvez envoyer' : `${doneCount} / ${REQUIRED.length} étapes obligatoires`}
         </div>
-        <button className="s-btn s-btn-gold" disabled={sending} aria-busy={sending}>
+        <button type="submit" className="s-btn s-btn-gold" disabled={sending} aria-busy={sending}>
           {sending ? (
             <>
               <Spinner /> Envoi en cours…
@@ -783,39 +1085,79 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           )}
         </button>
         <ul className="s-reassure">
-          <li>Aucun paiement maintenant</li>
-          <li>Aperçu à valider avant l’envoi aux invités</li>
-          <li>Modifications possibles après l’envoi</li>
-          <li>Réponse et suivi sur WhatsApp</li>
+          {TRUST.map((t) => (
+            <li key={t}>
+              <Check />
+              {t}
+            </li>
+          ))}
         </ul>
       </aside>
 
-      {/* Mobile : total toujours visible en bas d'écran */}
+      {/* Petit écran : aperçu, total et étape suivante toujours à portée de pouce */}
       <div className="s-mobilebar">
+        {liveSrc && (
+          <button type="button" className="s-mobilebar-preview" onClick={() => setPreviewOpen(true)}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <rect x="6.5" y="2.5" width="11" height="19" rx="2.5" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M10.5 5h3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            </svg>
+            Aperçu
+          </button>
+        )}
         <div>
           <small>
-            {p.name} · {doneCount}/{STEPS.length} étapes
+            {p.name} · étape {step + 1}/{STEPS.length}
           </small>
-          <strong>{formatAr(total)}</strong>
+          <strong key={total} className="s-total-pop">
+            {formatAr(total)}
+          </strong>
         </div>
-        <button className="s-btn s-btn-gold" disabled={sending}>
-          {sending ? 'Envoi…' : 'Envoyer'}
-        </button>
+        {step < LAST ? (
+          <button type="button" className="s-btn s-btn-gold" onClick={next}>
+            Suivant
+          </button>
+        ) : (
+          <button type="submit" className="s-btn s-btn-gold" disabled={sending}>
+            {sending ? 'Envoi…' : 'Envoyer'}
+          </button>
+        )}
       </div>
+
+      {/* Envoi : la lettre glisse dans l'enveloppe, le rabat se ferme, le cachet scelle */}
+      {sending && (
+        <div className={`s-sendfx ${sent ? 'is-sent' : ''}`} role="status" aria-live="polite">
+          <svg className="s-sendfx-env" viewBox="0 0 220 190" aria-hidden="true">
+            <g transform="translate(10 60)">
+              <rect className="env-back" width="200" height="124" rx="6" />
+              <path className="env-flap-in" d="M0 0 L100 86 L200 0 Z" />
+              <g className="env-letter">
+                <rect x="16" y="6" width="168" height="112" rx="3" />
+                <path d="M46 30 H154 M62 46 H138 M74 60 H126" />
+              </g>
+              <path className="env-front" d="M0 124 V0 L100 80 L200 0 V124 Z" />
+              <path className="env-flap" d="M0 0 L100 86 L200 0 Z" />
+              <g className="env-seal">
+                <circle cx="100" cy="86" r="16" />
+                <text x="100" y="92" textAnchor="middle">
+                  B
+                </text>
+              </g>
+            </g>
+          </svg>
+          <p className="s-sendfx-title">{sent ? 'Commande envoyée' : 'Nous scellons votre commande…'}</p>
+          <p className="s-sendfx-sub">{sent ? 'Nous vous écrivons très vite sur WhatsApp.' : 'Un instant, nous envoyons vos informations.'}</p>
+        </div>
+      )}
     </form>
   );
 }
 
-function Stepper({ value, onChange }: { value: number; onChange: (n: number) => void }) {
+function Check() {
   return (
-    <div className="s-stepper">
-      <button type="button" onClick={() => onChange(Math.max(0, value - 1))} aria-label="Retirer">
-        −
-      </button>
-      <output>{value}</output>
-      <button type="button" onClick={() => onChange(Math.min(20, value + 1))} aria-label="Ajouter">
-        +
-      </button>
-    </div>
+    <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+      <circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" strokeWidth="1.1" opacity="0.5" />
+      <path d="M4.8 8.3l2.2 2.2 4.2-4.6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }

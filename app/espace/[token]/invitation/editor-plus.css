@@ -1,0 +1,571 @@
+/* ==========================================================================
+   Mon invitation : jauge de complétion, sommaire en 4 parties,
+   aperçu qui suit la rubrique, barre d'enregistrement, aperçu plein écran
+   (couleur de l'événement via --acc, avec repli doré dans l'admin)
+   ========================================================================== */
+
+.ed-shell {
+  display: block;
+}
+.ed-toc {
+  display: contents;
+}
+
+/* ---------- Jauge + prochaine chose à faire ---------- */
+.ed-toc-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+.ed-score {
+  position: relative;
+  flex: 1 1 260px;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  border-radius: 18px;
+  background: #fff;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.ed-score::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--acc, #c9a46a) 16%, transparent), transparent 65%);
+  pointer-events: none;
+}
+.ed-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  flex-shrink: 0;
+}
+.ed-ring svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.ed-ring circle {
+  fill: none;
+  stroke-width: 6;
+}
+.ed-ring .t {
+  stroke: #f1ebe0;
+}
+.ed-ring .v {
+  stroke: var(--acc, #b8893f);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.7s var(--ease, ease);
+}
+.ed-ring strong {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.82rem;
+  color: var(--ink);
+}
+.ed-score-text {
+  position: relative;
+  min-width: 0;
+}
+.ed-score-text b {
+  display: block;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.ed-score-text small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.ed-next {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  border-radius: 18px;
+  background: var(--acc-grad, var(--bi-gold-gradient));
+  color: #fff;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  box-shadow: 0 14px 26px -18px var(--acc, #b8893f);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+button.ed-next:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 30px -16px var(--acc, #b8893f);
+}
+.ed-next small {
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+.ed-next b {
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.ed-next.is-done {
+  background: linear-gradient(120deg, #23866a, #6bbf8e);
+  cursor: default;
+}
+
+/* ---------- Sommaire (bandeau collant au-dessus du formulaire) ---------- */
+.ed-shell .ed-jump {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  gap: 0.4rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 0 0.6rem;
+  padding: 0.5rem 0.1rem;
+  background: color-mix(in srgb, var(--bg, #faf6f0) 92%, transparent);
+  backdrop-filter: blur(8px);
+}
+.ed-toc-group {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+.ed-toc-group + .ed-toc-group {
+  padding-left: 0.45rem;
+  border-left: 1px solid var(--line);
+}
+.ed-toc-group > p {
+  margin: 0 0.15rem 0 0.1rem;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.ed-shell .ed-jump a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.38rem 0.6rem 0.38rem 0.7rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 0.8rem;
+}
+.ed-shell .ed-jump a svg {
+  width: 15px;
+  height: 15px;
+  color: var(--muted);
+}
+.ed-shell .ed-jump a:hover {
+  border-color: color-mix(in srgb, var(--acc, #b8893f) 45%, transparent);
+}
+.ed-shell .ed-jump a.is-active {
+  border-color: var(--acc, #b8893f);
+  background: var(--acc-soft, #fbf4e6);
+  color: var(--acc, #8a6420);
+}
+.ed-shell .ed-jump a.is-active svg {
+  color: currentColor;
+}
+.ed-toc-st {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+}
+.ed-toc-st[data-s='done'] {
+  background: var(--acc, #b8893f);
+  color: #fff;
+}
+.ed-toc-st[data-s='todo'] {
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  background: #e08a2c;
+  box-shadow: 0 0 0 3px rgba(224, 138, 44, 0.18);
+}
+.ed-toc-st[data-s='opt'] {
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  border: 1.5px solid #d8cfc0;
+}
+.ed-toc-mod {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #d6456d;
+  border: 2px solid #fff;
+}
+.ed-toc .ed-acc-tools {
+  margin-bottom: 0.8rem;
+}
+
+/* ---------- État de chaque rubrique (en-tête de la carte) ---------- */
+.ed-acc-flag {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.ed-acc-flag.is-done {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--acc, #b8893f);
+  color: #fff;
+}
+.ed-acc-flag.is-todo,
+.ed-acc-flag.is-mod {
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+.ed-acc-flag.is-todo {
+  background: #fdf0e1;
+  color: #b0631a;
+}
+.ed-acc-flag.is-mod {
+  background: #fce8ee;
+  color: #b8345a;
+}
+.ed-section[data-state='todo']:not(.is-open) {
+  border-color: rgba(224, 138, 44, 0.35);
+}
+
+/* ---------- Aperçu : rubrique suivie ---------- */
+.ed-follow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+.ed-follow b {
+  color: var(--acc, var(--ink));
+  font-weight: 600;
+}
+.ed-follow i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--acc, #b8893f);
+  animation: ed-blink 1.6s ease-in-out infinite;
+}
+@keyframes ed-blink {
+  50% {
+    opacity: 0.3;
+  }
+}
+.ed-preview-close {
+  display: none;
+}
+
+/* ---------- Barre d'enregistrement ---------- */
+.ed-savebar {
+  gap: 0.8rem;
+}
+.ed-savebar-state {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.ed-savebar-state > i {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #4cc38a;
+  box-shadow: 0 0 0 4px rgba(76, 195, 138, 0.2);
+}
+.ed-savebar.is-dirty .ed-savebar-state > i {
+  background: #f0a04b;
+  box-shadow: 0 0 0 4px rgba(240, 160, 75, 0.22);
+  animation: ed-blink 1.4s ease-in-out infinite;
+}
+.ed-savebar.is-error .ed-savebar-state > i {
+  background: #f3a493;
+  box-shadow: 0 0 0 4px rgba(243, 164, 147, 0.22);
+}
+.ed-savebar-state > span {
+  min-width: 0;
+  display: grid;
+}
+.ed-savebar-state b {
+  font-weight: 600;
+  font-size: 0.86rem;
+}
+.ed-savebar-state small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  opacity: 0.7;
+}
+.ed-savebar-state.is-err b {
+  color: #f3a493;
+}
+/* Rien à enregistrer : barre discrète, claire */
+.ed-savebar.is-clean {
+  width: auto;
+  max-width: calc(100vw - 2rem);
+  padding: 0.55rem 1.1rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 28px -12px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+.ed-savebar.is-dirty {
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.3),
+    0 0 0 1px color-mix(in srgb, var(--acc, #b8893f) 50%, transparent);
+}
+.ed-savebar-preview {
+  display: none;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+  padding: 0.5rem 0.8rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--acc-grad, var(--bi-gold-gradient));
+  color: #fff;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* ---------- Grand écran : sommaire en colonne collante à gauche ---------- */
+@media (min-width: 1440px) {
+  .ed-shell {
+    display: grid;
+    grid-template-columns: 232px minmax(0, 1fr);
+    gap: 1rem;
+    align-items: start;
+  }
+  .ed-toc {
+    display: block;
+    position: sticky;
+    top: 1.5rem;
+    max-height: calc(100vh - 3rem);
+    overflow-y: auto;
+    scrollbar-width: thin;
+  }
+  .ed-toc-top {
+    flex-direction: column;
+  }
+  .ed-score,
+  .ed-next {
+    flex: none;
+  }
+  .ed-shell .ed-jump {
+    position: static;
+    display: block;
+    overflow: visible;
+    margin: 0 0 0.6rem;
+    padding: 0.55rem;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: #fff;
+    backdrop-filter: none;
+  }
+  .ed-toc-group {
+    display: block;
+  }
+  .ed-toc-group + .ed-toc-group {
+    margin-top: 0.45rem;
+    padding: 0.45rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .ed-toc-group > p {
+    margin: 0.25rem 0.55rem 0.3rem;
+  }
+  .ed-shell .ed-jump a {
+    display: flex;
+    width: 100%;
+    gap: 0.6rem;
+    padding: 0.42rem 0.55rem;
+    border: 0;
+    border-radius: 10px;
+    background: none;
+  }
+  .ed-shell .ed-jump a:hover {
+    background: var(--acc-soft, #fbf4e6);
+  }
+  .ed-shell .ed-jump a.is-active {
+    box-shadow: inset 3px 0 0 var(--acc, #b8893f);
+  }
+  .ed-toc-label {
+    flex: 1;
+  }
+  .ed-toc-mod {
+    position: static;
+    border: 0;
+    width: 7px;
+    height: 7px;
+  }
+  .ed-toc .ed-acc-tools {
+    justify-content: center;
+  }
+}
+
+/* ---------- Écran moyen et téléphone : aperçu en plein écran ---------- */
+@media (max-width: 1100px) {
+  .ed-savebar-preview {
+    display: inline-flex;
+  }
+  .ed-preview.is-open {
+    position: fixed;
+    inset: 0;
+    z-index: 300;
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.7rem;
+    padding: 1rem;
+    border-radius: 0;
+    background: rgba(14, 12, 11, 0.9);
+    backdrop-filter: blur(6px);
+    animation: ed-fade 0.25s ease-out;
+  }
+  .ed-preview.is-open .ed-preview-head {
+    max-width: 330px;
+    align-items: center;
+    color: #f6f0e7;
+  }
+  .ed-preview.is-open .ed-preview-head span {
+    flex: 1;
+    margin-left: 0.6rem;
+    color: rgba(246, 240, 231, 0.65);
+  }
+  .ed-preview.is-open .ed-preview-close {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(246, 240, 231, 0.14);
+    color: #f6f0e7;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+  .ed-preview.is-open .s-phone {
+    --w: 262 !important;
+  }
+  .ed-preview.is-open .ed-follow {
+    color: rgba(246, 240, 231, 0.7);
+  }
+  .ed-preview.is-open .ed-follow b {
+    color: #fff;
+  }
+  .ed-preview.is-open .cs-btn-outline {
+    color: #f6f0e7;
+    border-color: rgba(246, 240, 231, 0.35);
+  }
+}
+@media (max-width: 1100px) and (max-height: 760px) {
+  .ed-preview.is-open .s-phone {
+    --w: 235 !important;
+  }
+  .ed-preview.is-open .cs-btn-outline {
+    display: none;
+  }
+}
+@media (max-width: 1100px) and (max-height: 640px) {
+  .ed-preview.is-open .s-phone {
+    --w: 190 !important;
+  }
+}
+@keyframes ed-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 900px) {
+  .ed-shell .ed-jump {
+    margin-left: -1.1rem;
+    margin-right: -1.1rem;
+    padding: 0.5rem 1.1rem;
+  }
+  .ed-toc-group > p {
+    display: none;
+  }
+  .ed-acc-flag.is-todo,
+  .ed-acc-flag.is-mod {
+    font-size: 0.62rem;
+    padding: 0.15rem 0.45rem;
+  }
+}
+@media (max-width: 640px) {
+  .ed-toc-top {
+    gap: 0.5rem;
+  }
+  .ed-score {
+    padding: 0.7rem 0.85rem;
+  }
+  .ed-ring {
+    width: 48px;
+    height: 48px;
+  }
+  .ed-savebar.is-clean,
+  .ed-savebar.is-dirty,
+  .ed-savebar.is-error {
+    flex-wrap: nowrap;
+  }
+  .ed-savebar > div {
+    width: auto;
+  }
+  .ed-savebar.is-dirty {
+    flex-wrap: wrap;
+  }
+  .ed-savebar.is-dirty > div {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+.ed-savebar.is-clean > div {
+  display: none;
+}
+.ed-savebar-state b {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .ed-savebar.is-clean {
+    width: min(620px, calc(100vw - 2rem));
+  }
+}
+/* La zone de contenu est isolée (halos de couleur) : on la passe devant la barre d'onglets pendant l'aperçu */
+.cs-body:has(.ed-preview.is-open) {
+  z-index: 301;
+}

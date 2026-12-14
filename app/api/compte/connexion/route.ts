@@ -12,7 +12,7 @@ import { clientIp, tooMany } from '@/lib/rate-limit';
 export async function POST(req: Request) {
   const body = await req.json().catch(() => ({}));
   const email = normEmail(String(body.email ?? ''));
-  if (tooMany(`login:${clientIp(req)}:${email}`) || tooMany(`login-ip:${clientIp(req)}`, 30)) {
+  if (tooMany(`login:${clientIp(req)}:${email}`) || tooMany(`login-ip:${clientIp(req)}`, 30) || (email && tooMany(`login-email:${email}`, 20))) {
     return NextResponse.json({ error: 'Trop d’essais : réessayez dans quelques minutes.' }, { status: 429 });
   }
   const account = email ? await store.getAccountByEmail(email) : null;

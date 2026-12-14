@@ -1,3 +1,4 @@
+import PageHelp from '../PageHelp';
 import { notFound } from 'next/navigation';
 import { store } from '@/lib/store';
 import { getClientEvent } from '@/lib/espace';
@@ -28,6 +29,15 @@ export default async function TablesPage({ params }: { params: Promise<{ token: 
   const changes = changeItems(guests, true).filter((c) => c.impact);
   return (
     <>
+      <PageHelp
+        id="tables"
+        title="Votre plan de table en 3 temps"
+        steps={[
+          <span key="s1"><strong>Créez vos tables</strong> avec « + Tables » : un nom (Famille, Amis…) et un nombre de places.</span>,
+          <span key="s2"><strong>Placez</strong> chaque invité confirmé : glissez-le sur une table, ou touchez-le puis la table.</span>,
+          <span key="s3"><strong>C’est tout :</strong> sa table s’affiche sur son billet et à l’entrée le Jour J.</span>,
+        ]}
+      />
       <ChangesAlert token={token} items={changes} demo={!!event.isDemo} />
       <TablesClient token={token} tables={event.tables ?? []} guests={guests} />
     </>

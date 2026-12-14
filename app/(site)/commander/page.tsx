@@ -19,34 +19,60 @@ export default async function OrderPage({ searchParams }: { searchParams: Promis
 
   // Démo à afficher dans l'aperçu selon le type d'événement choisi
   const demos: Record<string, string> = {};
-  for (const c of CATALOG) if (c.demoPath && !demos[c.type]) demos[c.type] = c.demoPath;
+  // Clés : « modèle:événement », « modèle » et « événement »
+  for (const c of CATALOG) {
+    if (!c.demoPath) continue;
+    demos[`${c.template}:${c.type}`] = c.demoPath;
+    demos[c.template] ??= c.demoPath;
+    demos[c.type] ??= c.demoPath;
+  }
 
   const templates = [
-    ...Object.entries(TEMPLATES).map(([id, t]) => ({ id, name: t.name, description: t.description })),
+    ...Object.entries(TEMPLATES).map(([id, t]) => {
+      // Vignette : l'affiche du modèle dans le catalogue (enveloppe fermée), s'il y en a une
+      const c = CATALOG.find((x) => x.template === id && x.demoPath);
+      return { id, name: t.name, description: t.description, only: t.only, poster: c ? `/posters/${c.id}.webp` : undefined, style: c?.style };
+    }),
     { id: 'a-definir', name: 'Conseillez-moi', description: 'Nous vous proposons le modèle le plus adapté.' },
   ];
 
   return (
-    <main>
-      <section className="s-page-hero s-dark">
-        <div className="s-wrap" style={{ position: 'relative' }}>
-          <p className="s-kicker s-fade-up">Commande</p>
-          <h1 className="s-fade-up" style={{ animationDelay: '0.1s' }}>
-            Créons <span className="s-gold-text">votre</span> invitation
-          </h1>
-          <p className="s-lead s-fade-up" style={{ animationDelay: '0.2s' }}>
-            Remplissez ce formulaire en 5 minutes. Nous vous recontactons sur WhatsApp pour valider les détails et le paiement.
-          </p>
-        </div>
+    <main className="s-order-page">
+      <section className="s-wrap s-cat-head">
+        <h1>
+          Créons <span className="s-gold-text">votre</span> invitation
+        </h1>
+        <p>Environ 5 minutes. Aucun paiement maintenant.</p>
+        {/* Comment ça se passe, en 3 temps */}
+        <ol className="s-how">
+          <li>
+            <b>1</b>
+            <span>
+              <strong>Vous remplissez</strong> ce formulaire
+            </span>
+          </li>
+          <li>
+            <b>2</b>
+            <span>
+              <strong>Nous créons</strong> votre invitation et vous envoyons l’aperçu sur WhatsApp
+            </span>
+          </li>
+          <li>
+            <b>3</b>
+            <span>
+              <strong>Vous validez et payez</strong>, puis vous la partagez à vos invités
+            </span>
+          </li>
+        </ol>
       </section>
-      <div className="s-section" style={{ paddingTop: '3rem' }}>
+      <div className="s-section" style={{ paddingTop: '1.6rem' }}>
       <div className="s-wrap">
         <OrderForm
           templates={templates}
           demos={demos}
           initial={{
             plan,
-            template: sp.modele && sp.modele in TEMPLATES ? sp.modele : 'elegance',
+            template: sp.modele && sp.modele in TEMPLATES ? sp.modele : (TEMPLATES.elegance.only ?? []).includes(sp.type ?? 'mariage') ? 'elegance' : 'a-definir',
             eventType: sp.type ?? 'mariage',
             packs100: packs.packs100,
             packs200: packs.packs200,

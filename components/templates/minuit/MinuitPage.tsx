@@ -690,7 +690,7 @@ export default function MinuitPage({ event, plan, guest, preview = false }: Temp
           <Stardust count={20} seed={31} />
           <div className="mn-inner mn-inner-program">
             <Reveal>
-              <p className="mn-kicker mn-kicker-light">{t.programSub}</p>
+              <p className="mn-kicker mn-kicker-light">{t.programSub(c.hosts.length > 1)}</p>
               <h2 className="mn-title mn-title-light"><Words text={t.theProgram} /></h2>
               <Ornament className="is-gold" />
             </Reveal>

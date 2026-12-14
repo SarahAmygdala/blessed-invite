@@ -1,7 +1,11 @@
 import { NextResponse } from 'next/server';
 import { store } from '@/lib/store';
 import { buildOrder, MAX_DRESS_PHOTOS, MAX_PHOTOS } from '@/lib/orders';
-import { checkAudio, checkImage, saveAudio, saveImage } from '@/lib/storage';
+import { checkAudio, checkImage, MAX_AUDIO_BYTES, MAX_UPLOAD_BYTES, saveAudio, saveImage } from '@/lib/storage';
+import { clientIp, tooMany } from '@/lib/rate-limit';
+
+/** Poids maximal d'une commande : toutes les photos + la musique, avec une marge pour le formulaire */
+const MAX_ORDER_BYTES = (MAX_PHOTOS + MAX_DRESS_PHOTOS) * MAX_UPLOAD_BYTES + MAX_AUDIO_BYTES + 1024 * 1024;
 
 /**
  * Commande publique depuis /commander.
@@ -9,6 +13,14 @@ import { checkAudio, checkImage, saveAudio, saveImage } from '@/lib/storage';
  * et "music" (1 MP3/M4A facultatif).
  */
 export async function POST(req: Request) {
+  // Contre les envois en rafale (robots) : 5 commandes par heure et par adresse, 60 par heure au total
+  if (tooMany(`order:${clientIp(req)}`, 5, 3600_000) || tooMany('order:all', 60, 3600_000)) {
+    return NextResponse.json({ error: 'Trop de commandes envoyées : réessayez dans une heure ou écrivez-nous sur WhatsApp.' }, { status: 429 });
+  }
+  // Envoi trop lourd : refusé avant même de le lire
+  if (Number(req.headers.get('content-length') ?? 0) > MAX_ORDER_BYTES) {
+    return NextResponse.json({ error: 'Fichiers trop lourds : 6 Mo par photo et 15 Mo pour la musique.' }, { status: 413 });
+  }
   const form = await req.formData().catch(() => null);
   let body: Record<string, unknown> | null = null;
   try {

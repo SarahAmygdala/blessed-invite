@@ -12,6 +12,7 @@ export async function PATCH(req: Request, { params }: Ctx) {
   const { token, id } = await params;
   const event = await getClientEvent(token);
   if (!event) return NextResponse.json({ error: 'Lien invalide.' }, { status: 404 });
+  if (event.isDemo) return NextResponse.json({ error: 'Espace de démonstration : essayez librement, mais les invités ne sont pas modifiés.' }, { status: 403 });
   const guest = await getClientGuest(event, id);
   if (!guest) return NextResponse.json({ error: 'Invité introuvable.' }, { status: 404 });
 
@@ -55,6 +56,7 @@ export async function DELETE(_req: Request, { params }: Ctx) {
   const { token, id } = await params;
   const event = await getClientEvent(token);
   if (!event) return NextResponse.json({ error: 'Lien invalide.' }, { status: 404 });
+  if (event.isDemo) return NextResponse.json({ error: 'Espace de démonstration : essayez librement, mais les invités ne sont pas modifiés.' }, { status: 403 });
   const guest = await getClientGuest(event, id);
   if (!guest) return NextResponse.json({ error: 'Invité introuvable.' }, { status: 404 });
   if (guest.checkedInAt) return NextResponse.json({ error: 'Cet invité est déjà entré.' }, { status: 400 });

@@ -9,5 +9,6 @@ export async function POST(req: Request, { params }: { params: Promise<{ token: 
   const event = await getClientEvent(token);
   if (!event || !getPlan(event.plan).qrTicket) return NextResponse.json({ error: 'Lien invalide.' }, { status: 404 });
   const body = await req.json().catch(() => null);
-  return NextResponse.json(await checkIn(String(body?.payload ?? ''), event.id));
+  // Démo : le scan est vérifié et affiché, mais l'entrée n'est pas enregistrée
+  return NextResponse.json(await checkIn(String(body?.payload ?? ''), event.id, { dryRun: !!event.isDemo }));
 }

@@ -455,7 +455,7 @@ export default function PrestigePage({ event, plan, guest, preview = false }: Te
           <Glitter count={14} seed={11} />
           <div className="pz-inner">
             <Reveal>
-              <p className="pz-kicker">{t.programSub}</p>
+              <p className="pz-kicker">{t.programSub(c.hosts.length > 1)}</p>
               <h2 className="pz-title">{t.theProgram}</h2>
             </Reveal>
             <ol className="pz-tickets">
