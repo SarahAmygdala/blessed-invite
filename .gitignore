@@ -8,4 +8,4 @@ data/uploads
 *.tsbuildinfo
 next-env.d.ts
 data/emails
-.claude/settings.local.json
+.claude/
