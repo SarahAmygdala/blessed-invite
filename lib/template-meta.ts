@@ -50,6 +50,10 @@ export const TEMPLATE_META: Record<string, { name: string; description: string; 
     name: 'Lanterns',
     description: 'Lilas, violet et or : enveloppe au cachet de soleil, lanternes qui s’envolent dans le ciel du soir, lys dorés. Anniversaire.',
   },
+  ivoire: {
+    name: 'Ivory',
+    description: 'Ivoire, or et vert-or : papier damassé, photos en plein écran qui défilent, carte qui sort du cachet de cire, cartes à coins rentrants. Anniversaire.',
+  },
   minuit: {
     name: 'Midnight',
     description: 'Conte de fées : bleu nuit et cristal, rideau de scène, horloge de minuit, poussière d’étoiles. Mariage, fiançailles.',

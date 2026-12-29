@@ -3,6 +3,7 @@ import { store } from '@/lib/store';
 import { buildOrder, MAX_DRESS_PHOTOS, MAX_PHOTOS } from '@/lib/orders';
 import { checkAudio, checkImage, MAX_AUDIO_BYTES, MAX_UPLOAD_BYTES, saveAudio, saveImage } from '@/lib/storage';
 import { clientIp, tooMany } from '@/lib/rate-limit';
+import { orderViewKey } from '@/lib/tokens';
 
 /** Poids maximal d'une commande : toutes les photos + la musique, avec une marge pour le formulaire */
 const MAX_ORDER_BYTES = (MAX_PHOTOS + MAX_DRESS_PHOTOS) * MAX_UPLOAD_BYTES + MAX_AUDIO_BYTES + 1024 * 1024;
@@ -52,10 +53,16 @@ export async function POST(req: Request) {
   }
 
   // Les fichiers ne sont enregistrés qu'une fois le formulaire validé.
-  order.photos = await Promise.all(photos.map((f) => saveImage(f, 'photo')));
-  order.dressCodePhotos = await Promise.all(dressPhotos.map((f) => saveImage(f, 'tenue')));
-  if (musicFile) order.musicUrl = await saveAudio(musicFile, 'musique');
+  // (le contenu réel de chaque fichier est vérifié à l'enregistrement : un faux fichier est refusé)
+  try {
+    order.photos = await Promise.all(photos.map((f) => saveImage(f, 'photo')));
+    order.dressCodePhotos = await Promise.all(dressPhotos.map((f) => saveImage(f, 'tenue')));
+    if (musicFile) order.musicUrl = await saveAudio(musicFile, 'musique');
+  } catch (e) {
+    return NextResponse.json({ error: e instanceof Error ? e.message : 'Fichier refusé.' }, { status: 400 });
+  }
 
   await store.createOrder(order);
-  return NextResponse.json({ ref: order.ref });
+  // k : clé de la page de remerciement (elle affiche le détail de la commande)
+  return NextResponse.json({ ref: order.ref, k: orderViewKey(order.ref) });
 }

@@ -5,9 +5,14 @@ import type { EventRecord } from './types';
 
 const STATUS = { yes: 'Présent', no: 'Absent', pending: 'En attente' } as const;
 
+/**
+ * Une cellule du CSV. Un texte qui commence par = + - @ (ou tabulation / retour) serait exécuté comme une formule
+ * par Excel : un invité malveillant pourrait glisser =HYPERLINK(...) dans son message. On le neutralise avec une apostrophe.
+ */
 function cell(v: string | number | undefined): string {
-  const s = String(v ?? '');
-  return /[";\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  let s = String(v ?? '');
+  if (typeof v === 'string' && /^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+  return /[";\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 }
 
 /** Export CSV (séparateur ;) des invités, qui s'ouvre directement dans Excel en français. */

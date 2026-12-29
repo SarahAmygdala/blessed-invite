@@ -153,8 +153,8 @@ function ResultCard({ r }: { r: Result }) {
     return (
       <div className="scan-result scan-bad">
         <h2>Autre événement</h2>
-        <p>Ce billet est pour : {g.event}</p>
-        {details}
+        {g.event ? <p>Ce billet est pour : {g.event}</p> : <p>Ce billet n’est pas valable pour cet événement.</p>}
+        {g.name && details}
       </div>
     );
   return (

@@ -13,7 +13,7 @@ export type CheckinResult =
  *  wrong_event → billet d'un autre événement · not_yes → présence non confirmée
  * Accepte le contenu du QR ("BI1.<code>.<signature>") ou le code tapé à la main.
  */
-export async function checkIn(raw: string, eventId: string | null, opts: { dryRun?: boolean } = {}): Promise<CheckinResult> {
+export async function checkIn(raw: string, eventId: string | null, opts: { dryRun?: boolean; revealOther?: boolean } = {}): Promise<CheckinResult> {
   const value = raw.trim();
   const token = value.startsWith('BI1.') ? readTicketPayload(value) : value.toUpperCase();
   if (!token) return { result: 'invalid' };
@@ -24,7 +24,8 @@ export async function checkIn(raw: string, eventId: string | null, opts: { dryRu
   if (!event || !getPlan(event.plan).qrTicket) return { result: 'invalid' };
 
   const info = { name: guest.name, seats: guest.seatsConfirmed, table: guest.table, event: eventTitle(event.content.hosts) };
-  if (eventId && event.id !== eventId) return { result: 'wrong_event', guest: info };
+  // Billet d'un autre événement : le client ne voit ni le nom de l'invité ni l'événement (seul l'admin les voit)
+  if (eventId && event.id !== eventId) return { result: 'wrong_event', guest: opts.revealOther ? info : { name: '', seats: 0, event: '' } };
   if (guest.status !== 'yes') return { result: 'not_yes', guest: info };
 
   // Essai (démo) : rien n'est écrit

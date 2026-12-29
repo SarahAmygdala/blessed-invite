@@ -52,6 +52,7 @@ const fr = {
   venue: 'Le lieu',
   map: 'Carte',
   directions: 'Itinéraire',
+  seeMap: 'Voir le plan',
   dressWanted: 'Tenue souhaitée',
   dressCode: 'Dress code',
   palette: 'Notre palette',
@@ -113,6 +114,7 @@ const fr = {
   },
   /** Modèle « Amalfi » */
   dearGuests: 'Chers invités !',
+  blessing: 'Avec la bénédiction de',
 };
 
 export type InviteDict = typeof fr;
@@ -155,6 +157,7 @@ const mg: InviteDict = {
   venue: 'Ny toerana',
   map: 'Sarintany',
   directions: 'Lalana mankany',
+  seeMap: 'Hijery ny sarintany',
   dressWanted: 'Fitafiana irina',
   dressCode: 'Fitafiana',
   palette: 'Ireo loko nofidinay',
@@ -215,6 +218,7 @@ const mg: InviteDict = {
     back: 'Hamadika',
   },
   dearGuests: 'Ry vahiny malala !',
+  blessing: 'Miaraka amin’ny tso-drano avy amin’i',
 };
 
 const en: InviteDict = {
@@ -255,6 +259,7 @@ const en: InviteDict = {
   venue: 'The venue',
   map: 'Map',
   directions: 'Directions',
+  seeMap: 'View map',
   dressWanted: 'Requested attire',
   dressCode: 'Dress code',
   palette: 'Our colours',
@@ -314,6 +319,7 @@ const en: InviteDict = {
     back: 'Flip back',
   },
   dearGuests: 'Dear guests!',
+  blessing: 'With the blessing of',
 };
 
 const DICT: Record<Lang, InviteDict> = { fr, mg, en };

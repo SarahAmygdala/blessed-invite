@@ -5,13 +5,17 @@ import { getPlan, formatAr } from '@/lib/plans';
 import { EVENT_TYPE_LABELS, formatLongDate } from '@/lib/format';
 import { TEMPLATE_META } from '@/lib/template-meta';
 import { SITE, whatsappLink } from '@/lib/site';
+import { checkOrderViewKey } from '@/lib/tokens';
+import { isAdmin } from '@/lib/accounts';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Commande reçue — Blessed Invite', robots: { index: false } };
 
-export default async function ThanksPage({ searchParams }: { searchParams: Promise<{ ref?: string }> }) {
-  const { ref } = await searchParams;
-  const order = ref ? await store.getOrderByRef(ref) : null;
+export default async function ThanksPage({ searchParams }: { searchParams: Promise<{ ref?: string; k?: string }> }) {
+  const { ref, k = '' } = await searchParams;
+  // Le détail (noms, date, lieu, total) n'est montré qu'avec la clé reçue à l'envoi de la commande (ou à l'admin)
+  const allowed = !!ref && (checkOrderViewKey(ref, k) || (await isAdmin()));
+  const order = allowed && ref ? await store.getOrderByRef(ref) : null;
 
   if (!order) {
     return (

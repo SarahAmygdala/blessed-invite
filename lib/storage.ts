@@ -34,6 +34,20 @@ export function checkAudio(file: File): string | null {
   return null;
 }
 
+/**
+ * Vérifie le contenu réel du fichier (ses premiers octets), pas seulement le type annoncé par le navigateur :
+ * un fichier quelconque renommé en .png ou annoncé « image/png » est refusé.
+ */
+function realType(b: Buffer): 'jpg' | 'png' | 'webp' | 'mp3' | 'm4a' | null {
+  if (b.length < 12) return null;
+  if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpg';
+  if (b.subarray(0, 8).equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))) return 'png';
+  if (b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') return 'webp';
+  if (b.toString('latin1', 0, 3) === 'ID3' || (b[0] === 0xff && (b[1] & 0xe0) === 0xe0)) return 'mp3';
+  if (b.toString('latin1', 4, 8) === 'ftyp') return 'm4a';
+  return null;
+}
+
 export async function saveAudio(file: File, folder: string): Promise<string> {
   const err = checkAudio(file);
   if (err) throw new Error(err);
@@ -49,6 +63,13 @@ export async function saveImage(file: File, folder: string): Promise<string> {
 
 async function saveFile(file: File, name: string, contentType: string): Promise<string> {
   const bytes = Buffer.from(await file.arrayBuffer());
+  const ext = name.split('.').pop();
+  const real = realType(bytes);
+  // Une image doit être l'image annoncée ; une musique doit être un MP3 ou un M4A
+  const audio = ext === 'mp3' || ext === 'm4a';
+  if (!real || (audio ? real !== 'mp3' && real !== 'm4a' : real !== ext)) {
+    throw new Error(audio ? 'Ce fichier n’est pas une musique MP3 ou M4A valide.' : 'Ce fichier n’est pas une image JPG, PNG ou WebP valide.');
+  }
 
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;

@@ -477,7 +477,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
       setSent(true);
       await wait(1100);
       startNavigationProgress();
-      router.push(`/commander/merci?ref=${data.ref}`);
+      router.push(`/commander/merci?ref=${encodeURIComponent(data.ref)}&k=${encodeURIComponent(data.k ?? '')}`);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Une erreur est survenue.');
       setSending(false);

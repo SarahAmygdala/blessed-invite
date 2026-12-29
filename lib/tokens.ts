@@ -40,6 +40,16 @@ export function checkReceiptKey(orderId: string, key: string): boolean {
   return key.length === expected.length && crypto.timingSafeEqual(Buffer.from(key), Buffer.from(expected));
 }
 
+/** Clé de la page « commande reçue » : sans elle, connaître la référence BI-XXXXXX ne suffit pas pour voir la commande. */
+export function orderViewKey(ref: string): string {
+  return sign(`merci:${ref}`);
+}
+
+export function checkOrderViewKey(ref: string, key: string): boolean {
+  const expected = orderViewKey(ref);
+  return key.length === expected.length && crypto.timingSafeEqual(Buffer.from(key), Buffer.from(expected));
+}
+
 export function readTicketPayload(payload: string): string | null {
   const parts = payload.trim().split('.');
   if (parts.length !== 3 || parts[0] !== 'BI1') return null;
