@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import CatalogGrid from '@/components/site/CatalogGrid';
 import { CATALOG } from '@/lib/catalog';
+import WhatWeDo from '@/components/site/WhatWeDo';
 
 export const metadata: Metadata = {
   title: 'Modèles d’invitations — Blessed Invite',
@@ -19,6 +20,8 @@ export default async function ModelsPage({ searchParams }: { searchParams: Promi
       <section className="s-wrap">
         <CatalogGrid key={type ?? 'tous'} items={CATALOG} initialType={type} />
       </section>
+      {/* Ce que nous faisons : le voyage d'une invitation, du premier clic au jour J */}
+      <WhatWeDo />
     </main>
   );
 }

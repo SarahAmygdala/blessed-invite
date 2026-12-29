@@ -31,7 +31,7 @@ export default async function OrderPage({ searchParams }: { searchParams: Promis
     ...Object.entries(TEMPLATES).map(([id, t]) => {
       // Vignette : l'affiche du modèle dans le catalogue (enveloppe fermée), s'il y en a une
       const c = CATALOG.find((x) => x.template === id && x.demoPath);
-      return { id, name: t.name, description: t.description, only: t.only, poster: c ? `/posters/${c.id}.webp` : undefined, style: c?.style };
+      return { id, name: t.name, description: t.description, only: t.only, poster: c ? `/posters/${c.id}.webp` : undefined, catalogId: c?.id, style: c?.style };
     }),
     { id: 'a-definir', name: 'Conseillez-moi', description: 'Nous vous proposons le modèle le plus adapté.' },
   ];

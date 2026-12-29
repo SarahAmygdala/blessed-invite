@@ -739,6 +739,48 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     },
   };
 
+  // Démo du modèle « Sylve » (affiché « Evergreen ») : mariage vert forêt et ivoire
+  const sylve: EventRecord = {
+    id: 'evt-demo-sylve',
+    slug: 'mirana-et-fy',
+    type: 'mariage',
+    template: 'sylve',
+    plan: 'premium',
+    extraGuests: 0,
+    status: 'live',
+    isDemo: true,
+    clientName: 'Mirana & Fy',
+    clientToken: 'ESPACESYLVE',
+    createdAt: now,
+    content: {
+      hosts: ['Mirana', 'Fy'],
+      headline: 'Save the date',
+      date: '2027-08-14T16:00:00+03:00',
+      city: 'Antananarivo',
+      intro: 'Nous allons nous marier ! Venez célébrer avec nous le premier jour de notre vie à deux.',
+      family: [
+        { role: 'Parents de la mariée', names: 'M. et Mme Rakotondrabe' },
+        { role: 'Parents du marié', names: 'M. et Mme Andrianaivo' },
+      ],
+      program: [
+        { time: '16:00', title: 'Cérémonie', place: 'Dans le jardin', icon: 'church' },
+        { time: '17:30', title: 'Cocktail', icon: 'champagne' },
+        { time: '19:30', title: 'Dîner', icon: 'dinner' },
+        { time: '22:00', title: 'Première danse', icon: 'dance' },
+      ],
+      venue: { name: 'Villa des Jacarandas', address: 'Route d’Ivato, Antananarivo', mapQuery: 'Ivato, Antananarivo, Madagascar' },
+      dressCode: { text: 'Nous aimerions vous voir dans les couleurs de notre journée : vert sauge, vert forêt, crème ou gris perle.', colors: ['#8A9A7F', '#213524', '#EFE9DC', '#B9B8B2', '#2B2B2B'] },
+      gifts: { text: 'Votre présence est notre plus beau cadeau. Une urne sera à disposition pour ceux qui le souhaitent.' },
+      gallery: ['/demo/photo-1.svg', '/demo/photo-2.svg', '/demo/photo-3.svg'],
+      rsvpDeadline: '2027-07-14T23:59:00+03:00',
+      contacts: [
+        { name: 'Mirana', phone: '261340000017' },
+        { name: 'Fy', phone: '261340000018' },
+      ],
+      closing: 'Nous avons hâte de célébrer avec vous !',
+    },
+  };
+
   // Invité de démo du modèle « Minuit »
   guests.push({ ...g('gst-16', 'MINUIT2027', 'Famille Rakotomalala', 2), eventId: minuit.id });
   // Invité de démo du modèle « Velours »
@@ -747,6 +789,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
   guests.push({ ...g('gst-18', 'LANTERNE27', 'Famille Ravelo', 2), eventId: lanterne.id });
   // Invité de démo du modèle « Ivoire »
   guests.push({ ...g('gst-19', 'IVOIRE27', 'Famille Rakoto', 2), eventId: ivoire.id });
+  // Invité de démo du modèle « Sylve »
+  guests.push({ ...g('gst-20', 'SYLVE2027', 'Famille Rasolofo', 2), eventId: sylve.id });
 
   const sampleOrder: Order = {
     id: 'ord-demo-1',
@@ -773,5 +817,5 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     notes: 'Nous voudrions notre photo de fiançailles dans l’invitation.',
   };
 
-  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx, prestige, amalfi, eclat, minuit, velours, lanterne, ivoire], guests, orders: [sampleOrder] };
+  return { events: [wedding, birthday, baptism, graduation, garden, boho, spring, royal, choco, onyx, prestige, amalfi, eclat, minuit, velours, lanterne, ivoire, sylve], guests, orders: [sampleOrder] };
 }

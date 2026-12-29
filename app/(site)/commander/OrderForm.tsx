@@ -10,12 +10,13 @@ import PalettePicker from '@/components/site/PalettePicker';
 import FamilyEditor from '@/components/site/FamilyEditor';
 import PhonePreview from '@/components/site/PhonePreview';
 import { EVENT_ILLUSTRATIONS } from '@/components/site/Illustrations';
+import { Showcase } from '@/components/site/CatalogGrid';
 import type { FamilyMember } from '@/lib/types';
 import { startNavigationProgress } from '@/components/ui/navigation';
 import { Spinner, useFeedback } from '@/components/ui/feedback';
 
 interface Props {
-  templates: { id: string; name: string; description: string; only?: string[]; poster?: string; style?: string }[];
+  templates: { id: string; name: string; description: string; only?: string[]; poster?: string; catalogId?: string; style?: string }[];
   /** Démo à montrer dans l'aperçu, par type d'événement */
   demos: Record<string, string>;
   initial: { plan: PlanId; template: string; eventType: string; packs100: number; packs200: number; guestEstimate?: number };
@@ -585,13 +586,15 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           </div>
           <p className="s-subhead">Le modèle</p>
           <p className="s-hint">Pas encore décidé ? Choisissez « Conseillez-moi », nous vous aiderons.</p>
-          {/* Modèles en vignettes (l'enveloppe de chaque modèle), « Conseillez-moi » à la fin */}
+          {/* Modèles présentés comme dans le catalogue (fond, téléphone, invitation qui défile), « Conseillez-moi » à la fin */}
           <div className="s-tpl-picks">
             {templates.filter((t) => !t.only || t.only.includes(eventType)).map((t) => (
               <label key={t.id} className={`s-tpl-pick ${template === t.id ? 'is-selected' : ''} ${t.poster ? '' : 'is-advice'}`}>
                 <input type="radio" name="template" checked={template === t.id} onChange={() => setTemplate(t.id)} />
-                <span className="s-tpl-pick-img">
-                  {t.poster ? (
+                <span className={`s-tpl-pick-img ${t.catalogId ? 'is-showcase' : ''}`}>
+                  {t.catalogId ? (
+                    <Showcase id={t.catalogId} template={t.id} />
+                  ) : t.poster ? (
                     <img src={t.poster} alt="" loading="lazy" decoding="async" />
                   ) : (
                     <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true">

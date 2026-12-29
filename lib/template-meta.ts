@@ -54,6 +54,10 @@ export const TEMPLATE_META: Record<string, { name: string; description: string; 
     name: 'Ivory',
     description: 'Ivoire, or et vert-or : papier damassé, photos en plein écran qui défilent, carte qui sort du cachet de cire, cartes à coins rentrants. Anniversaire.',
   },
+  sylve: {
+    name: 'Evergreen',
+    description: 'Vert forêt et ivoire : enveloppe verte gaufrée de feuillages au cachet de cire ivoire, photo pleine page coupée en arc, grandes arches vertes. Mariage.',
+  },
   minuit: {
     name: 'Midnight',
     description: 'Conte de fées : bleu nuit et cristal, rideau de scène, horloge de minuit, poussière d’étoiles. Mariage, fiançailles.',

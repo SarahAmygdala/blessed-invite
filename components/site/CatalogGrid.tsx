@@ -6,6 +6,28 @@ import { EVENT_TYPE_LABELS } from '@/lib/format';
 
 const FILTERS = ['mariage', 'anniversaire', 'bapteme', 'reussite'] as const;
 
+/** Fond de la vitrine de chaque modèle (public/catalog-bg), choisi selon ses couleurs */
+const BACKDROP: Record<string, string> = {
+  elegance: 'satin-rouge-clair',
+  hortensia: 'vert',
+  boheme: 'ambre',
+  printemps: 'ciel',
+  royal: 'or',
+  chocolat: 'ambre',
+  onyx: 'noir-or',
+  sylve: 'vert',
+  minuit: 'ciel',
+  velours: 'satin-rouge',
+  lanterne: 'rubans-or',
+  ivoire: 'or',
+  prestige: 'noir-or',
+  eclat: 'rubans-or',
+  amalfi: 'citrons',
+  festif: 'paillettes',
+  pastel: 'ciel',
+};
+const backdrop = (template: string) => `url('/catalog-bg/${BACKDROP[template] ?? 'noir-or'}.webp')`;
+
 /** Téléphone dessiné en CSS autour d'une capture de l'invitation (public/posters) */
 function Phone({ src, className }: { src: string; className: string }) {
   return (
@@ -16,19 +38,20 @@ function Phone({ src, className }: { src: string; className: string }) {
 }
 
 /**
- * Téléphone arrière : l'invitation ouverte entière (une image haute) qui défile toute seule de haut en bas.
- * La durée suit la longueur de l'invitation (environ 2,2 s par écran).
+ * Une bande de l'invitation ouverte (image haute) qui défile toute seule de haut en bas.
+ * La seconde bande part du milieu : côte à côte, elles montrent toute l'invitation.
+ * La durée suit la longueur de l'invitation.
  */
-function ScrollPhone({ src }: { src: string }) {
+function Strip({ src, className, offset = 0 }: { src: string; className: string; offset?: number }) {
   const [dur, setDur] = useState<number>();
   const ref = useRef<HTMLImageElement>(null);
-  const measure = (img: HTMLImageElement) => setDur(Math.max(8, ((img.naturalHeight / img.naturalWidth) * 440) / 956 * 2.2));
+  const measure = (img: HTMLImageElement) => setDur(Math.max(10, ((img.naturalHeight / img.naturalWidth) * 440) / 956 * 2.6));
   // L'image peut être chargée avant que React prenne la main : on la mesure aussi au montage
   useEffect(() => {
     if (ref.current?.complete && ref.current.naturalWidth) measure(ref.current);
   }, []);
   return (
-    <span className="s-cat-phone is-back" style={dur ? { ['--dur' as string]: `${dur}s` } : undefined}>
+    <span className={`s-cat-strip ${className}`} style={dur ? { ['--dur' as string]: `${dur}s`, ['--off' as string]: `${-dur * offset}s` } : undefined}>
       <img
         ref={ref}
         className={`s-cat-scroll ${dur ? 'is-ready' : ''}`}
@@ -42,10 +65,26 @@ function ScrollPhone({ src }: { src: string }) {
   );
 }
 
+/**
+ * La vitrine d'un modèle seule (fond d'ambiance, téléphone ouvert sur l'accueil, deux bandes qui défilent),
+ * réutilisée par le choix du modèle de la page « Commander ».
+ */
+export function Showcase({ id, template, className = '' }: { id: string; template: string; className?: string }) {
+  return (
+    <span className={`s-cat-tile is-showcase ${className}`} style={{ ['--bd' as string]: backdrop(template) }}>
+      <span className="s-cat-phones">
+        <Phone src={`/posters/${id}.webp`} className="is-front" />
+        <Strip src={`/posters/${id}-scroll.webp`} className="is-a" />
+        <Strip src={`/posters/${id}-scroll.webp`} className="is-b" offset={0.5} />
+      </span>
+    </span>
+  );
+}
+
 export function CatalogCard({ m }: { m: CatalogItem }) {
   const label = `${m.name} — ${EVENT_TYPE_LABELS[m.type]}`;
   const [c0, c1, c2] = m.palette;
-  const tile = { ['--t1' as string]: c1 ?? c0, ['--t2' as string]: c0, ['--t3' as string]: c2 ?? c0 };
+  const tile = { ['--t1' as string]: c1 ?? c0, ['--t2' as string]: c0, ['--t3' as string]: c2 ?? c0, ['--bd' as string]: backdrop(m.template) };
   if (!m.demoPath) {
     return (
       <article className="s-cat-card is-soon" data-type={m.type}>
@@ -68,9 +107,11 @@ export function CatalogCard({ m }: { m: CatalogItem }) {
     <article className="s-cat-card" data-type={m.type}>
       <Link href={`/modeles/${m.id}`} className="s-cat-tile" style={tile} aria-label={`Découvrir ${label}`}>
         {m.isNew && <span className="s-cat-badge">Nouveau</span>}
+        {/* Vitrine : le téléphone ouvert sur l'accueil, puis l'invitation entière en deux bandes qui défilent */}
         <span className="s-cat-phones">
-          <ScrollPhone src={`/posters/${m.id}-scroll.webp`} />
           <Phone src={`/posters/${m.id}.webp`} className="is-front" />
+          <Strip src={`/posters/${m.id}-scroll.webp`} className="is-a" />
+          <Strip src={`/posters/${m.id}-scroll.webp`} className="is-b" offset={0.5} />
         </span>
         <span className="s-cat-demo">Découvrir</span>
       </Link>

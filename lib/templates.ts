@@ -13,6 +13,7 @@ import MinuitPage from '@/components/templates/minuit/MinuitPage';
 import VeloursPage from '@/components/templates/velours/VeloursPage';
 import LanternePage from '@/components/templates/lanterne/LanternePage';
 import IvoirePage from '@/components/templates/ivoire/IvoirePage';
+import SylvePage from '@/components/templates/sylve/SylvePage';
 import type { TemplateProps } from '@/components/templates/types';
 
 /**
@@ -36,6 +37,7 @@ const COMPONENTS: Record<string, ComponentType<TemplateProps>> = {
   velours: VeloursPage,
   lanterne: LanternePage,
   ivoire: IvoirePage,
+  sylve: SylvePage,
 };
 
 export function getTemplate(id: string) {
