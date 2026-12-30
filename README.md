@@ -71,7 +71,7 @@ lib/
   plans.ts           règles des offres
   store/             données : démo (JSON) ou Supabase
   tokens.ts          codes d’invités + signature des QR
-supabase/schema.sql  tables pour la production
+supabase/installation.sql  à coller dans Supabase : tables, dossier des photos, démos (fabriqué par generer-installation.mjs)
 ```
 
 ## Créer un nouveau modèle
@@ -83,9 +83,9 @@ supabase/schema.sql  tables pour la production
 
 ## Passer en production
 
-1. Créer un projet sur supabase.com, coller `supabase/schema.sql` dans le SQL Editor, et créer un bucket Storage **public** nommé `uploads` (photos des clients).
-2. Copier `.env.example` en `.env.local` et remplir `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD`, `TICKET_SECRET`.
-3. Déployer sur Vercel avec les mêmes variables d’environnement.
+1. Créer un projet sur supabase.com, puis coller tout `supabase/installation.sql` dans le SQL Editor et cliquer sur Run (tables, dossier public `uploads` et démos). Il peut être relancé après une mise à jour des démos.
+2. Dans Vercel, remplir les variables de `.env.example` : `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_PASSWORD`, `TICKET_SECRET`, `NEXT_PUBLIC_SITE_URL`.
+3. Déployer. Pour tester la vraie base en local, copier `.env.example` en `.env.local` avec les mêmes valeurs.
 
 ## Prochaines étapes
 

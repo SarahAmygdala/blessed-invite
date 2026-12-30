@@ -26,6 +26,17 @@ const COUPLE_FOCUS: Record<string, string> = {
   '/couples/blush-4.webp': '54% 33%',
 };
 
+/** Photos des démos d'anniversaire (public/anniversaires), avec la place du visage */
+const birthdayPhotos = (...numbers: number[]) => ({
+  gallery: numbers.map((n) => `/anniversaires/homme-${n}.webp`),
+  photoFocus: {
+    '/anniversaires/homme-1.webp': '55% 20%',
+    '/anniversaires/homme-2.webp': '58% 28%',
+    '/anniversaires/homme-3.webp': '52% 22%',
+    '/anniversaires/homme-4.webp': '32% 12%',
+  },
+});
+
 /**
  * Données de démonstration. Les événements isDemo servent d'exemples dans le catalogue du site :
  * les visiteurs peuvent tester le RSVP sans que rien ne soit enregistré.
@@ -526,6 +537,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         fabrics: { '#0A1E5E': '/tenues/satin-saphir.webp', '#E3C27A': '/tenues/satin-champagne.webp' },
       },
       gifts: { text: 'Votre présence est mon plus beau cadeau.' },
+      ...birthdayPhotos(1, 2, 3, 4),
       rsvpDeadline: '2027-05-30T23:59:00+03:00',
       contacts: [{ name: 'Tahina', phone: '261340000009' }],
       closing: 'Merci de faire partie de ma vie',
@@ -565,6 +577,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         photos: ['/tenues/robes-couleurs.webp'],
       },
       gifts: { text: 'Votre présence est le plus beau des cadeaux. Si vous souhaitez me faire plaisir, une participation à mon voyage en Italie me comblerait.' },
+      ...birthdayPhotos(2, 1, 3, 4),
       rsvpDeadline: '2027-09-30T23:59:00+03:00',
       contacts: [{ name: 'Fanilo', phone: '261340000010' }],
       closing: 'Merci de faire partie de ma vie',
@@ -604,6 +617,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         photos: ['/tenues/couple-paillettes.webp'],
       },
       gifts: { text: 'Votre présence est le plus beau des cadeaux.' },
+      ...birthdayPhotos(3, 1, 2, 4),
       rsvpDeadline: '2027-11-05T23:59:00+03:00',
       contacts: [{ name: 'Nathan', phone: '261340000011' }],
       closing: 'Merci de faire partie de ma vie',
@@ -743,7 +757,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         fabrics: { '#6E1838': '/tenues/satin-bordeaux.webp', '#EAD9BE': '/tenues/satin-creme.webp' },
       },
       gifts: { text: 'Votre présence est mon plus beau cadeau. Pour ceux qui le souhaitent, une urne sera à disposition.' },
-      gallery: ['/demo/photo-1.svg', '/demo/photo-2.svg', '/demo/photo-3.svg'],
+      ...birthdayPhotos(1, 2, 3, 4),
       rsvpDeadline: '2027-05-31T23:59:00+03:00',
       contacts: [{ name: 'Tsiky', phone: '261340000014' }],
       closing: 'Merci d’être là pour lever votre verre avec moi',
@@ -784,7 +798,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         photos: ['/tenues/robes-lilas.webp'],
       },
       gifts: { text: 'Votre présence est le plus beau des cadeaux. Une boîte à vœux vous attendra à l’entrée pour ceux qui le souhaitent.' },
-      gallery: ['/demo/photo-1.svg', '/demo/photo-2.svg', '/demo/photo-3.svg'],
+      ...birthdayPhotos(1, 2, 3, 4),
       rsvpDeadline: '2027-08-07T23:59:00+03:00',
       contacts: [{ name: 'Mialy', phone: '261340000015' }],
       closing: 'Viens faire un vœu avec moi sous les lanternes !',
@@ -829,7 +843,7 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         fabrics: { '#FBF7EE': '/tenues/satin-ivoire.webp', '#E6D29E': '/tenues/satin-champagne.webp' },
       },
       gifts: { text: 'Votre présence est mon plus beau cadeau. Pour ceux qui le souhaitent, une urne vous attendra à l’entrée.' },
-      gallery: ['/demo/photo-1.svg', '/demo/photo-2.svg', '/demo/photo-3.svg'],
+      ...birthdayPhotos(1, 2, 3, 4),
       rsvpDeadline: '2027-09-01T23:59:00+03:00',
       contacts: [{ name: 'Hasina', phone: '261340000016' }],
       closing: 'Merci de faire partie de ma plus belle soirée',

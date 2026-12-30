@@ -1,6 +1,5 @@
--- Blessed Invite : schéma Supabase.
--- À coller dans Supabase > SQL Editor, puis "Run".
--- Photos : créer aussi un bucket Storage PUBLIC nommé "uploads" (Storage > New bucket).
+-- Blessed Invite : schéma Supabase (tables seulement).
+-- Pour installer la base, utiliser plutôt installation.sql : il contient ce schéma, le dossier des photos et les démos.
 
 create table if not exists events (
   id            text primary key,
@@ -107,6 +106,11 @@ alter table accounts enable row level security;
 alter table events enable row level security;
 alter table guests enable row level security;
 alter table orders enable row level security;
+
+-- Les projets Supabase récents ne donnent plus l'accès aux tables tout seuls : on l'accorde au serveur du site, et à lui seul.
+grant usage on schema public to service_role;
+grant select, insert, update, delete on events, guests, orders, accounts to service_role;
+revoke all on events, guests, orders, accounts from anon, authenticated;
 
 -- Mise a jour d'une base existante
 alter table orders add column if not exists hosts_full jsonb;
