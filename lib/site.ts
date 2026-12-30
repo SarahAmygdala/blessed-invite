@@ -23,8 +23,11 @@ export const SITE = {
     { name: 'Orange Money', number: '032 00 000 00', holder: 'Nom du titulaire' },
     { name: 'Airtel Money', number: '033 00 000 00', holder: 'Nom du titulaire' },
   ],
-  /** Délai de création annoncé (jours ouvrés) — à ajuster */
-  deliveryDays: 3,
+  /**
+   * Délai de création annoncé (jours ouvrés). Laisser à null tant qu'il n'est pas confirmé :
+   * le site dit alors « délai convenu avec vous sur WhatsApp » au lieu d'un chiffre.
+   */
+  deliveryDays: null as number | null,
 };
 
 export function whatsappLink(message?: string, phone = SITE.whatsapp) {

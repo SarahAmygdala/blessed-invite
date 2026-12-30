@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import Watermark from '@/components/invite/Watermark';
 import { getTemplate } from '@/lib/templates';
+import TemplateFonts from '@/components/invite/TemplateFonts';
+import FitNames from '@/components/invite/FitNames';
 import { getPlan, type PlanId } from '@/lib/plans';
 import { InviteLangProvider } from '@/components/invite/InviteLang';
 import type { EventRecord, EventType, FamilyMember, ProgramItem } from '@/lib/types';
@@ -120,9 +122,11 @@ export default function LivePreview({ event }: { event: EventRecord }) {
 
   return (
     <InviteLangProvider main="fr" offered={['fr']}>
+      <TemplateFonts template={merged.template} />
       <Watermark />
       {/* key : un autre modèle repart de zéro (enveloppe, animations) */}
       <Template key={merged.template} event={merged} plan={plan} guest={null} preview />
+      <FitNames key={`fit-${merged.template}`} hosts={merged.content.hosts} />
     </InviteLangProvider>
   );
 }

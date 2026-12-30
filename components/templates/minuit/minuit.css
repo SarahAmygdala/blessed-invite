@@ -2822,3 +2822,8 @@
   border: 0;
   border-top: 1px solid #7f93c4;
 }
+
+/* Deux prénoms : le retour à la ligne se fait entre eux, jamais au milieu */
+.tpl-minuit .mn-closing-name > span {
+  display: inline-block;
+}

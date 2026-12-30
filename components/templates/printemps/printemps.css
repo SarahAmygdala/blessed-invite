@@ -188,7 +188,7 @@
   color: var(--lavender);
 }
 .tpl-printemps .pr-names.is-inline .pr-name {
-  display: inline;
+  display: inline-block;
 }
 .tpl-printemps .pr-names.is-inline .pr-amp {
   display: inline;

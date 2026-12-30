@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import CatalogGrid from '@/components/site/CatalogGrid';
 import { CATALOG } from '@/lib/catalog';
 import WhatWeDo from '@/components/site/WhatWeDo';
+import GoldWave from '@/components/site/GoldWave';
 
 export const metadata: Metadata = {
   title: 'Modèles d’invitations — Blessed Invite',
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 export default async function ModelsPage({ searchParams }: { searchParams: Promise<{ type?: string }> }) {
   const { type } = await searchParams;
   return (
-    <main className="s-cat-page">
+    <main className="s-cat-page s-nuit">
+      <div className="s-paper">
       <section className="s-wrap s-cat-head">
         <h1>Nos modèles</h1>
         <p>Tous les modèles sont disponibles avec toutes nos offres. Touchez-en un pour ouvrir sa démo.</p>
@@ -20,6 +22,8 @@ export default async function ModelsPage({ searchParams }: { searchParams: Promi
       <section className="s-wrap">
         <CatalogGrid key={type ?? 'tous'} items={CATALOG} initialType={type} />
       </section>
+        <GoldWave />
+      </div>
       {/* Ce que nous faisons : le voyage d'une invitation, du premier clic au jour J */}
       <WhatWeDo />
     </main>

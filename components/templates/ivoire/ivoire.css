@@ -2504,3 +2504,8 @@
 .tpl-ivoire:has(.envelope-screen) :is(.iv-in, .iv-slides, .iv-hero-border, .iv-hero-veil, .iv-slide-dots, .iv-dateline-side) {
   animation-play-state: paused;
 }
+
+/* Deux prénoms : le retour à la ligne se fait entre eux, jamais au milieu */
+.iv-closing-name > span {
+  display: inline-block;
+}

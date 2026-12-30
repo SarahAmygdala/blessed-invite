@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import type { CatalogItem } from '@/lib/catalog';
 import { EVENT_TYPE_LABELS } from '@/lib/format';
+import CatalogFilter from './CatalogFilter';
 
 const FILTERS = ['mariage', 'anniversaire', 'bapteme', 'reussite'] as const;
 
@@ -129,9 +130,30 @@ export function CatalogCard({ m }: { m: CatalogItem }) {
   );
 }
 
-/** Catalogue de l'accueil et de /modeles : filtres par événement puis grille de cartes */
-export default function CatalogGrid({ items, initialType }: { items: CatalogItem[]; initialType?: string }) {
+/**
+ * Catalogue de l'accueil et de /modeles : filtres par événement puis grille de cartes.
+ * `limit` (accueil) : les premiers modèles seulement, puis un bouton vers le catalogue complet.
+ */
+export default function CatalogGrid({ items, initialType, limit }: { items: CatalogItem[]; initialType?: string; limit?: number }) {
   const [type, setType] = useState<string | undefined>(initialType);
+  const grid = useRef<HTMLDivElement>(null);
+  const chosen = useRef(false);
+  const choose = (t?: string) => {
+    chosen.current = true;
+    setType(t);
+  };
+  // Après un choix, les modèles arrivent l'un après l'autre (jamais au premier affichage)
+  useEffect(() => {
+    if (!chosen.current || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    [...(grid.current?.children ?? [])].forEach((c, i) =>
+      c.animate([{ opacity: 0, transform: 'translateY(26px) scale(0.97)' }, { opacity: 1, transform: 'none' }], {
+        duration: 520,
+        delay: Math.min(i, 8) * 55,
+        easing: 'cubic-bezier(0.2, 0.9, 0.25, 1)',
+        fill: 'backwards',
+      }),
+    );
+  }, [type]);
   const shown = items.filter((c) => !type || c.type === type);
   // Ordre : les nouveautés, puis les autres modèles, les « bientôt » à la fin
   const rank = (c: CatalogItem) => (!c.demoPath ? 3 : c.isNew ? 0 : 1);
@@ -139,21 +161,23 @@ export default function CatalogGrid({ items, initialType }: { items: CatalogItem
   const count = (t?: string) => items.filter((c) => !t || c.type === t).length;
   return (
     <>
-      <nav className="s-cat-filters" aria-label="Filtrer par événement">
-        <button type="button" className={!type ? 'is-active' : ''} onClick={() => setType(undefined)}>
-          Tous <sup>{count()}</sup>
-        </button>
-        {FILTERS.filter((f) => count(f) > 0).map((f) => (
-          <button key={f} type="button" data-type={f} className={type === f ? 'is-active' : ''} onClick={() => setType(f)}>
-            {EVENT_TYPE_LABELS[f]} <sup>{count(f)}</sup>
-          </button>
-        ))}
-      </nav>
-      <div className="s-cat-grid">
-        {shown.map((m) => (
+      <CatalogFilter
+        value={type}
+        onChange={choose}
+        options={[{ label: 'Tous', count: count() }, ...FILTERS.filter((f) => count(f) > 0).map((f) => ({ type: f, label: EVENT_TYPE_LABELS[f], count: count(f) }))]}
+      />
+      <div className="s-cat-grid" ref={grid}>
+        {shown.slice(0, limit).map((m) => (
           <CatalogCard key={m.id} m={m} />
         ))}
       </div>
+      {limit && shown.length > limit && (
+        <p className="s-cat-more">
+          <Link href={type ? `/modeles?type=${type}` : '/modeles'} className="s-btn s-btn-gold">
+            Voir les {shown.length} modèles
+          </Link>
+        </p>
+      )}
     </>
   );
 }

@@ -1,60 +1,374 @@
-/* Création du mot de passe / connexion au compte client */
+/* Pages de compte (AuthShell.tsx) : une carte qui sort de son enveloppe, dans la nuit et la poussière d'or.
+   Les champs (.au-field, .au-pass, .au-checks, .au-error, .au-ok) servent aussi à « Mon compte ». */
 .au-page {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
   min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: 1.4rem 1rem 2rem;
+  background:
+    radial-gradient(ellipse 50rem 42rem at -4% 20%, rgba(24, 84, 72, 0.42), transparent 70%),
+    radial-gradient(ellipse 52rem 42rem at 104% 78%, rgba(128, 38, 60, 0.48), transparent 70%),
+    #171310;
+  font-family: var(--font-body), system-ui, sans-serif;
+  color: #f6f0e6;
+}
+.au-page::before,
+.au-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url('/site/poussiere-or.webp') center top / max(100%, 900px) auto repeat-y;
+  pointer-events: none;
+}
+.au-page::after {
+  background-image: url('/site/poussiere-or-eclats.webp');
+  opacity: 0.6;
+  animation: au-twinkle 4s ease-in-out infinite alternate;
+}
+.au-logo {
+  align-self: center;
+  padding: 0.6rem;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ecca84;
+}
+.au-layout {
+  flex: 1;
   display: grid;
-  place-items: center;
-  padding: 2rem 1rem;
-  background: radial-gradient(ellipse at 15% 0%, rgba(201, 164, 106, 0.22), transparent 55%), #f3eee5;
-  font-family: var(--font-sans), system-ui, sans-serif;
-  color: #2b2925;
+  align-content: center;
+  justify-items: center;
+}
+.au-side {
+  display: none;
+}
+.au-main {
+  width: min(480px, 100%);
+}
+
+/* L'enveloppe : dos et rabat derrière, carte au milieu, poche et cachet devant */
+.au-env {
+  --poche: 170px;
+  position: relative;
+  padding: 1.4rem 14px 12px;
+  /* La carte sort du bas : on ne la voit pas dépasser sous l'enveloppe */
+  clip-path: inset(-60px -40px 0 -40px round 0 0 14px 14px);
+}
+.au-env-back,
+.au-env-front {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+}
+.au-env-back {
+  height: calc(var(--poche) + 130px);
+  fill: #3b0c18;
+  stroke: rgba(236, 202, 132, 0.45);
+}
+.au-env-front {
+  z-index: 2;
+  height: var(--poche);
+  filter: drop-shadow(0 -8px 14px rgba(30, 6, 12, 0.4));
+  pointer-events: none;
+}
+.au-env-line {
+  fill: none;
+  stroke: rgba(240, 211, 145, 0.6);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+.au-seal {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: 48px;
+  width: 76px;
+  height: 76px;
+  margin-left: -38px;
+  filter: drop-shadow(0 6px 9px rgba(20, 4, 8, 0.6));
+}
+.au-seal text {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 34px;
+  text-anchor: middle;
+  fill: #7a5419;
+}
+.au-seal .au-seal-hi {
+  fill: #fff0c6;
 }
 .au-card {
-  width: min(430px, 100%);
-  display: grid;
-  gap: 0.9rem;
-  padding: 2rem 1.7rem 1.6rem;
-  border-radius: 22px;
-  background: #fffdf8;
-  border: 1px solid rgba(184, 147, 74, 0.35);
-  box-shadow: 0 24px 60px rgba(80, 60, 20, 0.14);
-  animation: au-in 0.45s cubic-bezier(0.22, 0.8, 0.24, 1) both;
+  position: relative;
+  z-index: 1;
+  padding: 2.2rem 1.4rem calc(var(--poche) - 14px);
+  border-radius: 16px 16px 4px 4px;
+  background: linear-gradient(180deg, #fffdf7, #f8f0e0);
+  box-shadow: 0 -18px 50px -14px rgba(0, 0, 0, 0.6);
+  color: #2b2419;
 }
-@keyframes au-in {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
+/* Double filet doré, comme sur un vrai carton */
+.au-card::before {
+  content: '';
+  position: absolute;
+  inset: 9px 9px 0;
+  border: 1px solid rgba(184, 145, 63, 0.55);
+  border-radius: 9px 9px 0 0;
+  pointer-events: none;
+}
+.au-form {
+  position: relative;
+  display: grid;
+  gap: 1rem;
+}
+/* Sans lien sous le bouton, on garde le même écart avec l'enveloppe */
+.au-form > .au-submit:last-child {
+  margin-bottom: 1.6rem;
+}
+.au-form h1 {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 400;
+  font-size: 1.55rem;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+}
+.au-lead {
+  margin: -0.4rem 0 0.2rem;
+  font-size: 0.98rem;
+  line-height: 1.5;
+  text-align: center;
+  text-wrap: balance;
+  color: #6a5f50;
+}
+.au-form .au-event {
+  justify-self: center;
+}
+.au-form .au-field > span {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #4d4336;
+}
+.au-form .au-field input {
+  min-height: 50px;
+  border-color: #cdbb96;
+  background: rgba(255, 255, 255, 0.85);
+}
+.au-form .au-field input.is-locked {
+  background: #f1e8d6;
+}
+.au-form .au-field input:focus {
+  border-color: #a77b2c;
+  box-shadow: 0 0 0 4px rgba(201, 164, 106, 0.24);
+}
+.au-form .au-field input.is-invalid {
+  border-color: #b04a3a;
+}
+.au-form .au-field small,
+.au-form .au-checks {
+  font-size: 0.82rem;
+  color: #75695a;
+}
+.au-form .au-checks li.is-ok {
+  color: #38693d;
+}
+.au-form .au-pass button {
+  min-height: 40px;
+  font-size: 0.86rem;
+  color: #80601f;
+}
+.au-form .au-submit {
+  position: relative;
+  overflow: hidden;
+  min-height: 52px;
+  margin-top: 0.2rem;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(100deg, #f5e0a8, #dcb465 55%, #c4923b);
+  box-shadow: 0 12px 24px -12px rgba(150, 105, 30, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  color: #1f170b;
+  font-size: 1rem;
+  text-decoration: none;
+}
+/* Un reflet passe sur le bouton au survol */
+.au-form .au-submit::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 40%, rgba(255, 255, 255, 0.55) 50%, transparent 60%) 130% 0 / 250% 100% no-repeat;
+  transition: background-position 0.8s ease;
+}
+.au-form .au-submit:hover::after {
+  background-position: -30% 0;
+}
+.au-form .au-submit:disabled {
+  opacity: 0.75;
+}
+.au-page :is(a, button):focus-visible {
+  outline: 2px solid #a77b2c;
+  outline-offset: 3px;
+}
+.au-form .au-links {
+  font-size: 0.95rem;
+}
+.au-form .au-links :is(a, button) {
+  padding: 0.3rem;
+  color: #80601f;
+}
+.au-foot {
+  margin-top: 1.3rem;
+  text-align: center;
+  font-size: 0.98rem;
+  color: rgba(246, 240, 230, 0.8);
+}
+.au-foot a {
+  color: #f1d79b;
+  text-underline-offset: 4px;
+}
+
+/* Ordinateur : ce qu'on retrouve dans l'espace, à gauche de l'enveloppe */
+@media (min-width: 1000px) {
+  .au-page {
+    padding: 1.8rem 3rem 2.4rem;
+  }
+  .au-logo {
+    align-self: flex-start;
+  }
+  .au-layout {
+    grid-template-columns: minmax(0, 30rem) 480px;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(3rem, 8vw, 8rem);
+  }
+  .au-env {
+    padding-inline: 34px;
+  }
+  .au-card {
+    padding-inline: 2.1rem;
+  }
+  .au-side {
+    display: block;
+  }
+  .au-side-title {
+    margin: 0 0 2rem;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(2.1rem, 3.2vw, 2.9rem);
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  .au-side-title em {
+    display: block;
+    font-style: normal;
+    color: #ecca84;
+  }
+  .au-side ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .au-side li {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.95rem 0;
+    border-top: 1px solid rgba(236, 202, 132, 0.2);
+    font-size: 1.1rem;
+    color: rgba(246, 240, 230, 0.86);
+  }
+  .au-side li::before {
+    content: '';
+    flex: none;
+    width: 7px;
+    height: 7px;
+    rotate: 45deg;
+    background: #ecca84;
+    box-shadow: 0 0 12px rgba(255, 220, 140, 0.7);
   }
 }
-.au-brand {
-  margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
-  font-size: 0.85rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: #8c6d2f;
+
+/* Écrans d'ordinateur peu hauts : tout tient sans défiler */
+@media (min-width: 1000px) and (max-height: 790px) {
+  .au-page {
+    padding-block: 0.8rem 1rem;
+  }
+  .au-env {
+    --poche: 128px;
+    padding-top: 0;
+  }
+  .au-seal {
+    bottom: 27px;
+  }
+  .au-card {
+    padding-top: 1.7rem;
+  }
+  .au-form {
+    gap: 0.75rem;
+  }
+  .au-foot {
+    margin-top: 0.8rem;
+  }
 }
-.au-card h1 {
-  margin: 0;
-  font-family: var(--font-serif), Georgia, serif;
-  font-weight: 500;
-  font-size: 1.6rem;
-  line-height: 1.2;
+
+/* La carte sort de l'enveloppe, puis le cachet se pose ; il palpite pendant la connexion */
+@media (prefers-reduced-motion: no-preference) {
+  .au-card {
+    animation: au-rise 1.15s cubic-bezier(0.22, 0.85, 0.25, 1) 0.1s both;
+  }
+  .au-seal {
+    animation: au-seal 0.6s cubic-bezier(0.2, 1.2, 0.35, 1.2) 0.7s both;
+  }
+  .is-busy .au-seal {
+    animation: au-pulse 0.9s ease-in-out infinite alternate;
+  }
+  .au-side > *,
+  .au-foot {
+    animation: au-fade 1s ease 0.6s both;
+  }
+  .au-form .au-error {
+    animation: au-shake 0.4s ease;
+  }
 }
+@media (prefers-reduced-motion: reduce) {
+  .au-page::after {
+    animation: none;
+  }
+}
+@keyframes au-rise {
+  from { transform: translateY(72%); }
+}
+@keyframes au-seal {
+  from { opacity: 0; scale: 1.7; rotate: -14deg; }
+}
+@keyframes au-pulse {
+  to { scale: 1.1; filter: drop-shadow(0 0 16px rgba(255, 214, 130, 0.9)); }
+}
+@keyframes au-fade {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@keyframes au-shake {
+  25% { transform: translateX(-5px); }
+  75% { transform: translateX(5px); }
+}
+@keyframes au-twinkle {
+  from { opacity: 0.15; }
+  to { opacity: 0.85; }
+}
+
 .au-event {
   justify-self: start;
-  margin: -0.3rem 0 0;
+  margin: -0.4rem 0 0;
   padding: 0.25rem 0.75rem;
   border-radius: 999px;
   background: #f6efe1;
   color: #8c6d2f;
   font-size: 0.8rem;
   font-weight: 600;
-}
-.au-lead {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.55;
-  color: #6f675e;
 }
 .au-field {
   display: grid;

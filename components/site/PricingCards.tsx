@@ -1,9 +1,10 @@
 import Link from 'next/link';
 import { PLANS, formatAr } from '@/lib/plans';
 
-export default function PricingCards() {
+/** Les trois offres ; `night` : version pour les fonds sombres */
+export default function PricingCards({ night = false }: { night?: boolean }) {
   return (
-    <div className="s-pricing">
+    <div className={`s-pricing ${night ? 'is-night' : ''}`}>
       {Object.values(PLANS).map((p) => (
         <div key={p.id} className={`s-price-card ${p.id === 'premium' ? 'is-featured' : ''}`}>
           {p.id === 'premium' && <span className="s-price-tag">Le plus complet</span>}

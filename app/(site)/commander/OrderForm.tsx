@@ -16,7 +16,7 @@ import { startNavigationProgress } from '@/components/ui/navigation';
 import { Spinner, useFeedback } from '@/components/ui/feedback';
 
 interface Props {
-  templates: { id: string; name: string; description: string; only?: string[]; poster?: string; catalogId?: string; style?: string }[];
+  templates: { id: string; name: string; description: string; only?: string[]; poster?: string; catalogId?: string; style?: string; types?: string[]; demo?: string }[];
   /** Démo à montrer dans l'aperçu, par type d'événement */
   demos: Record<string, string>;
   initial: { plan: PlanId; template: string; eventType: string; packs100: number; packs200: number; guestEstimate?: number };
@@ -75,6 +75,8 @@ const STEPS = [
   { id: 'offre', label: 'Offre', optional: false },
   { id: 'perso', label: 'Personnalisation', optional: true },
   { id: 'contact', label: 'Coordonnées', optional: false },
+  // Relecture : rien à remplir, elle ne compte pas dans la progression
+  { id: 'relecture', label: 'Relecture', optional: true },
 ] as const;
 type StepId = (typeof STEPS)[number]['id'];
 const REQUIRED = STEPS.filter((s) => !s.optional);
@@ -89,7 +91,7 @@ const STEP_FIELDS: Partial<Record<StepId, string[]>> = {
 const TRUST = [
   'Aucun paiement maintenant',
   'Vous validez l’aperçu avant l’envoi aux invités',
-  `Prête en environ ${SITE.deliveryDays} jours ouvrés`,
+  SITE.deliveryDays ? `Prête en environ ${SITE.deliveryDays} jours ouvrés` : 'Délai convenu avec vous sur WhatsApp',
   'Modifications possibles, même après l’envoi',
   'Suivi personnel sur WhatsApp',
 ];
@@ -143,6 +145,11 @@ export default function OrderForm({ templates, demos, initial }: Props) {
   const [error, setError] = useState('');
   const [step, setStep] = useState(0);
   const active: StepId = STEPS[step].id;
+  /** On corrige un bloc depuis la relecture : « Continuer » y ramène directement */
+  const [fromReview, setFromReview] = useState(false);
+  useEffect(() => {
+    if (step === LAST) setFromReview(false);
+  }, [step]);
   /** Étape la plus loin atteinte : les étapes d'avant peuvent afficher leur coche */
   const [reached, setReached] = useState(0);
   useEffect(() => setReached((r) => Math.max(r, step)), [step]);
@@ -152,7 +159,14 @@ export default function OrderForm({ templates, demos, initial }: Props) {
   const [sent, setSent] = useState(false);
   /** Mobile : aperçu de l'invitation en plein écran */
   const [previewOpen, setPreviewOpen] = useState(false);
+  /** Démo d'un modèle ouverte dans une fenêtre, sans quitter le formulaire */
+  const [demoOpen, setDemoOpen] = useState<{ id: string; name: string; src: string } | null>(null);
+  /** L'aperçu en direct se recharge (changement de modèle) : on le montre */
+  const [previewLoading, setPreviewLoading] = useState(true);
   const [draftSavedAt, setDraftSavedAt] = useState<string | null>(null);
+  const [draftSaving, setDraftSaving] = useState(false);
+  /** Brouillon retrouvé à l'ouverture de la page : l'étape où la personne s'était arrêtée */
+  const [found, setFound] = useState<{ step: number } | null>(null);
   const restored = useRef(false);
   const previewRef = useRef<HTMLDivElement>(null);
 
@@ -207,6 +221,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
       if (Array.isArray(d.family)) setFamily(d.family);
       if (typeof d.invitations === 'string' && !new URLSearchParams(location.search).get('invitations')) setInvitations(d.invitations);
       if (d.values?.host2) setHost2(true);
+      setFound({ step: Math.max(0, STEPS.findIndex((x) => x.id === d.step)) });
       // Les champs (dont host2) existent au rendu suivant
       setTimeout(() => {
         const f = formRef.current;
@@ -255,7 +270,9 @@ export default function OrderForm({ templates, demos, initial }: Props) {
   // ---- Brouillon : sauvegarde (après restauration) ----
   useEffect(() => {
     if (!restored.current) return;
+    setDraftSaving(true);
     const id = setTimeout(() => {
+      setDraftSaving(false);
       // On ne garde un brouillon que s'il contient quelque chose de saisi
       const hasContent = Object.keys(values).length > 0 || family.length > 0 || dressColors.length > 0 || invitations !== '';
       if (!hasContent) {
@@ -264,11 +281,16 @@ export default function OrderForm({ templates, demos, initial }: Props) {
         return;
       }
       const savedAt = new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' });
-      localStorage.setItem(DRAFT_KEY, JSON.stringify({ plan, template, eventType, packs100, packs200, dressColors, family, invitations, values, savedAt }));
-      setDraftSavedAt(savedAt);
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify({ plan, template, eventType, packs100, packs200, dressColors, family, invitations, values, savedAt, step: STEPS[step].id }));
+        setDraftSavedAt(savedAt);
+      } catch {
+        // Mémoire pleine ou navigation privée : on n'annonce pas un enregistrement qui n'a pas eu lieu
+        setDraftSavedAt(null);
+      }
     }, 500);
     return () => clearTimeout(id);
-  }, [plan, template, eventType, packs100, packs200, dressColors, family, invitations, values]);
+  }, [plan, template, eventType, packs100, packs200, dressColors, family, invitations, values, step]);
 
   const { confirm } = useFeedback();
   async function clearDraft() {
@@ -295,11 +317,33 @@ export default function OrderForm({ templates, demos, initial }: Props) {
   useEffect(() => {
     // L'aperçu (re)chargé, par exemple après un changement de modèle, demande la saisie
     const onMessage = (e: MessageEvent) => {
-      if (e.origin === window.location.origin && e.data?.type === 'bi-live-ready') pushLive();
+      if (e.origin === window.location.origin && e.data?.type === 'bi-live-ready') {
+        pushLive();
+        setPreviewLoading(false);
+      }
     };
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
   }, [pushLive]);
+
+  // Nouveau modèle : l'aperçu se recharge (voile doré jusqu'à ce qu'il soit prêt, 4 s au plus)
+  useEffect(() => {
+    setPreviewLoading(true);
+    const id = setTimeout(() => setPreviewLoading(false), 4000);
+    return () => clearTimeout(id);
+  }, [liveSrc]);
+
+  useEffect(() => {
+    if (!demoOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setDemoOpen(null);
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [demoOpen]);
 
   useEffect(() => {
     if (!previewOpen) return;
@@ -328,12 +372,73 @@ export default function OrderForm({ templates, demos, initial }: Props) {
     tenue: Boolean(v.dressCode || dressColors.length || dressPhotos.length),
   };
   const done: Record<StepId, boolean> = {
+    relecture: false,
     evenement: Boolean(eventType && template),
     details: Boolean(v.host1 && v.host1Full && v.date && v.city && v.venueName),
     offre: true,
     perso: Object.values(extras).some(Boolean),
     contact: Boolean(v.clientName && (v.clientPhone ?? '').replace(/\D/g, '').length >= 9 && /\S+@\S+\.\S+/.test(v.clientEmail ?? '')),
   };
+  // ---- Relecture : [libellé, valeur, obligatoire ?] ----
+  type Row = [string, string | undefined, boolean?];
+  const people = family.filter((m) => m.role.trim() && m.names.trim());
+  const count = (n: number, one: string, many: string) => (n ? `${n} ${n > 1 ? many : one}` : '');
+  const perso: Row[] = (
+    [
+      ['Message', v.inviteMessage],
+      ['Citation', [v.quoteText, v.quoteAuthor].filter(Boolean).join(' — ')],
+      ['Histoire', v.storyText],
+      ['Cadeaux', v.giftsText],
+      ['Famille', people.map((m) => `${m.role} : ${m.names}`).join('\n')],
+      ['Photos', count(photos.length, 'photo ajoutée', 'photos ajoutées')],
+      ['Musique', music?.name || v.musicTitle],
+      ['Tenue', [v.dressCode, count(dressColors.length, 'couleur', 'couleurs'), count(dressPhotos.length, 'photo', 'photos')].filter(Boolean).join(' · ')],
+    ] as Row[]
+  ).filter((r) => r[1]);
+  const review: { title: string; step: number; rows: Row[] }[] = [
+    {
+      title: 'Événement et modèle',
+      step: 0,
+      rows: [
+        ['Événement', EVENT_TYPE_LABELS[eventType as keyof typeof EVENT_TYPE_LABELS]],
+        ['Modèle', templates.find((t) => t.id === template)?.name],
+      ],
+    },
+    {
+      title: 'Informations',
+      step: 1,
+      rows: [
+        ['Prénoms', [v.host1, v.host2].filter(Boolean).join(' & '), true],
+        ['Noms complets', [v.host1Full, v.host2Full].filter(Boolean).join('\n'), true],
+        ['Date', v.date ? new Date(`${v.date}T12:00:00`).toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '', true],
+        ['Heure', v.time],
+        ['Ville', v.city, true],
+        ['Lieu', v.venueName, true],
+        ['Adresse', v.venueAddress],
+        ['Programme', v.programText],
+      ],
+    },
+    {
+      title: 'Offre',
+      step: 2,
+      rows: [
+        ['Offre', p.name],
+        ...(p.perGuestLinks ? ([['Invitations', `jusqu’à ${capacity}`]] as Row[]) : []),
+        ['Total', formatAr(total)],
+      ],
+    },
+    { title: 'Personnalisation', step: 3, rows: perso.length ? perso : [['Facultatif', 'Rien pour l’instant, nous compléterons ensemble']] },
+    {
+      title: 'Vos coordonnées',
+      step: 4,
+      rows: [
+        ['Nom', v.clientName, true],
+        ['WhatsApp', v.clientPhone, true],
+        ['E-mail', v.clientEmail, true],
+        ...(v.notes ? ([['Remarques', v.notes]] as Row[]) : []),
+      ],
+    },
+  ];
   const doneCount = REQUIRED.filter((s) => done[s.id]).length;
 
   function onInput(e: React.FormEvent<HTMLFormElement>) {
@@ -387,6 +492,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
     }
     if (id === 'details') return `Parfait, ${[vals.host1, vals.host2].filter(Boolean).join(' & ')} ! Regardez votre invitation prendre forme.`;
     if (id === 'offre') return `Offre ${p.name} retenue, ${formatAr(total)} au total.`;
+    if (id === 'contact') return 'Dernière étape : relisez, puis envoyez.';
     if (id === 'perso') return Object.values(extras).some(Boolean) ? 'Votre invitation vous ressemble déjà.' : 'Pas de souci, nous compléterons le reste ensemble.';
     return '';
   }
@@ -405,7 +511,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
       }
     }
     setCheer({ id: Date.now(), text: cheerFor(active) });
-    goTo(Math.min(LAST, step + 1));
+    goTo(fromReview ? LAST : Math.min(LAST, step + 1));
   }
 
   /** Entrée dans un champ : passe à l'étape suivante au lieu d'envoyer la commande */
@@ -425,6 +531,11 @@ export default function OrderForm({ templates, demos, initial }: Props) {
     const first = Object.keys(er)[0];
     if (first) {
       showError(first);
+      return;
+    }
+    // On n'envoie jamais sans passer par la relecture
+    if (step !== LAST) {
+      goTo(LAST);
       return;
     }
     const f = new FormData(e.currentTarget);
@@ -512,6 +623,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
                 className={`${active === s.id ? 'is-active' : ''} ${done[s.id] && i < reached ? 'is-done' : ''}`}
                 onClick={(e) => {
                   e.preventDefault();
+                  setFromReview(false);
                   goTo(i);
                 }}
               >
@@ -528,6 +640,17 @@ export default function OrderForm({ templates, demos, initial }: Props) {
               </a>
             ))}
           </div>
+          {draftSavedAt && (
+            <p className={`s-draft ${draftSaving ? 'is-saving' : ''}`}>
+              <i aria-hidden="true">
+                <Check />
+              </i>
+              <span>{draftSaving ? 'Enregistrement…' : `Brouillon enregistré à ${draftSavedAt}`}</span>
+              <button type="button" onClick={clearDraft}>
+                Recommencer
+              </button>
+            </p>
+          )}
         </nav>
 
         {cheer?.text && (
@@ -540,13 +663,31 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           </p>
         )}
 
-        {draftSavedAt && (
-          <p className="s-draft">
-            Brouillon enregistré sur cet appareil à {draftSavedAt}.{' '}
-            <button type="button" onClick={clearDraft}>
-              Recommencer
-            </button>
-          </p>
+        {found && (
+          <div className="s-draft-found" role="status">
+            <div>
+              <strong>Nous avons retrouvé votre brouillon</strong>
+              <p>Vos textes et vos choix sont là. Les photos et la musique ne sont pas gardées : il faudra les ajouter de nouveau.</p>
+            </div>
+            <div className="s-draft-found-actions">
+              <button
+                type="button"
+                className="s-btn s-btn-gold s-btn-sm"
+                onClick={() => {
+                  if (found.step > step) {
+                    setReached(found.step);
+                    goTo(found.step);
+                  }
+                  setFound(null);
+                }}
+              >
+                {found.step > 0 ? `Reprendre : ${STEPS[found.step].label}` : 'Continuer'}
+              </button>
+              <button type="button" className="s-btn s-btn-outline s-btn-sm" onClick={clearDraft}>
+                Tout recommencer
+              </button>
+            </div>
+          </div>
         )}
 
         {error && (
@@ -586,9 +727,16 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           </div>
           <p className="s-subhead">Le modèle</p>
           <p className="s-hint">Pas encore décidé ? Choisissez « Conseillez-moi », nous vous aiderons.</p>
-          {/* Modèles présentés comme dans le catalogue (fond, téléphone, invitation qui défile), « Conseillez-moi » à la fin */}
-          <div className="s-tpl-picks">
-            {templates.filter((t) => !t.only || t.only.includes(eventType)).map((t) => (
+          {/* Modèles présentés comme dans le catalogue : ceux faits pour l'événement choisi d'abord,
+              les autres dans un bloc repliable, « Conseillez-moi » à la fin */}
+          {(() => {
+            const allowed = templates.filter((t) => !t.only || t.only.includes(eventType));
+            const advice = allowed.filter((t) => !t.catalogId && !t.poster);
+            const models = allowed.filter((t) => t.catalogId || t.poster);
+            const fit = models.filter((t) => t.types?.includes(eventType));
+            const first = fit.length ? fit : models;
+            const others = fit.length ? models.filter((t) => !fit.includes(t)) : [];
+            const pick = (t: (typeof templates)[number]) => (
               <label key={t.id} className={`s-tpl-pick ${template === t.id ? 'is-selected' : ''} ${t.poster ? '' : 'is-advice'}`}>
                 <input type="radio" name="template" checked={template === t.id} onChange={() => setTemplate(t.id)} />
                 <span className={`s-tpl-pick-img ${t.catalogId ? 'is-showcase' : ''}`}>
@@ -601,12 +749,50 @@ export default function OrderForm({ templates, demos, initial }: Props) {
                       <path d="M12 3l2.4 5.2 5.6.6-4.2 3.8 1.2 5.5L12 15.3 7 18.1l1.2-5.5L4 8.8l5.6-.6z" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
                     </svg>
                   )}
+                  {t.demo && (
+                    <button
+                      type="button"
+                      className="s-tpl-demo"
+                      onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        setDemoOpen({ id: t.id, name: t.name, src: t.demo! });
+                      }}
+                    >
+                      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                      </svg>
+                      Voir la démo
+                    </button>
+                  )}
                 </span>
                 <strong>{t.name}</strong>
                 <small>{t.style ?? t.description}</small>
               </label>
-            ))}
-          </div>
+            );
+            return (
+              <>
+                {fit.length > 0 && (
+                  <p className="s-tpl-group">
+                    Pour {EVENT_TYPE_LABELS[eventType as keyof typeof EVENT_TYPE_LABELS]?.toLowerCase() ?? 'votre événement'} <span>{fit.length}</span>
+                  </p>
+                )}
+                <div className="s-tpl-picks">
+                  {first.map(pick)}
+                  {advice.map(pick)}
+                </div>
+                {others.length > 0 && (
+                  <details className="s-tpl-more" open={others.some((t) => t.id === template) || undefined}>
+                    <summary>
+                      Voir aussi les autres modèles <span>{others.length}</span>
+                    </summary>
+                    <p className="s-hint">Pensés pour d’autres événements, ils s’adaptent aussi au vôtre.</p>
+                    <div className="s-tpl-picks">{others.map(pick)}</div>
+                  </details>
+                )}
+              </>
+            );
+          })()}
         </section>
 
         {/* 2. Informations */}
@@ -963,6 +1149,39 @@ export default function OrderForm({ templates, demos, initial }: Props) {
             {/* Champ piège anti-robots, invisible pour les humains */}
             <input name="website" tabIndex={-1} autoComplete="off" style={{ position: 'absolute', left: '-9999px' }} aria-hidden="true" />
           </div>
+        </section>
+
+        {/* 6. Relecture : tout ce qui sera envoyé, avec « Modifier » à côté de chaque bloc */}
+        <section className="s-form-block" id="etape-relecture" hidden={step !== LAST}>
+          <h2>
+            <span className="s-step-num">{LAST + 1}</span> Relisez avant d’envoyer
+          </h2>
+          <p>Vérifiez surtout les prénoms, la date et votre numéro WhatsApp.</p>
+          <div className="s-review">
+            {review.map((bloc) => (
+              <div key={bloc.title} className="s-review-block">
+                <h3>{bloc.title}</h3>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setFromReview(true);
+                    goTo(bloc.step);
+                  }}
+                  aria-label={`Modifier : ${bloc.title}`}
+                >
+                  Modifier
+                </button>
+                <dl>
+                  {bloc.rows.map(([label, value, required]) => (
+                    <div key={label} className={value ? '' : required ? 'is-missing' : 'is-empty'}>
+                      <dt>{label}</dt>
+                      <dd>{value || (required ? 'À remplir' : 'Non précisé')}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
           {/* Petit écran : ce qui rassure, juste avant d'envoyer (sur grand écran, c'est dans le récapitulatif) */}
           <ul className="s-trust">
             {TRUST.map((t) => (
@@ -985,7 +1204,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           )}
           {step < LAST ? (
             <button type="button" className="s-btn s-btn-gold" onClick={next}>
-              {active === 'perso' && !Object.values(extras).some(Boolean) ? 'Passer cette étape' : `Continuer : ${STEPS[step + 1].label}`}
+              {fromReview ? 'Revenir à la relecture' : active === 'perso' && !Object.values(extras).some(Boolean) ? 'Passer cette étape' : `Continuer : ${STEPS[step + 1].label}`}
             </button>
           ) : (
             <button type="submit" className="s-btn s-btn-gold" disabled={sending}>
@@ -1003,12 +1222,20 @@ export default function OrderForm({ templates, demos, initial }: Props) {
             ref={previewRef}
             onClick={(e) => e.target === e.currentTarget && setPreviewOpen(false)}
           >
-            <PhonePreview key={liveSrc} src={liveSrc} title="Aperçu de votre invitation" width={150} live />
+            <div className={`s-live-phone ${previewLoading ? 'is-loading' : ''}`}>
+              <PhonePreview key={liveSrc} src={liveSrc} title="Aperçu de votre invitation" width={190} live />
+              <span className="s-live-veil" aria-hidden="true">
+                <i />
+                Chargement du modèle…
+              </span>
+            </div>
             <div className="s-live-info">
               <p className="s-summary-kicker">
                 <i className="s-live-dot" aria-hidden="true" /> Aperçu en direct
               </p>
-              <p className="s-summary-model">{templates.find((t) => t.id === template)?.name}</p>
+              <p key={template} className="s-summary-model s-model-pop">
+                {templates.find((t) => t.id === template)?.name}
+              </p>
               <p className="s-summary-event">Ce que vous écrivez apparaît sur l’invitation.</p>
               <a href={demo} target="_blank" rel="noreferrer">
                 Voir la démo complète ↗
@@ -1076,15 +1303,17 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           </strong>
         </div>
         <div className="s-summary-progress">
-          {doneCount === REQUIRED.length ? 'Tout est prêt, vous pouvez envoyer' : `${doneCount} / ${REQUIRED.length} étapes obligatoires`}
+          {doneCount === REQUIRED.length ? 'Tout est rempli : relisez, puis envoyez' : `${doneCount} / ${REQUIRED.length} étapes obligatoires`}
         </div>
         <button type="submit" className="s-btn s-btn-gold" disabled={sending} aria-busy={sending}>
           {sending ? (
             <>
               <Spinner /> Envoi en cours…
             </>
-          ) : (
+          ) : step === LAST ? (
             'Envoyer ma commande'
+          ) : (
+            'Relire et envoyer'
           )}
         </button>
         <ul className="s-reassure">
@@ -1096,6 +1325,33 @@ export default function OrderForm({ templates, demos, initial }: Props) {
           ))}
         </ul>
       </aside>
+
+      {/* La démo d'un modèle, dans un téléphone, par-dessus le formulaire */}
+      {demoOpen && (
+        <div className="s-demo-modal" role="dialog" aria-modal="true" aria-label={`Démo du modèle ${demoOpen.name}`} onClick={(e) => e.target === e.currentTarget && setDemoOpen(null)}>
+          <div className="s-demo-box">
+            <PhonePreview src={demoOpen.src} title={`Démo ${demoOpen.name}`} width={300} live />
+            <div className="s-demo-side">
+              <p className="s-summary-kicker">Démo</p>
+              <p className="s-demo-name">{demoOpen.name}</p>
+              <p className="s-hint">Touchez l’enveloppe et faites défiler, comme vos invités.</p>
+              <button
+                type="button"
+                className="s-btn s-btn-gold"
+                onClick={() => {
+                  setTemplate(demoOpen.id);
+                  setDemoOpen(null);
+                }}
+              >
+                {template === demoOpen.id ? 'Garder ce modèle' : 'Choisir ce modèle'}
+              </button>
+              <button type="button" className="s-btn s-btn-outline" onClick={() => setDemoOpen(null)}>
+                Fermer
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Petit écran : aperçu, total et étape suivante toujours à portée de pouce */}
       <div className="s-mobilebar">
@@ -1118,7 +1374,7 @@ export default function OrderForm({ templates, demos, initial }: Props) {
         </div>
         {step < LAST ? (
           <button type="button" className="s-btn s-btn-gold" onClick={next}>
-            Suivant
+            {fromReview ? 'Relecture' : 'Suivant'}
           </button>
         ) : (
           <button type="submit" className="s-btn s-btn-gold" disabled={sending}>

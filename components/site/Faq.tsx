@@ -20,7 +20,9 @@ const ITEMS = [
   },
   {
     q: 'En combien de temps mon invitation est-elle prête ?',
-    a: `Environ ${SITE.deliveryDays} jours ouvrés après réception de toutes vos informations. Vous validez l’aperçu avant l’envoi aux invités.`,
+    a: SITE.deliveryDays
+      ? `Environ ${SITE.deliveryDays} jours ouvrés après réception de toutes vos informations. Vous validez l’aperçu avant l’envoi aux invités.`
+      : 'Nous convenons du délai avec vous sur WhatsApp, selon la date de votre événement et les informations reçues. Vous validez l’aperçu avant l’envoi aux invités.',
   },
   {
     q: 'Puis-je modifier mon invitation après l’envoi ?',

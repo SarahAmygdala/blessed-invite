@@ -5,6 +5,8 @@ import { formatAr, getPlan } from '@/lib/plans';
 import { paymentInfo } from '@/lib/payments';
 import Watermark from '@/components/invite/Watermark';
 import { getTemplate } from '@/lib/templates';
+import TemplateFonts from '@/components/invite/TemplateFonts';
+import FitNames from '@/components/invite/FitNames';
 import { eventTitle, formatLongDate } from '@/lib/format';
 import { accessFor } from '@/lib/accounts';
 import ComingSoon from '@/components/invite/ComingSoon';
@@ -79,7 +81,9 @@ export default async function InvitationPage({ params, searchParams }: Props) {
       {/* Sans lien personnel, la démo et l'aperçu du brouillon montrent un formulaire RSVP d'exemple */}
       {/* Sélecteur FR · MG · EN pour les invités */}
       <InviteLangProvider main={langs.main} offered={langs.offered} offset={draft}>
+        <TemplateFonts template={event.template} />
         <Template event={event} plan={plan} guest={guest} preview={!guest && (!!event.isDemo || draft)} />
+        <FitNames hosts={event.content.hosts} />
       </InviteLangProvider>
     </>
   );

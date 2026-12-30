@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { Busy } from '@/components/ui/feedback';
 import { startNavigationProgress } from '@/components/ui/navigation';
-import './auth.css';
+import AuthShell from './AuthShell';
 
 interface Props {
   /** setup : créer son mot de passe (première ouverture) · login : se connecter */
@@ -44,6 +44,9 @@ export default function AuthCard({ mode: initialMode, token, email: initialEmail
   async function submit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (!email.trim()) return setError({ text: 'Indiquez votre adresse e-mail.', field: 'email' });
+    if (!password) return setError({ text: 'Indiquez votre mot de passe.', field: 'password' });
+    if (mode === 'setup' && checks.some((c) => !c.ok)) return setError({ text: 'Il faut 8 caractères minimum, avec une lettre et un chiffre.', field: 'password' });
     if (mode === 'setup' && password !== confirm) return setError({ text: 'Les deux mots de passe ne sont pas identiques.', field: 'confirm' });
     setBusy(true);
     const res = await fetch(mode === 'setup' ? '/api/compte/creer' : '/api/compte/connexion', {
@@ -69,15 +72,24 @@ export default function AuthCard({ mode: initialMode, token, email: initialEmail
   }
 
   return (
-    <div className="au-page">
-      <form className="au-card" onSubmit={submit} noValidate>
-        <p className="au-brand">Blessed Invite</p>
-        <h1>{mode === 'setup' ? 'Bienvenue dans votre espace' : 'Connexion à votre espace'}</h1>
+    <AuthShell
+      busy={busy}
+      foot={
+        mode === 'login' &&
+        !token && (
+          <>
+            Pas encore d’invitation ? <Link href="/commander">Créer la mienne</Link>
+          </>
+        )
+      }
+    >
+      <form className="au-form" onSubmit={submit} noValidate>
+        <h1>{mode === 'setup' ? 'Bienvenue dans votre espace' : 'Ravis de vous revoir'}</h1>
         {eventLabel && <p className="au-event">{eventLabel}</p>}
         <p className="au-lead">
           {mode === 'setup'
-            ? 'Pour protéger votre liste d’invités, créez votre mot de passe. Vous vous connecterez ensuite avec votre e-mail : tous vos événements y seront réunis.'
-            : 'Connectez-vous avec votre e-mail et votre mot de passe pour retrouver tous vos événements.'}
+            ? 'Pour protéger votre liste d’invités, créez votre mot de passe. Vous vous connecterez ensuite avec votre e-mail : tous vos événements y seront réunis.'
+            : 'Connectez-vous pour retrouver tous vos événements.'}
         </p>
 
         <label className="au-field">
@@ -89,8 +101,8 @@ export default function AuthCard({ mode: initialMode, token, email: initialEmail
             readOnly={emailLocked}
             className={`${emailLocked ? 'is-locked' : ''} ${error?.field === 'email' ? 'is-invalid' : ''}`}
             autoComplete="email"
+            aria-invalid={error?.field === 'email'}
             required
-            autoFocus={!email}
           />
           {emailLocked && <small>L’adresse donnée lors de votre commande.</small>}
         </label>
@@ -112,8 +124,8 @@ export default function AuthCard({ mode: initialMode, token, email: initialEmail
               onChange={(e) => setPassword(e.target.value)}
               autoComplete={mode === 'setup' ? 'new-password' : 'current-password'}
               className={error?.field === 'password' ? 'is-invalid' : ''}
+              aria-invalid={error?.field === 'password'}
               required
-              autoFocus={!!email}
             />
             <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}>
               {show ? 'Masquer' : 'Afficher'}
@@ -139,6 +151,7 @@ export default function AuthCard({ mode: initialMode, token, email: initialEmail
               onChange={(e) => setConfirm(e.target.value)}
               autoComplete="new-password"
               className={error?.field === 'confirm' ? 'is-invalid' : ''}
+              aria-invalid={error?.field === 'confirm'}
               required
             />
           </label>
@@ -150,7 +163,7 @@ export default function AuthCard({ mode: initialMode, token, email: initialEmail
           </p>
         )}
 
-        <button type="submit" className="au-submit" disabled={busy || !email || !password || (mode === 'setup' && checks.some((c) => !c.ok))} aria-busy={busy}>
+        <button type="submit" className="au-submit" disabled={busy} aria-busy={busy}>
           <Busy busy={busy} busyText={mode === 'setup' ? 'Création…' : 'Connexion…'}>
             {mode === 'setup' ? 'Créer mon mot de passe' : 'Se connecter'}
           </Busy>
@@ -166,6 +179,6 @@ export default function AuthCard({ mode: initialMode, token, email: initialEmail
           )}
         </div>
       </form>
-    </div>
+    </AuthShell>
   );
 }

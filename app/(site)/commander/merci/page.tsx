@@ -39,13 +39,13 @@ export default async function ThanksPage({ searchParams }: { searchParams: Promi
   const templateName = TEMPLATE_META[order.template]?.name ?? 'À choisir ensemble';
   const eventDate = order.date ? new Date(`${order.date}T12:00:00`) : null;
   const daysLeft = eventDate ? Math.ceil((eventDate.getTime() - Date.now()) / 86400000) : null;
-  const previewBy = addBusinessDays(new Date(order.createdAt), SITE.deliveryDays);
+  const previewBy = SITE.deliveryDays ? addBusinessDays(new Date(order.createdAt), SITE.deliveryDays) : null;
   const shortDate = (d: Date) => d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' });
 
   const steps = [
     { title: 'Commande reçue', text: `Le ${shortDate(new Date(order.createdAt))}`, state: 'done' },
     { title: 'Écrivez-nous sur WhatsApp', text: 'Envoyez votre référence, vos photos et votre musique.', state: 'now' },
-    { title: 'Votre aperçu', text: previewBy > new Date() ? `Vers le ${shortDate(previewBy)}, sur WhatsApp.` : 'Très bientôt, sur WhatsApp.', state: '' },
+    { title: 'Votre aperçu', text: previewBy && previewBy > new Date() ? `Vers le ${shortDate(previewBy)}, sur WhatsApp.` : previewBy ? 'Très bientôt, sur WhatsApp.' : 'Sur WhatsApp, au délai convenu ensemble.', state: '' },
     { title: 'Validation et paiement', text: 'Vous validez l’invitation, puis vous payez.', state: '' },
     { title: 'Envoi à vos invités', text: 'Depuis votre espace personnel, en un toucher.', state: '' },
   ];

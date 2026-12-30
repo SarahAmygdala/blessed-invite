@@ -1902,3 +1902,9 @@
     display: none;
   }
 }
+
+/* Deux prénoms : le retour à la ligne se fait entre eux, jamais au milieu */
+.tpl-velours .vl-hero-name > span,
+.tpl-velours .vl-closing-name > span {
+  display: inline-block;
+}

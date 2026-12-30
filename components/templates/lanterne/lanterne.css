@@ -2213,3 +2213,9 @@
     display: none;
   }
 }
+
+/* Deux prénoms : le retour à la ligne se fait entre eux, jamais au milieu */
+.tpl-lanterne .ln-hero-name > span,
+.tpl-lanterne .ln-closing-name > span {
+  display: inline-block;
+}

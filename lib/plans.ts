@@ -61,7 +61,7 @@ export const PLANS: Record<PlanId, Plan> = {
     tables: true,
     includedGuests: 200,
     features: [
-      'Tout l’offre RSVP',
+      'Toute l’offre RSVP',
       'Billet QR code par invité',
       'Contrôle des entrées le jour J',
       'Gestion des tables offerte',

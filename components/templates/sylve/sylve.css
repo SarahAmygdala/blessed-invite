@@ -1616,3 +1616,12 @@
 .sy-contact:hover svg {
   transform: rotate(-10deg) scale(1.12);
 }
+
+/* Deux prénoms : le retour à la ligne se fait entre eux, jamais au milieu */
+.tpl-sylve .sy-names-list span[aria-hidden='true'] {
+  white-space: nowrap;
+}
+/* Prénom long, réduit pour tenir (FitNames) : l'esperluette se réduit aussi et reste dans l'écran */
+.tpl-sylve .sy-names:has([data-fit]) .sy-amp {
+  font-size: 4.2rem;
+}

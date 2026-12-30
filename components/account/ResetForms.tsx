@@ -4,7 +4,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Busy } from '@/components/ui/feedback';
 import { startNavigationProgress } from '@/components/ui/navigation';
-import './auth.css';
+import AuthShell from './AuthShell';
 
 /** Étape 1 : demander le lien par e-mail */
 export function ForgotForm() {
@@ -25,9 +25,8 @@ export function ForgotForm() {
   }
 
   return (
-    <div className="au-page">
-      <form className="au-card" onSubmit={submit}>
-        <p className="au-brand">Blessed Invite</p>
+    <AuthShell busy={busy}>
+      <form className="au-form" onSubmit={submit}>
         <h1>Mot de passe oublié</h1>
         {sent ? (
           <p className="au-ok">
@@ -35,17 +34,17 @@ export function ForgotForm() {
           </p>
         ) : (
           <>
-            <p className="au-lead">Indiquez l’adresse e-mail de votre compte : nous vous envoyons un lien pour choisir un nouveau mot de passe.</p>
+            <p className="au-lead">Indiquez l’adresse e-mail de votre compte : nous vous envoyons un lien pour choisir un nouveau mot de passe.</p>
             <label className="au-field">
               <span>Adresse e-mail</span>
-              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required autoFocus />
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" required />
             </label>
             {error && (
               <p className="au-error" role="alert">
                 {error}
               </p>
             )}
-            <button type="submit" className="au-submit" disabled={busy || !email} aria-busy={busy}>
+            <button type="submit" className="au-submit" disabled={busy} aria-busy={busy}>
               <Busy busy={busy} busyText="Envoi…">
                 Recevoir le lien
               </Busy>
@@ -56,7 +55,7 @@ export function ForgotForm() {
           <Link href="/connexion">Retour à la connexion</Link>
         </div>
       </form>
-    </div>
+    </AuthShell>
   );
 }
 
@@ -72,6 +71,7 @@ export function ResetForm({ token }: { token: string }) {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!ok) return setError('Il faut 8 caractères minimum, avec une lettre et un chiffre.');
     if (password !== confirm) return setError('Les deux mots de passe ne sont pas identiques.');
     setBusy(true);
     setError('');
@@ -87,15 +87,14 @@ export function ResetForm({ token }: { token: string }) {
   }
 
   return (
-    <div className="au-page">
-      <form className="au-card" onSubmit={submit}>
-        <p className="au-brand">Blessed Invite</p>
+    <AuthShell busy={busy}>
+      <form className="au-form" onSubmit={submit}>
         <h1>Nouveau mot de passe</h1>
         <label className="au-field">
           <span>Nouveau mot de passe</span>
           <div className="au-pass">
-            <input type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required autoFocus />
-            <button type="button" onClick={() => setShow((s) => !s)}>
+            <input type={show ? 'text' : 'password'} value={password} onChange={(e) => setPassword(e.target.value)} autoComplete="new-password" required />
+            <button type="button" onClick={() => setShow((s) => !s)} aria-label={show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}>
               {show ? 'Masquer' : 'Afficher'}
             </button>
           </div>
@@ -110,7 +109,7 @@ export function ResetForm({ token }: { token: string }) {
             {error}
           </p>
         )}
-        <button type="submit" className="au-submit" disabled={busy || !ok || !confirm} aria-busy={busy}>
+        <button type="submit" className="au-submit" disabled={busy} aria-busy={busy}>
           <Busy busy={busy} busyText="Enregistrement…">
             Enregistrer et me connecter
           </Busy>
@@ -119,6 +118,6 @@ export function ResetForm({ token }: { token: string }) {
           <Link href="/compte/oubli">Demander un nouveau lien</Link>
         </div>
       </form>
-    </div>
+    </AuthShell>
   );
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import PricingCards from '@/components/site/PricingCards';
 import Faq from '@/components/site/Faq';
+import GoldWave from '@/components/site/GoldWave';
 import PriceCalculator from './PriceCalculator';
 import { PLANS, EXTRA_PACKS, formatAr } from '@/lib/plans';
 
@@ -33,7 +34,8 @@ function Cell({ v }: { v: boolean | string }) {
 export default function OffersPage() {
   const plans = Object.values(PLANS);
   return (
-    <main>
+    <main className="s-nuit">
+      <div className="s-paper">
       <section className="s-wrap s-cat-head">
         <h1>
           Offres & <span className="s-gold-text">tarifs</span>
@@ -42,9 +44,13 @@ export default function OffersPage() {
       </section>
       <section className="s-section s-offers-cards">
         <div className="s-wrap">
-          <PricingCards />
+          <PricingCards night />
         </div>
       </section>
+        <GoldWave light />
+      </div>
+
+      <div className="s-day">
 
       <section className="s-section">
         <div className="s-wrap">
@@ -101,6 +107,7 @@ export default function OffersPage() {
           <Faq />
         </div>
       </section>
+      </div>
     </main>
   );
 }
