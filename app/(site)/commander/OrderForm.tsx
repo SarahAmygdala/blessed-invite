@@ -12,6 +12,7 @@ import PhonePreview from '@/components/site/PhonePreview';
 import { EVENT_ILLUSTRATIONS } from '@/components/site/Illustrations';
 import { Showcase } from '@/components/site/CatalogGrid';
 import type { FamilyMember } from '@/lib/types';
+import { uploadDirect, type UploadKind, type UploadRef } from '@/lib/upload-client';
 import { startNavigationProgress } from '@/components/ui/navigation';
 import { Spinner, useFeedback } from '@/components/ui/feedback';
 
@@ -129,6 +130,8 @@ export default function OrderForm({ templates, demos, initial }: Props) {
   const [photos, setPhotos] = useState<File[]>([]);
   const [dressPhotos, setDressPhotos] = useState<File[]>([]);
   const [music, setMusic] = useState<File | null>(null);
+  // Fichiers déjà déposés en ligne : un nouvel essai après une erreur ne les renvoie pas
+  const uploaded = useRef(new Map<File, UploadRef>());
   const [musicError, setMusicError] = useState('');
   const musicSrc = useMemo(() => (music ? URL.createObjectURL(music) : ''), [music]);
   useEffect(() => () => void (musicSrc && URL.revokeObjectURL(musicSrc)), [musicSrc]);
@@ -544,12 +547,30 @@ export default function OrderForm({ templates, demos, initial }: Props) {
     setError('');
     try {
       const payload = new FormData();
-      photos.forEach((file) => payload.append('photos', file));
-      dressPhotos.forEach((file) => payload.append('dressPhotos', file));
-      if (music) payload.append('music', music);
+      // En ligne, chaque fichier part directement vers le stockage ; en local, il accompagne la commande
+      const send = async (field: string, file: File, kind: UploadKind) => {
+        const ref = uploaded.current.get(file) ?? (await uploadDirect('/api/orders/fichiers', file, kind));
+        if (ref) uploaded.current.set(file, ref);
+        else payload.append(field, file);
+        return ref;
+      };
+      const sendAll = async (field: string, files: File[]) => {
+        const refs: UploadRef[] = [];
+        for (const file of files) {
+          const ref = await send(field, file, 'image');
+          if (ref) refs.push(ref);
+        }
+        return refs;
+      };
+      const files = {
+        photos: await sendAll('photos', photos),
+        dressPhotos: await sendAll('dressPhotos', dressPhotos),
+        music: music ? await send('music', music, 'audio') : null,
+      };
       payload.append(
         'data',
         JSON.stringify({
+          files,
           plan,
           template,
           eventType,
@@ -591,6 +612,8 @@ export default function OrderForm({ templates, demos, initial }: Props) {
       startNavigationProgress();
       router.push(`/commander/merci?ref=${encodeURIComponent(data.ref)}&k=${encodeURIComponent(data.k ?? '')}`);
     } catch (err) {
+      // Un fichier refusé ou expiré doit pouvoir être renvoyé
+      if (err instanceof Error && /fichier|image|musique/i.test(err.message)) uploaded.current.clear();
       setError(err instanceof Error ? err.message : 'Une erreur est survenue.');
       setSending(false);
       document.getElementById('erreur-envoi')?.scrollIntoView({ behavior: 'smooth', block: 'center' });

@@ -38,8 +38,10 @@ begin;
 ${schema}
 
 -- ─── Dossier public des photos et musiques envoyées par les clients ───
-insert into storage.buckets (id, name, public) values ('uploads', 'uploads', true)
-on conflict (id) do update set public = true;
+-- 15 Mo au plus par fichier, images et musiques seulement
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('uploads', 'uploads', true, 15728640, array['image/jpeg', 'image/png', 'image/webp', 'audio/mpeg', 'audio/mp4'])
+on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 -- ─── Démos du catalogue ───
 ${demos.join('\n\n')}

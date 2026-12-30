@@ -4,6 +4,7 @@ import { useRouter } from 'next/navigation';
 import PhonePreview from '@/components/site/PhonePreview';
 import { Busy, useFeedback } from '@/components/ui/feedback';
 import type { InvitationForm, TranslationForm } from '@/lib/invitation-form';
+import { uploadFile } from '@/lib/upload-client';
 import FocusPicker from './FocusPicker';
 import LanguageFields, { LANG_NAME, translationProgress } from './LanguageFields';
 import FocusImg from '@/components/invite/FocusImg';
@@ -296,12 +297,11 @@ function PhotoGrid({
     onBusy(list.length);
     const added: string[] = [];
     for (const file of list) {
-      const body = new FormData();
-      body.append('file', file);
-      const res = await fetch(uploadUrl, { method: 'POST', body }).catch(() => null);
-      const data = res ? await res.json().catch(() => ({ error: 'Téléversement impossible.' })) : { error: 'Pas de connexion : photo non envoyée.' };
-      if (res?.ok) added.push(data.url);
-      else onError(data.error);
+      try {
+        added.push(await uploadFile(uploadUrl, file, 'image'));
+      } catch (e) {
+        onError(e instanceof Error ? e.message : 'Téléversement impossible.');
+      }
       setBusy((n) => n - 1);
       onBusy(-1);
     }
@@ -403,15 +403,16 @@ function MusicField({
     if (file.size > 15 * 1024 * 1024) return onError('Fichier trop lourd (15 Mo maximum).');
     setBusy(true);
     onBusy(1);
-    const body = new FormData();
-    body.append('kind', 'audio');
-    body.append('file', file);
-    const res = await fetch(uploadUrl, { method: 'POST', body }).catch(() => null);
-    const data = res ? await res.json().catch(() => ({ error: 'Envoi impossible (fichier trop lourd ?).' })) : { error: 'Pas de connexion : musique non envoyée.' };
+    let sent = '';
+    try {
+      sent = await uploadFile(uploadUrl, file, 'audio');
+    } catch (e) {
+      onError(e instanceof Error ? e.message : 'Envoi impossible.');
+    }
     setBusy(false);
     onBusy(-1);
-    if (!res?.ok) return onError(data.error);
-    onChange(data.url, file.name.replace(/\.(mp3|m4a)$/i, '').replace(/[_-]+/g, ' ').trim());
+    if (!sent) return;
+    onChange(sent, file.name.replace(/\.(mp3|m4a)$/i, '').replace(/[_-]+/g, ' ').trim());
     toast('Musique ajoutée : enregistrement…');
   }
   const { toast } = useFeedback();

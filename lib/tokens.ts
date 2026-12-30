@@ -50,6 +50,18 @@ export function checkOrderViewKey(ref: string, key: string): boolean {
   return key.length === expected.length && crypto.timingSafeEqual(Buffer.from(key), Buffer.from(expected));
 }
 
+/** Autorisation d'envoi d'un fichier : seul un chemin donné par le site, pour cet usage et depuis moins de 3 h, est accepté. */
+export function uploadTicket(folder: string, file: string, exp = Date.now() + 3 * 3600_000): string {
+  return `${exp}.${sign(`fichier:${folder}:${file}:${exp}`)}`;
+}
+
+export function checkUploadTicket(folder: string, file: string, ticket: string): boolean {
+  const exp = Number(ticket.split('.')[0]);
+  if (!Number.isSafeInteger(exp) || exp < Date.now()) return false;
+  const expected = uploadTicket(folder, file, exp);
+  return ticket.length === expected.length && crypto.timingSafeEqual(Buffer.from(ticket), Buffer.from(expected));
+}
+
 export function readTicketPayload(payload: string): string | null {
   const parts = payload.trim().split('.');
   if (parts.length !== 3 || parts[0] !== 'BI1') return null;

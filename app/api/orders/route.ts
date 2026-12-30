@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { store } from '@/lib/store';
 import { buildOrder, MAX_DRESS_PHOTOS, MAX_PHOTOS } from '@/lib/orders';
-import { checkAudio, checkImage, MAX_AUDIO_BYTES, MAX_UPLOAD_BYTES, saveAudio, saveImage } from '@/lib/storage';
+import { checkAudio, checkImage, confirmUpload, MAX_AUDIO_BYTES, MAX_UPLOAD_BYTES, saveAudio, saveImage } from '@/lib/storage';
 import { clientIp, tooMany } from '@/lib/rate-limit';
 import { orderViewKey } from '@/lib/tokens';
 
@@ -12,6 +12,7 @@ const MAX_ORDER_BYTES = (MAX_PHOTOS + MAX_DRESS_PHOTOS) * MAX_UPLOAD_BYTES + MAX
  * Commande publique depuis /commander.
  * Envoi en multipart : champ "data" (JSON du formulaire) + fichiers "photos" (5 max), "dressPhotos" (2 max)
  * et "music" (1 MP3/M4A facultatif).
+ * En ligne, les fichiers sont déjà dans le stockage : "data.files" donne leurs références (voir ./fichiers).
  */
 export async function POST(req: Request) {
   // Contre les envois en rafale (robots) : 5 commandes par heure et par adresse, 60 par heure au total
@@ -52,12 +53,22 @@ export async function POST(req: Request) {
     if (err) return NextResponse.json({ error: `${musicFile.name} : ${err}` }, { status: 400 });
   }
 
+  const sent = (body.files && typeof body.files === 'object' ? body.files : {}) as Record<string, unknown>;
+  const refs = (v: unknown, max: number) => (Array.isArray(v) ? v.slice(0, max) : []);
+
   // Les fichiers ne sont enregistrés qu'une fois le formulaire validé.
   // (le contenu réel de chaque fichier est vérifié à l'enregistrement : un faux fichier est refusé)
   try {
-    order.photos = await Promise.all(photos.map((f) => saveImage(f, 'photo')));
-    order.dressCodePhotos = await Promise.all(dressPhotos.map((f) => saveImage(f, 'tenue')));
+    order.photos = await Promise.all([
+      ...photos.map((f) => saveImage(f, 'photo')),
+      ...refs(sent.photos, MAX_PHOTOS - photos.length).map((r) => confirmUpload(r, 'commande', 'image')),
+    ]);
+    order.dressCodePhotos = await Promise.all([
+      ...dressPhotos.map((f) => saveImage(f, 'tenue')),
+      ...refs(sent.dressPhotos, MAX_DRESS_PHOTOS - dressPhotos.length).map((r) => confirmUpload(r, 'commande', 'image')),
+    ]);
     if (musicFile) order.musicUrl = await saveAudio(musicFile, 'musique');
+    else if (sent.music) order.musicUrl = await confirmUpload(sent.music, 'commande', 'audio');
   } catch (e) {
     return NextResponse.json({ error: e instanceof Error ? e.message : 'Fichier refusé.' }, { status: 400 });
   }

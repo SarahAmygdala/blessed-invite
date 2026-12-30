@@ -133,8 +133,10 @@ alter table guests add column if not exists rsvp_changes jsonb;
 alter table guests add column if not exists change_seen boolean;
 
 -- ─── Dossier public des photos et musiques envoyées par les clients ───
-insert into storage.buckets (id, name, public) values ('uploads', 'uploads', true)
-on conflict (id) do update set public = true;
+-- 15 Mo au plus par fichier, images et musiques seulement
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('uploads', 'uploads', true, 15728640, array['image/jpeg', 'image/png', 'image/webp', 'audio/mpeg', 'audio/mp4'])
+on conflict (id) do update set public = true, file_size_limit = excluded.file_size_limit, allowed_mime_types = excluded.allowed_mime_types;
 
 -- ─── Démos du catalogue ───
 insert into events (id, slug, type, template, plan, extra_guests, status, client_name, client_token, tables, is_demo, content)
@@ -287,11 +289,11 @@ values ('gst-1', 'evt-demo-mariage', 'RAKOTO2027', 'Famille Rakoto', 4, 'pending
 on conflict (id) do nothing;
 
 insert into guests (id, event_id, token, name, max_seats, status, seats_confirmed, message, table_name, responded_at, checked_in_at)
-values ('gst-2', 'evt-demo-mariage', 'ANDRY2027', 'Andry & Fara', 2, 'yes', 2, 'Félicitations, on sera là !', 'Table 3 — Amis', '2026-12-30T13:24:30.734Z', null)
+values ('gst-2', 'evt-demo-mariage', 'ANDRY2027', 'Andry & Fara', 2, 'yes', 2, 'Félicitations, on sera là !', 'Table 3 — Amis', '2026-12-30T13:48:24.221Z', null)
 on conflict (id) do nothing;
 
 insert into guests (id, event_id, token, name, max_seats, status, seats_confirmed, message, table_name, responded_at, checked_in_at)
-values ('gst-3', 'evt-demo-mariage', 'HERY2027', 'Hery Randria', 1, 'no', 0, null, null, '2026-12-30T13:24:30.734Z', null)
+values ('gst-3', 'evt-demo-mariage', 'HERY2027', 'Hery Randria', 1, 'no', 0, null, null, '2026-12-30T13:48:24.221Z', null)
 on conflict (id) do nothing;
 
 insert into guests (id, event_id, token, name, max_seats, status, seats_confirmed, message, table_name, responded_at, checked_in_at)
