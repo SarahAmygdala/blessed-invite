@@ -394,7 +394,7 @@ export default function BohemePage({ event, plan, guest, preview = false }: Temp
             <Reveal>
               <h2 className="b-title">{t.dressCode}</h2>
             </Reveal>
-            <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+            <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
           </div>
         </section>
       )}

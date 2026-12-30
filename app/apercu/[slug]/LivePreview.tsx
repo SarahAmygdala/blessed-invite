@@ -92,7 +92,11 @@ function merge(base: EventRecord, d: LiveData): EventRecord {
       gifts: t(d.giftsText) ? { text: t(d.giftsText)! } : c.gifts,
       dressCode:
         t(d.dressCode) || d.dressColors?.length
-          ? { text: t(d.dressCode) ?? c.dressCode?.text ?? '', colors: d.dressColors?.length ? d.dressColors : c.dressCode?.colors ?? [], photos: c.dressCode?.photos }
+          ? { text: t(d.dressCode) ?? c.dressCode?.text ?? '', colors: d.dressColors?.length ? d.dressColors : c.dressCode?.colors ?? [],
+              // Le nuancier de la démo montre ses propres couleurs : il laisse la place à celles du client
+              photos: d.dressColors?.length ? c.dressCode?.photos?.filter((p) => !p.includes('nuancier')) : c.dressCode?.photos,
+              fabrics: c.dressCode?.fabrics,
+            }
           : c.dressCode,
       // Traductions de la démo : elles ne correspondent plus au texte saisi
       translations: undefined,

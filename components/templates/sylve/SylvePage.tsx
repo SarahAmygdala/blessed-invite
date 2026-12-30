@@ -4,6 +4,7 @@ import Envelope from '@/components/invite/Envelope';
 import Reveal from '@/components/invite/Reveal';
 import RsvpForm from '@/components/invite/RsvpForm';
 import FocusImg from '@/components/invite/FocusImg';
+import { isOutfit, Outfits, swatchStyle } from '@/components/invite/DressCode';
 import { eventTitle } from '@/lib/format';
 import { useInvite, useInviteText } from '@/components/invite/InviteLang';
 import { storyTitle } from '@/lib/i18n/invite';
@@ -387,19 +388,20 @@ export default function SylvePage({ event, plan, guest, preview = false }: Templ
             <Reveal>
               <h2 className="sy-caps">{t.dressCode}</h2>
               <p className="sy-text">{c.dressCode.text}</p>
+              <Outfits photos={(c.dressCode.photos ?? []).filter(isOutfit)} />
               {c.dressCode.colors.length > 0 && (
                 <>
                   <p className="sy-small sy-palette-label">{t.palette}</p>
                   <div className="sy-swatches">
                     {c.dressCode.colors.map((col, i) => (
-                      <span key={col + i} className="sy-swatch" style={{ background: col, '--k': i } as React.CSSProperties} title={col} />
+                      <span key={col + i} className="sy-swatch" style={{ ...swatchStyle(col, c.dressCode!.fabrics), '--k': i } as React.CSSProperties} title={col} />
                     ))}
                   </div>
                 </>
               )}
-              {c.dressCode.photos && c.dressCode.photos.length > 0 && (
+              {c.dressCode.photos?.some((p) => !isOutfit(p)) && (
                 <div className="sy-dress-photos">
-                  {c.dressCode.photos.map((src) => (
+                  {c.dressCode.photos.filter((p) => !isOutfit(p)).map((src) => (
                     <FocusImg key={src} src={src} focus={c.photoFocus?.[src]} alt="" className="sy-dress-photo" />
                   ))}
                 </div>

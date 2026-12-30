@@ -611,7 +611,7 @@ export default function LanternePage({ event, plan, guest, preview = false }: Te
                 <Words text={t.dressCode} />
               </h2>
               <Rule light />
-              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
             </Reveal>
           </div>
         </section>

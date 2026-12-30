@@ -1334,15 +1334,17 @@ html[data-invite-open] .tpl-boheme .b-names.b-in {
 .tpl-boheme .reveal.is-visible .b-program-dot {
   scale: 1;
 }
-/* Photos dévoilées en rideau */
+/* Photos dévoilées en rideau. Le rideau est sur le bouton, jamais sur la case .reveal :
+   une case entièrement masquée ne compte pas comme « à l'écran » et la photo n'apparaîtrait jamais. */
 .tpl-boheme .gallery-cell.reveal {
   opacity: 1;
   transform: none;
-  clip-path: inset(100% 0 0 0);
-  transition: clip-path 1.4s cubic-bezier(0.6, 0, 0.25, 1);
 }
-.tpl-boheme .gallery-cell.reveal.is-visible {
-  clip-path: inset(0);
+.tpl-boheme .gallery-cell.reveal .gallery-btn {
+  clip-path: inset(100% -30px 0 -30px);
+}
+.tpl-boheme .gallery-cell.reveal.is-visible .gallery-btn {
+  clip-path: inset(-30px);
 }
 /* Fleurs des bords : éclosion douce */
 .tpl-boheme .b-edge {
@@ -1405,7 +1407,7 @@ html[data-invite-open] .tpl-boheme .b-names.b-in {
   }
   .tpl-boheme .b-title,
   .tpl-boheme .b-ribbon,
-  .tpl-boheme .gallery-cell.reveal {
+  .tpl-boheme .gallery-cell.reveal .gallery-btn {
     clip-path: none !important;
   }
   .tpl-boheme .twinkles {
@@ -2706,7 +2708,8 @@ html[data-invite-open] .tpl-boheme .b-hero-date.b-in {
 /* ---------- Photos : légère inclinaison qui se redresse pendant le dévoilement ---------- */
 .tpl-boheme .gallery-cell.reveal .gallery-btn {
   transform: rotate(-3deg) scale(0.96);
-  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1), clip-path 1.4s cubic-bezier(0.6, 0, 0.25, 1);
+  transition-delay: inherit;
 }
 .tpl-boheme .gallery-cell.reveal:nth-child(even) .gallery-btn {
   transform: rotate(3deg) scale(0.96);

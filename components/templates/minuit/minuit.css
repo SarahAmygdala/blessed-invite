@@ -1564,9 +1564,9 @@
 .tpl-minuit .mn-queen {
   position: absolute;
   right: -10px;
-  top: 2.4rem;
+  top: 1.4rem;
   z-index: 1;
-  width: 78px;
+  width: 58px;
   pointer-events: none;
   filter: drop-shadow(0 22px 18px rgba(22, 36, 79, 0.35));
   animation: mn-bob 6s ease-in-out infinite;

@@ -239,7 +239,7 @@ export function applyInvitationForm(c: EventContent, raw: unknown, opts: { admin
       story: story.length ? story : undefined,
       gallery: gallery.length ? gallery : undefined,
       photoFocus: Object.keys(photoFocus).length ? photoFocus : undefined,
-      dressCode: dressText || colors.length || dressPhotos.length ? { text: dressText, colors, photos: dressPhotos.length ? dressPhotos : undefined } : undefined,
+      dressCode: dressText || colors.length || dressPhotos.length ? { text: dressText, colors, photos: dressPhotos.length ? dressPhotos : undefined, fabrics: c.dressCode?.fabrics } : undefined,
       gifts: giftsText ? { text: giftsText, details: str(b.giftsDetails, 200) || undefined } : undefined,
       rsvpDeadline: DATE.test(deadline) ? `${deadline}T23:59:00+03:00` : undefined,
       ...applyLanguages(c, b, opts.admin, {

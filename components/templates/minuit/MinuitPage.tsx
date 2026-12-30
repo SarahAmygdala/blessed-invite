@@ -822,7 +822,7 @@ export default function MinuitPage({ event, plan, guest, preview = false }: Temp
               <p className="mn-kicker">{t.dressWanted}</p>
               <h2 className="mn-title"><Words text={t.dressCode} /></h2>
               <Ornament />
-              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
             </Reveal>
           </div>
         </section>

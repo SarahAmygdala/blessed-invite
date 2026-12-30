@@ -561,7 +561,7 @@ export default function PrintempsPage({ event, plan, guest, preview = false }: T
               <div className="pr-card pr-card-soft">
                 <p className="pr-label">{t.dressWanted}</p>
                 <h2 className="pr-title">{t.dressCode}</h2>
-                <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+                <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
               </div>
             </Reveal>
           </div>

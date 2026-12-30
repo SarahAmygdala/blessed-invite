@@ -649,7 +649,7 @@ export default function IvoirePage({ event, plan, guest, preview = false }: Temp
                   </div>
                 )}
                 <p className="iv-dress-sub">{t.dressWanted}</p>
-                <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+                <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
                 <Flourish />
               </Reveal>
             )}

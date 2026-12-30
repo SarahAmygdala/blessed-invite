@@ -510,7 +510,7 @@ export default function PrestigePage({ event, plan, guest, preview = false }: Te
             <Reveal>
               <p className="pz-kicker">{t.dressWanted}</p>
               <h2 className="pz-title">{t.dressCode}</h2>
-              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
             </Reveal>
           </div>
         </section>

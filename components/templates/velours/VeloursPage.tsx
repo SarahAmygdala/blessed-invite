@@ -608,7 +608,7 @@ export default function VeloursPage({ event, plan, guest, preview = false }: Tem
                 <Words text={t.dressCode} />
               </h2>
               <Rule light />
-              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
             </Reveal>
           </div>
         </section>

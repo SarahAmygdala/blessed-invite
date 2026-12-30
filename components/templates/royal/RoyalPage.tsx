@@ -392,7 +392,7 @@ export default function RoyalPage({ event, plan, guest, preview = false, variant
               <div className="ry-card ry-frame">
                 <p className="ry-label">{t.dressWanted}</p>
                 <h2 className="ry-title ry-gold">{t.dressCode}</h2>
-                <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+                <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
               </div>
             </Reveal>
           </div>

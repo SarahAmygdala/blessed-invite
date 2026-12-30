@@ -482,7 +482,7 @@ export default function EclatPage({ event, plan, guest, preview = false }: Templ
               <p className="ec-kicker">{t.dressWanted}</p>
               <h2 className="ec-title">{t.dressCode}</h2>
               <span className="ec-rule" aria-hidden="true" />
-              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} focus={c.photoFocus} />
+              <DressCode text={c.dressCode.text} colors={c.dressCode.colors} photos={c.dressCode.photos} fabrics={c.dressCode.fabrics} focus={c.photoFocus} />
             </Reveal>
           </div>
         </section>

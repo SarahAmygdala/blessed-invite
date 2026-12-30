@@ -1,0 +1,87 @@
+/* Tenues d'inspiration (public/tenues), communes à tous les modèles.
+   --dc-niche : fond clair en arche derrière les personnages, pour les modèles sombres. */
+.dc-tenues {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0.8rem, 4vw, 2rem);
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.8rem auto 1.9rem;
+}
+.dc-tenue {
+  position: relative;
+  min-width: 0;
+}
+.dc-tenue img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 400px;
+  margin: 0 auto;
+}
+/* Ombre au sol */
+.dc-tenue:not(.is-nuancier)::before {
+  content: '';
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -9px;
+  height: 22px;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(30, 20, 14, 0.3), transparent);
+}
+.dc-tenue:not(.is-nuancier) img {
+  position: relative;
+}
+/* Groupes : plus larges que hauts */
+.dc-tenue.is-cortege img,
+.dc-tenue.is-robes img {
+  width: min(100%, 520px);
+}
+/* Nuancier : une carte étroite à côté du couple */
+.dc-tenue.is-nuancier {
+  flex: 0 0 auto;
+  width: clamp(112px, 34vw, 170px);
+}
+.dc-tenue.is-nuancier img {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 0 0 5px #fffdf8, 0 0 0 6px rgba(150, 110, 60, 0.35), 0 18px 30px -16px rgba(40, 20, 10, 0.55);
+}
+
+/* Modèles sombres : une niche claire en arche, sinon les costumes noirs disparaissent dans le fond */
+:is(.tpl-royal, .tpl-velours, .tpl-lanterne, .tpl-ivoire .is-olive) .dc-tenues {
+  padding: 2.6rem 1.3rem 1.5rem;
+  border-radius: 190px 190px 14px 14px;
+  background: radial-gradient(90% 70% at 50% 35%, #fffdf8, var(--dc-niche, #f1e6d3));
+  box-shadow: inset 0 0 0 5px var(--dc-niche, #f1e6d3), inset 0 0 0 6px rgba(178, 134, 62, 0.65), 0 26px 44px -26px rgba(0, 0, 0, 0.75);
+}
+.tpl-lanterne .dc-tenues {
+  --dc-niche: #ece2f7;
+}
+
+@media (min-width: 900px) {
+  .dc-tenue img {
+    max-height: 500px;
+  }
+  .dc-tenue.is-nuancier {
+    width: 230px;
+  }
+}
+
+/* Groupes dans une niche : arche moins ronde, pour laisser de l'air autour des têtes des extrémités */
+:is(.tpl-royal, .tpl-velours, .tpl-lanterne, .tpl-ivoire .is-olive) .dc-tenues:has(.is-cortege, .is-robes) {
+  padding-top: 3.4rem;
+  border-radius: 50% 50% 14px 14px / 34% 34% 14px 14px;
+}
+.dresscode .intro {
+  text-wrap: balance;
+}
+/* Nuancier dans une niche : un peu plus étroit, et décollé du bord */
+:is(.tpl-royal, .tpl-velours, .tpl-lanterne, .tpl-ivoire .is-olive) .dc-tenue.is-nuancier {
+  width: clamp(104px, 28vw, 180px);
+  margin-bottom: 6px;
+}

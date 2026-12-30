@@ -44,7 +44,13 @@ export interface EventContent {
   program: ProgramItem[];
   venue: { name: string; address: string; mapQuery?: string };
   /** Tenue : texte, palette (jusqu'à 6 couleurs) et jusqu'à 2 photos d'inspiration */
-  dressCode?: { text: string; colors: string[]; photos?: string[] };
+  dressCode?: {
+    text: string;
+    colors: string[];
+    photos?: string[];
+    /** Tissu associé à une couleur de la palette (code en majuscules → image) */
+    fabrics?: Record<string, string>;
+  };
   /** Photos du couple / de la personne à l'honneur (5 maximum affichées) */
   gallery?: string[];
   /** Cadrage choisi par le client pour chaque photo (adresse → point à garder visible, ex. "48% 22%" = la tête) */
