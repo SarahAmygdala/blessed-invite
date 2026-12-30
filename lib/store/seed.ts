@@ -63,6 +63,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     ],
     createdAt: now,
     content: {
+      musicUrl: '/musiques/petales.m4a',
+      musicTitle: 'Pétales de rose',
       hosts: ['Rina', 'Tojo'],
       headline: 'Notre Mariage',
       date: '2027-06-12T14:00:00+03:00',
@@ -124,6 +126,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientName: 'Mialy',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/ivoire.m4a',
+      musicTitle: 'Valse d’ivoire',
       hosts: ['Mialy'],
       headline: 'fête ses 30 ans',
       date: '2027-03-20T19:00:00+03:00',
@@ -153,6 +157,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientName: 'Famille Rabe',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/berceuse.m4a',
+      musicTitle: 'Berceuse (Brahms)',
       hosts: ['Kanto'],
       headline: 'Baptême de',
       date: '2027-04-04T10:00:00+03:00',
@@ -187,6 +193,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientName: 'Fanilo',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/joie.m4a',
+      musicTitle: 'Hymne à la joie (Beethoven)',
       hosts: ['Fanilo'],
       headline: 'célèbre son diplôme de médecine',
       date: '2027-08-28T17:00:00+03:00',
@@ -217,6 +225,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEJARDIN',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/hortensia.m4a',
+      musicTitle: 'Jardin d’hortensias',
       hosts: ['Hasina', 'Mamy'],
       headline: 'Mariage',
       date: '2027-09-09T14:00:00+03:00',
@@ -266,6 +276,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEBOHEME',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/boheme.m4a',
+      musicTitle: 'Sous les pampas',
       hosts: ['Lova', 'Tsiry'],
       headline: 'Notre Mariage',
       date: '2027-05-22T15:00:00+03:00',
@@ -311,6 +323,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEPRINTEMPS',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/printemps.m4a',
+      musicTitle: 'Matin de printemps',
       hosts: ['Tiana', 'Rado'],
       headline: 'Notre Mariage',
       date: '2027-10-16T14:00:00+03:00',
@@ -360,6 +374,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEROYAL',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/royal.m4a',
+      musicTitle: 'Canon en ré (Pachelbel)',
       hosts: ['Miora', 'Andry'],
       headline: 'Se disent oui',
       date: '2027-12-11T15:00:00+03:00',
@@ -412,6 +428,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACECHOCO',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/chocolat.m4a',
+      musicTitle: 'Bossa cacao',
       hosts: ['Nomena', 'Fitia'],
       headline: 'Se disent oui',
       date: '2027-08-21T15:00:00+03:00',
@@ -463,6 +481,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEONYX',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/onyx.m4a',
+      musicTitle: 'Nocturne d’onyx',
       hosts: ['Haja', 'Lalaina'],
       headline: 'Se disent oui',
       date: '2027-11-06T16:00:00+03:00',
@@ -513,6 +533,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEPRESTIGE',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/prestige.m4a',
+      musicTitle: 'Salon privé',
       hosts: ['Tahina'],
       headline: 'fête ses 30 ans',
       date: '2027-06-12T19:00:00+03:00',
@@ -558,11 +580,13 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEAMALFI',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/amalfi.m4a',
+      musicTitle: 'Terrasse aux citrons',
       hosts: ['Fanilo'],
       headline: 'fête son anniversaire',
       date: '2027-10-11T16:00:00+03:00',
       city: 'Antananarivo',
-      intro: 'Je serais ravi de partager avec vous un après-midi ensoleillé, entre amis et en famille, autour d’un verre et de beaucoup de rires.',
+      intro: 'Je serais ravie de partager avec vous un après-midi ensoleillé, entre amis et en famille, autour d’un verre et de beaucoup de rires.',
       quote: { text: 'La vie est faite de petits bonheurs.', author: 'Anonyme' },
       program: [
         { time: '16:00', title: 'Accueil des invités', icon: 'welcome', description: 'Un verre de citronnade fraîche pour commencer' },
@@ -577,7 +601,13 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         photos: ['/tenues/robes-couleurs.webp'],
       },
       gifts: { text: 'Votre présence est le plus beau des cadeaux. Si vous souhaitez me faire plaisir, une participation à mon voyage en Italie me comblerait.' },
-      ...birthdayPhotos(2, 1, 3, 4),
+      gallery: ['/anniversaires/amalfi-1.webp', '/anniversaires/amalfi-2.webp', '/anniversaires/amalfi-3.webp', '/anniversaires/amalfi-4.webp'],
+      photoFocus: {
+        '/anniversaires/amalfi-1.webp': '53% 19%',
+        '/anniversaires/amalfi-2.webp': '58% 25%',
+        '/anniversaires/amalfi-3.webp': '56% 18%',
+        '/anniversaires/amalfi-4.webp': '68% 32%',
+      },
       rsvpDeadline: '2027-09-30T23:59:00+03:00',
       contacts: [{ name: 'Fanilo', phone: '261340000010' }],
       closing: 'Merci de faire partie de ma vie',
@@ -598,6 +628,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEECLAT',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/eclat.m4a',
+      musicTitle: 'Joyeux anniversaire',
       hosts: ['Nathan'],
       headline: 'fête son anniversaire',
       date: '2027-11-20T19:30:00+03:00',
@@ -638,6 +670,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEMINUIT',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/minuit.m4a',
+      musicTitle: 'Valse de minuit',
       hosts: ['Fanja', 'Tojo'],
       headline: 'Se disent oui',
       date: '2027-10-16T16:00:00+03:00',
@@ -737,6 +771,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEVELOURS',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/velours.m4a',
+      musicTitle: 'Velours et champagne',
       hosts: ['Tsiky'],
       headline: 'fête son anniversaire',
       date: '2027-06-12T19:30:00+03:00',
@@ -757,7 +793,12 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         fabrics: { '#6E1838': '/tenues/satin-bordeaux.webp', '#EAD9BE': '/tenues/satin-creme.webp' },
       },
       gifts: { text: 'Votre présence est mon plus beau cadeau. Pour ceux qui le souhaitent, une urne sera à disposition.' },
-      ...birthdayPhotos(1, 2, 3, 4),
+      gallery: ['/anniversaires/velvet-1.webp', '/anniversaires/velvet-2.webp', '/anniversaires/velvet-3.webp'],
+      photoFocus: {
+        '/anniversaires/velvet-1.webp': '49% 21%',
+        '/anniversaires/velvet-2.webp': '51% 12%',
+        '/anniversaires/velvet-3.webp': '51% 20%',
+      },
       rsvpDeadline: '2027-05-31T23:59:00+03:00',
       contacts: [{ name: 'Tsiky', phone: '261340000014' }],
       closing: 'Merci d’être là pour lever votre verre avec moi',
@@ -778,6 +819,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACELANTERNE',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/lanterne.m4a',
+      musicTitle: 'Le vol des lanternes',
       hosts: ['Mialy'],
       headline: 'fête son anniversaire',
       date: '2027-08-21T17:00:00+03:00',
@@ -819,6 +862,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACEIVOIRE',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/ivoire.m4a',
+      musicTitle: 'Valse d’ivoire',
       hosts: ['Hasina'],
       headline: 'fête son anniversaire',
       date: '2027-09-18T16:00:00+03:00',
@@ -843,7 +888,12 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
         fabrics: { '#FBF7EE': '/tenues/satin-ivoire.webp', '#E6D29E': '/tenues/satin-champagne.webp' },
       },
       gifts: { text: 'Votre présence est mon plus beau cadeau. Pour ceux qui le souhaitent, une urne vous attendra à l’entrée.' },
-      ...birthdayPhotos(1, 2, 3, 4),
+      gallery: ['/anniversaires/ivory-1.webp', '/anniversaires/ivory-2.webp', '/anniversaires/ivory-3.webp'],
+      photoFocus: {
+        '/anniversaires/ivory-1.webp': '46% 21%',
+        '/anniversaires/ivory-2.webp': '46% 21%',
+        '/anniversaires/ivory-3.webp': '51% 18%',
+      },
       rsvpDeadline: '2027-09-01T23:59:00+03:00',
       contacts: [{ name: 'Hasina', phone: '261340000016' }],
       closing: 'Merci de faire partie de ma plus belle soirée',
@@ -864,6 +914,8 @@ export function demoSeed(): { events: EventRecord[]; guests: Guest[]; orders: Or
     clientToken: 'ESPACESYLVE',
     createdAt: now,
     content: {
+      musicUrl: '/musiques/sylve.m4a',
+      musicTitle: 'Prélude en do (Bach)',
       hosts: ['Mirana', 'Fy'],
       headline: 'Save the date',
       date: '2027-08-14T16:00:00+03:00',

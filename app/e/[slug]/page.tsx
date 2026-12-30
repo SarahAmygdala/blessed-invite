@@ -7,6 +7,7 @@ import Watermark from '@/components/invite/Watermark';
 import { getTemplate } from '@/lib/templates';
 import TemplateFonts from '@/components/invite/TemplateFonts';
 import FitNames from '@/components/invite/FitNames';
+import MusicPause from '@/components/invite/MusicPause';
 import { eventTitle, formatLongDate } from '@/lib/format';
 import { accessFor } from '@/lib/accounts';
 import ComingSoon from '@/components/invite/ComingSoon';
@@ -84,6 +85,7 @@ export default async function InvitationPage({ params, searchParams }: Props) {
         <TemplateFonts template={event.template} />
         <Template event={event} plan={plan} guest={guest} preview={!guest && (!!event.isDemo || draft)} />
         <FitNames hosts={event.content.hosts} />
+        <MusicPause />
       </InviteLangProvider>
     </>
   );
